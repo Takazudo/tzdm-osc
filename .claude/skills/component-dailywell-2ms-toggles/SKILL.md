@@ -9,8 +9,8 @@ Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs
 
 ## Human component reference
 
-- [rec-toggle-2ms1t1b1m2qes-5](/docs/components/records/toggle-2ms1t1b1m2qes-5/): Dailywell 2MS1T1B1M2QES-5 (miniature toggle, SPDT ON-ON, 1/4-40 bushing (THT))
-- [rec-toggle-2ms3t1b1m2qes](/docs/components/records/toggle-2ms3t1b1m2qes/): Dailywell 2MS3T1B1M2QES (miniature toggle, SPDT ON-OFF-ON, 1/4-40 bushing (THT))
+- [rec-toggle-2ms1t1b1m2qes-5](/docs/components/records/toggle-2ms1t1b1m2qes-5/): Dailywell 2MS1T1B1M2QES-5 (miniature toggle, SPDT ON-ON, 10-48 bushing (THT))
+- [rec-toggle-2ms3t1b1m2qes](/docs/components/records/toggle-2ms3t1b1m2qes/): Dailywell 2MS3T1B1M2QES (miniature toggle, SPDT ON-OFF-ON, 10-48 bushing (THT))
 
 See the [component catalog](/docs/components/catalog/) and [cross-component rules](/docs/components/integration/). The generated pages project only records selected in `circuit/publication/selection.json`; these JSON files remain the evidence source.
 

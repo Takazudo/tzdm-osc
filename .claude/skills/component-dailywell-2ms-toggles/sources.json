@@ -131,8 +131,8 @@
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "1 of 1",
-      "locator": "Title block and physical page 0 PC mounting and switch-function drawings identify 2MS3T1B1M2QES-5.",
-      "evidence_extract": "This drawing names the suffixed -5 variant; it cannot be transferred to the unsuffixed handoff MPN without an equivalence key.",
+      "locator": "Title block and physical page 0 PC mounting and switch-function drawings identify 2MS3T1B1M2QES-5; physical page 1, sheet HARDWARE rev B, 10-48 IN BUSHING PART.",
+      "evidence_extract": "This drawing names the suffixed -5 variant; it cannot be transferred to the unsuffixed handoff MPN without an equivalence key. Bushing thread 10-48 UNS-2A, 5.59 mm long. Nut MNU-2M01: 7.00 mm across flats, 8.00 mm across corners, 1.19 mm thick. Locking washer MNU-2M03: 7.87 mm diameter, 0.46 mm thick.",
       "retained_path": "circuit/sources/toggle-button/DW2-2MS3T1B1M2QES.pdf"
     },
     {

@@ -10,7 +10,7 @@
       "mpn": "2MS1T1B1M2QES-5",
       "manufacturer": "Dailywell",
       "lcsc": "C908280",
-      "package": "miniature toggle, SPDT ON-ON, 1/4-40 bushing (THT)",
+      "package": "miniature toggle, SPDT ON-ON, 10-48 bushing (THT)",
       "source_ids": [
         "src-toggle-2ms1t1b1m2qes-5-official",
         "src-toggle-2ms1t1b1m2qes-5-mirror",
@@ -44,7 +44,7 @@
       "mpn": "2MS3T1B1M2QES",
       "manufacturer": "Dailywell",
       "lcsc": "",
-      "package": "miniature toggle, SPDT ON-OFF-ON, 1/4-40 bushing (THT)",
+      "package": "miniature toggle, SPDT ON-OFF-ON, 10-48 bushing (THT)",
       "source_ids": [
         "src-toggle-2ms3t1b1m2qes-official",
         "src-toggle-2ms3t1b1m2qes-catalog-mirror",

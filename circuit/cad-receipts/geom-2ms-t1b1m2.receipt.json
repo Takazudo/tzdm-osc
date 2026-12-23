@@ -29,9 +29,9 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: washer_h, nut_d, nut_h.",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: none.",
     "evidence": [
-      "Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting"
+      "Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting; second sheet HARDWARE rev B"
     ]
   },
   "derivation": {
@@ -88,20 +88,25 @@
         "status": "dimensioned",
         "locator": "title block, 0.00 mm +/-0.25"
       },
+      "washer_d": {
+        "value": 7.87,
+        "status": "dimensioned",
+        "locator": "sheet HARDWARE, locking washer MNU-2M03, dia 7.87"
+      },
       "washer_h": {
-        "value": 0.4,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 0.46,
+        "status": "dimensioned",
+        "locator": "sheet HARDWARE, MNU-2M03, 0.46 thick"
       },
       "nut_d": {
-        "value": 7.4,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 8.0,
+        "status": "dimensioned",
+        "locator": "sheet HARDWARE, nut MNU-2M01 10-48, 7.00 across flats, 8.00 across corners"
       },
       "nut_h": {
-        "value": 1.6,
-        "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "value": 1.19,
+        "status": "dimensioned",
+        "locator": "sheet HARDWARE, MNU-2M01, 1.19 thick"
       }
     },
     "output_sha256": {
