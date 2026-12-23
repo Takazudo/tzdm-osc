@@ -1,5 +1,5 @@
 {
-  "circuit_sha256": "062b8d0c5682fcbc667705921dccd7c6d466412d7b62ac603cfdf83182510dc8",
+  "circuit_sha256": "11967e066d92bcf19d17faf5b8489810e0bd8503a7d3bd5867184214eaea9c49",
   "ngspice": "42",
   "model": {
     "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -9,8 +9,26 @@
     "file": "OPAx197.LIB",
     "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5"
   },
-  "model_note": "Noise generators of the op amp model are removed for convergence: noise is not simulated. Diodes are data-sheet fits. 25 C.",
+  "model_note": "Noise generators of the op amp model are removed for convergence: noise is not simulated. Diodes are data-sheet fits. Equations at 25 C, ngspice at 27 C.",
   "gates": {
+    "Pulse width over the PW travel, and pin 5 under full modulation": {
+      "limit": "3 to 6 %, 45 to 55 %, 90 to 97 %; pin 5 from -0.5 V to VCC/3 + 0.5 V",
+      "result": "3.6 / 48.5 / 94.0 %; pin 5 -0.251 to 4.132 V",
+      "status": "PASS",
+      "basis": "ideal op amps, fitted diode model; triangle peak at the typical VCC/3 of the AS3340 data sheet",
+      "detail": {
+        "pulse width over the PW travel (%)": [
+          3.6,
+          48.5,
+          94.0
+        ],
+        "triangle peak VCC/3 (V)": 3.883,
+        "pin 5 under full modulation (V)": [
+          -0.251,
+          4.132
+        ]
+      }
+    },
     "Pitch voltage path, worst octave step after calibration": {
       "limit": "2 mV or less",
       "result": "1.87 mV = 2.24 cents",
@@ -276,18 +294,6 @@
       -0.44,
       0.56
     ],
-    "pulse width": {
-      "pulse width over the PW travel (%)": [
-        229.7,
-        543.0,
-        588.5
-      ],
-      "triangle peak VCC/3 (V)": 0.058,
-      "pin 5 under full modulation (V)": [
-        -0.251,
-        0.355
-      ]
-    },
     "sine trimmer positions (0 to 1)": {
       "pair mismatch +0 mV": {
         "symmetry": 0.479,

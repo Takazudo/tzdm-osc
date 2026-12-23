@@ -212,7 +212,7 @@ def spice(text: str) -> list[list[list[float]]]:
         (Path(d) / 'deck.cir').write_text(text)
         r = subprocess.run(['ngspice', '-b', 'deck.cir'], cwd=d, capture_output=True, text=True, timeout=300, env=dict(os.environ, HOME=d))
         files = sorted(Path(d).glob('out*'))
-        if not files or re.search(r'(?m)^Error|Timestep too small|aborted', r.stdout + r.stderr):
+        if not files or re.search(r'(?m)^Error|Timestep too small|aborted|singular matrix', r.stdout + r.stderr):
             raise RuntimeError('ngspice failed:\n' + (r.stdout + r.stderr)[-2500:])
         return [[[float(v) for v in line.split()] for line in f.read_text().splitlines() if line.strip()] for f in files]
 
@@ -317,7 +317,7 @@ def inputs_off(volts: float) -> dict[str, tuple[float, float]]:
 def pulse_width() -> dict:
     """Voltage at pin 5 over the PW pot, and its limits under full modulation. Ideal op amps; the pot drives through 2.5 k at most."""
     def pin5(pw, cv):
-        skip = {ref(spec.CORE, r) for r in ('PWM attenuverter input', 'PWM attenuverter feedback')} | {p.ref for _, p in spec.parts(spec.CORE) if p.ref == 'U7' and False}
+        skip = {ref(spec.CORE, r) for r in ('PWM attenuverter input', 'PWM attenuverter feedback', 'PWM attenuverter stability')}
         sources = {'PWM_IN': 'DC 0', 'pot_top': 'DC 5'}
         text = deck('pwm', sources, 'op\nwrdata out v(pw_pin) v(vtri)', None, skip=skip)
         # The attenuverter is replaced by its output voltage.
@@ -377,6 +377,12 @@ def gates(library: Path) -> dict:
     def gate(name, limit, result, passed, basis, **detail):
         table[name] = {'limit': limit, 'result': result, 'status': 'PASS' if passed else 'FAIL', 'basis': basis, **detail}
     cents = 1200 * 1e-3
+    duty = width.result()
+    travel, pins = duty['pulse width over the PW travel (%)'], duty['pin 5 under full modulation (V)']
+    gate('Pulse width over the PW travel, and pin 5 under full modulation', '3 to 6 %, 45 to 55 %, 90 to 97 %; pin 5 from -0.5 V to VCC/3 + 0.5 V',
+         f'{travel[0]} / {travel[1]} / {travel[2]} %; pin 5 {pins[0]} to {pins[1]} V',
+         all(a <= v <= b for v, (a, b) in zip(travel, ((3, 6), (45, 55), (90, 97)))) and -0.5 <= pins[0] and pins[1] <= duty['triangle peak VCC/3 (V)'] + 0.5,
+         'ideal op amps, fitted diode model; triangle peak at the typical VCC/3 of the AS3340 data sheet', detail=duty)
     pitch = pitch_error()
     total = pitch['total (mV)']
     gate('Pitch voltage path, worst octave step after calibration', '2 mV or less', f'{total:.2f} mV = {total * cents:.2f} cents',
@@ -431,7 +437,6 @@ def gates(library: Path) -> dict:
               'frequency at zero base voltage (Hz)': round(F_TOP, 1), 'multiplier current It (uA)': round(I_TOP * 1e6, 2),
               'base frequency trimmer range (octaves around the setting)': [round(((5 / RBIAS) - terms['bias, set by the base frequency trimmer'][1]) / PER_OCTAVE, 2),
                                                                          round(((10 / RBIAS) - terms['bias, set by the base frequency trimmer'][1]) / PER_OCTAVE, 2)],
-              'pulse width': width.result(), 
               'sine trimmer positions (0 to 1)': {f'pair mismatch {m * 1e3:+.0f} mV': {'symmetry': round(p[SYM], 3), 'level': round(p[LEVEL], 3)} for m, p in trims.items()}}
     return {'gates': table, 'not run': not_run, 'report': report}
 
@@ -450,7 +455,7 @@ def main() -> int:
         return 1 if bad else 0
     version = re.search(r'ngspice-(\d+)', subprocess.run(['ngspice', '--version'], capture_output=True, text=True).stdout)[1]
     out = {'circuit_sha256': circuit_digest(), 'ngspice': version, 'model': MODEL,
-           'model_note': 'Noise generators of the op amp model are removed for convergence: noise is not simulated. Diodes are data-sheet fits. 25 C.',
+           'model_note': 'Noise generators of the op amp model are removed for convergence: noise is not simulated. Diodes are data-sheet fits. Equations at 25 C, ngspice at 27 C.',
            **gates(model())}
     RESULTS.write_text(json.dumps(out, indent=2) + '\n')
     for name, g in out['gates'].items():
