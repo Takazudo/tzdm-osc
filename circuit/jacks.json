@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-osc",
+  "jacks": {
+    "1V/OCT": {"direction": "in", "kinds": ["pitch", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "sheet": "pitch", "settings": {}},
+    "FM": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "pitch", "settings": {}},
+    "PWM": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 99000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "pwm", "settings": {}},
+    "SYNC": {"direction": "in", "kinds": ["gate"], "ohm": 90000.0, "safe_v": [-12, 12], "high_v": 2.0, "low_v": 0.5, "sheet": "vco", "settings": {}},
+    "SIN": {"direction": "out", "kinds": ["audio"], "ohm": 1000, "volts": [-5.5, 5.5], "sheet": "shape", "settings": {"hertz": 220}},
+    "TRI": {"direction": "out", "kinds": ["audio"], "ohm": 1000, "volts": [-5.5, 5.5], "sheet": "shape", "settings": {"hertz": 220}},
+    "SAW": {"direction": "out", "kinds": ["audio"], "ohm": 1000, "volts": [-5.5, 5.5], "sheet": "shape", "settings": {"hertz": 220}},
+    "PUL": {"direction": "out", "kinds": ["audio", "gate"], "ohm": 1000, "volts": [-5.5, 5.5], "high_v": 4.5, "low_v": -4.5, "sheet": "shape", "settings": {"hertz": 220}}
+  }
+}
