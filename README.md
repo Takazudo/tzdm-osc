@@ -1,5 +1,7 @@
 # tzdm-osc
 
+**Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-osc.
+
 A Eurorack 3U, 8HP voltage-controlled oscillator for Takazudo Modular (tzdm), with a six-position octave switch, exponential FM, pulse-width modulation, sync and four outputs. Two boards sit behind one panel.
 
 **Digital design complete, on physical hold.** The circuit, both boards and the panel pass every digital check. Nothing is ordered, built or measured, and no oscillator of this design has ever been built. The documentation site <https://tzdm-osc.zudolab.dev> is not live yet.
