@@ -377,9 +377,9 @@ After a board or panel change, rebuild the board with its `cad/build.py`, then r
 
 ## Deployment
 
-**The site is not live yet.** The owner has not done the GitHub and Cloudflare setup below. When it is done, the site goes to a static Cloudflare Worker named `tzdm-osc`, at <https://tzdm-osc.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
+The site goes to a static Cloudflare Worker named `tzdm-osc`, at <https://tzdm-osc.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
 
-Until the variable below is `true`, the `production` job in `.github/workflows/docs.yml` is skipped. After that every push to `main` runs it. It uses:
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
 
 | Where | Setting |
 | --- | --- |
@@ -387,4 +387,4 @@ Until the variable below is `true`, the `production` job in `.github/workflows/d
 | GitHub repository variable | `OSC_PRODUCTION_ENABLED` = `true` |
 | Cloudflare Worker `tzdm-osc`, custom domain | `tzdm-osc.zudolab.dev`, attached by hand |
 
-The first run creates the Worker and then fails its last step, because the custom domain can only be attached to an existing Worker: attach it and run the job again. `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
+First published on 2026-12-23 from `052c270` ([run](https://github.com/Takazudo/tzdm-osc/actions/runs/51397555263)). `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
