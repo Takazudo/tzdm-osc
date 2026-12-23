@@ -17,12 +17,14 @@ import sys
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'cad'))
+sys.path[:0] = [str(HERE.parent / 'cad'), str(HERE.parents[1] / 'assembly')]
 import layout as L  # noqa: E402  (names of nets, trimmers and probes only)
+import trial  # noqa: E402
 from core import child, children, parse  # noqa: E402
 G, I, spec = L.G, L.I, L.spec
 
 PCB = HERE.parent / f'cad/{L.VARIANT}.kicad_pcb'
+CONTROL_PCB = HERE.parents[1] / f'control/cad/{spec.CONTROL}.kicad_pcb'
 REPORT = HERE / 'fit-report.md'
 ORIGIN = 100.0              # board_tools.ORIGIN, which needs pcbnew to import
 PART_GAP = 0.20             # between bodies, and between a body and a solder joint
@@ -49,7 +51,7 @@ def read(path: Path = PCB) -> dict:
     for fp in children(tree, 'footprint'):
         ref = next(p[2] for p in children(fp, 'property') if p[1] == 'Reference')
         at = child(fp, 'at')
-        entry = dict(ref=ref, x=float(at[1]) - ORIGIN, y=float(at[2]) - ORIGIN, rot=float(at[3]) if len(at) > 3 else 0.0, rear=child(fp, 'layer')[1] == 'B.Cu',
+        entry = dict(ref=ref, x=round(float(at[1]) - ORIGIN, 4), y=round(float(at[2]) - ORIGIN, 4), rot=float(at[3]) if len(at) > 3 else 0.0, rear=child(fp, 'layer')[1] == 'B.Cu',
                      footprint=fp[1].split(':')[-1], nets={p[1]: net(p) for p in children(fp, 'pad') if p[1]})
         if ref[0] == 'M':
             holes[ref] = (entry['x'], entry['y'], float(child(children(fp, 'pad')[0], 'drill')[1]))
@@ -60,7 +62,7 @@ def read(path: Path = PCB) -> dict:
     probes = [dict(net=net(c), at=number(c, 'center'), d=2 * math.dist(number(c, 'center'), number(c, 'end')), mask='B.Mask' in str(c))
               for c in children(tree, 'gr_circle') if 'B.Cu' in str(child(c, 'layer') or child(c, 'layers'))]
     return dict(
-        parts=parts, holes=holes, outline=(min(xs), min(ys), max(xs), max(ys)), thickness=float(child(child(tree, 'general'), 'thickness')[1]),
+        control=read(CONTROL_PCB)['parts'] if path == PCB else None, parts=parts, holes=holes, outline=(min(xs), min(ys), max(xs), max(ys)), thickness=float(child(child(tree, 'general'), 'thickness')[1]),
         layers=[v[1] for v in child(tree, 'layers')[1:] if v[1].endswith('.Cu')], probes=probes,
         texts={t[1]: number(t, 'at') for t in children(tree, 'gr_text')},
         tracks=[dict(net=net(s), layer=child(s, 'layer')[1], w=float(child(s, 'width')[1]), a=number(s, 'start'), b=number(s, 'end')) for s in children(tree, 'segment')],
@@ -207,6 +209,8 @@ def check(d) -> tuple[list[str], list[tuple[str, str, str]]]:
     need('tallest rear part besides P3', max(G.HEIGHTS[p['footprint']] for r, p in d['parts'].items() if p['footprint'] in G.HEIGHTS), 8.9, False)
     tails = min(f['z'][0] for f in solid if f['ref'][5:] not in face['connectors'])
     need('header joints to the control board', tails - I.CONTROL_FRONT - I.BOARD_T, STACK_GAP)
+    # The same collision check as hardware/assembly, with both real boards
+    issues += [f'module: {i}' for i in trial.check({spec.CONTROL: d['control'], spec.CORE: d['parts']})]
     # Oscillator chip
     u1 = pads(d, 'U1')
     need('room beside the pads of U1 for an iron', min(G.clearance(f['shape'], s) for f in flat if f['ref'] != 'core.U1' for s in u1.values()), IRON_ROOM)
@@ -288,6 +292,8 @@ def mutations(d) -> int:
         'two socket pins exchanged': (swap_pins, 'interface: P1 pin nets'),
         'a moved spacer hole': (lambda m: m['holes'].update(M1=(5.0, 36.3, 3.2)), 'spacer holes differ'),
         'a wider board': (lambda m: m.update(outline=(0.0, *d['outline'][1:])), 'outline'),
+        'a control board resistor under the core board socket': (lambda m: m['control']['R1'].update(x=20.0, y=36.3), 'module: '),
+        'a control board plug one pin off': (lambda m: m['control']['P1'].update(x=m['control']['P1']['x'] + 2.54), 'module: P1 pin'),
         'a resistor on the front': (lambda m: m['parts']['R101'].update(rear=False), 'wrong side'),
         'ground and supply layers exchanged': (lambda m: m.update(zones=[(n, {L.IN1: L.IN2, L.IN2: L.IN1}.get(a, a), c) for n, a, c in m['zones']]), 'layer order'),
         'a track in the ground plane': (add_track('VEE', L.IN2, (10, 60), (30, 60)), 'cuts the ground plane'),

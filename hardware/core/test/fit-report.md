@@ -9,14 +9,14 @@ Written by `fit.py --report`. Calculations from drawings and the board file, not
 | mated cable socket to another part, in plan | 2.10 mm | at least 1 mm |
 | tallest rear part besides P3 | 2.44 mm | at most 8.9 mm |
 | header joints to the control board | 9.40 mm | at least 0.5 mm |
-| room beside the pads of U1 for an iron | 1.00 mm | at least 1 mm |
+| room beside the pads of U1 for an iron | 1.01 mm | at least 1 mm |
 | U1 to U3 | 37 mm | at least 25 mm |
 | U1 to the nearest diode or fuse | 44 mm | at least 12 mm |
 | U2 to U3 | 70 mm | at least 25 mm |
 | U2 to the nearest diode or fuse | 77 mm | at least 12 mm |
 | Q1 to U3 | 27 mm | at least 25 mm |
 | Q1 to the nearest diode or fuse | 17 mm | at least 12 mm |
-| farthest supply capacitor, C201 to U1 | 1.92 mm | at most 3 mm |
+| farthest supply capacitor, C201 to U1 | 1.93 mm | at most 3 mm |
 | track length of TIMING | 3.4 mm | at most 5 mm |
 | track length of SUM | 17.0 mm | at most 20 mm |
 | track length of SCALE | 2.3 mm | at most 5 mm |
