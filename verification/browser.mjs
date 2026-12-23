@@ -1,4 +1,4 @@
-// Browser check of the built site: both 3D viewers, the drawing fallback, a tampered model, and page screenshots.
+// Browser check of the built site: the 3D viewer, the drawing fallback, a tampered model, and page screenshots.
 //   node verification/browser.mjs [output dir]     needs `playwright` and a finished `pnpm build`
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -60,7 +60,7 @@ for (const id of variants) {
   await tampered.close();
 }
 
-const pages = ['/', '/docs/project/', '/docs/architecture/', '/docs/verification/', ...['control', 'core', 'assembly'].map((id) => `/docs/project/${id}/`)];
+const pages = ['/', '/docs/project/', '/docs/architecture/', '/docs/verification/', '/docs/verification/bench/', '/docs/architecture/circuit-review/', '/docs/project/build/', '/docs/project/calibration/', '/docs/project/next-actions/', ...['control', 'core', 'assembly'].map((id) => `/docs/project/${id}/`)];
 for (const [name, width, height, scheme] of [['desktop-light', 1280, 900, 'light'], ['mobile-dark', 390, 844, 'dark'], ['desktop-dark', 1280, 900, 'dark'], ['mobile-light', 390, 844, 'light']]) {
   await Promise.all(pages.map(async (path) => {
     const page = await open(path, { width, height, scheme });
