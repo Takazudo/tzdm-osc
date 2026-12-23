@@ -44,13 +44,21 @@ TI does not allow its model to be redistributed. The script downloads it and che
 
 Deliberately broken copies, such as a return to ground instead of pin 3, swapped octave taps or a crossed connector pin, must be rejected.
 
-`bash verification/validate.sh` needs no KiCad. It checks the simulation record, the frozen interface, the [trial placement](/docs/project/assembly/), component evidence, generated pages, links and what the site publishes.
+`bash verification/validate.sh` needs no KiCad. It checks the simulation record, the frozen interface, the fit of the board files, component evidence, generated pages, links and what the site publishes.
 
-## Boards, panel and assembly: not checked yet
+## Both boards, the panel and the assembly pass
 
-They are not laid out. Design rules, copper, fit and the check of the assembled files follow with the layouts.
+| Item | Result |
+| --- | --- |
+| [Control board and panel](/docs/project/control/#digital-checks-pass) | 0 design rule violations, 0 unconnected, 36 deliberate faults rejected |
+| [Core board](/docs/project/core/#digital-checks-pass) | 0 design rule violations, 0 unconnected, 30 deliberate faults rejected |
+| [Assembly](/docs/project/assembly/) | No collision, 36 connector pins agree, 11 deliberate faults rejected |
+| Generated files | A rebuild from the sources gives identical boards, drawings, review files, parts lists and 3D models |
+| 3D viewer | Refuses a model that differs from its pinned hash or is older than a board file |
 
 ## Physical checks: NOT RUN
+
+The [bench page](/docs/verification/bench/) describes the tests.
 
 | Check | Reason |
 | --- | --- |

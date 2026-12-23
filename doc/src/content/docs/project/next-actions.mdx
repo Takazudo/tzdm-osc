@@ -4,20 +4,13 @@ description: "What is done, what is open, and what holds a prototype order."
 sidebar_position: 5
 ---
 
-## The shared design is done; both boards are open
+## The digital design is complete
 
-| Step | State |
-| --- | --- |
-| Circuit, simulation, parts evidence, frozen interface | Done |
-| [Control board and panel](https://github.com/Takazudo/tzdm-osc/issues/3) | Open |
-| [Core board](https://github.com/Takazudo/tzdm-osc/issues/4) | Open |
-| [Assembly check, 3D view, build guide](https://github.com/Takazudo/tzdm-osc/issues/5) | Open |
+Circuit, simulation, parts evidence, both boards, the panel, the assembly check and the build guide are done. The [build epic](https://github.com/Takazudo/tzdm-osc/issues/1) has the record.
 
-The [build epic](https://github.com/Takazudo/tzdm-osc/issues/1) has the record.
+## First step: the oscillator core on a breadboard
 
-## Try the oscillator core on a breadboard before any order
-
-The original was never built, and no model covers tracking, drift or sync. A DIP version of the chip on a breadboard can settle these points before two boards are paid for.
+The original was never built, and no model covers tracking, drift or sync. A DIP version of the chip on a breadboard can settle these points before two boards are paid for. [Parts, wiring and limits](/docs/verification/bench/#build-the-oscillator-core-on-a-breadboard-before-ordering-boards) are on the bench page.
 
 ## Holds before any prototype order
 
@@ -27,7 +20,9 @@ The original was never built, and no model covers tracking, drift or sync. A DIP
 | The octave switch leaves 1.5 mm to the panel, and its key needs a slot | Choose a shim and try one switch in a panel |
 | Which lever position closes which toggle contact is not proven by the drawing | Check one toggle of each type with a meter |
 | The key side of the power header is assumed | Compare one header with its footprint |
-| Mated height of the board connectors: two copies of the drawing differ by 0.1 mm | Measure one mated pair, then confirm the 11 mm spacers |
+| Mated height of the board connectors: two copies of the drawing differ by 0.1 mm, and the tallest socket in tolerance stands 0.15 mm above the spacers | Measure one mated pair, then confirm the 11 mm spacers |
+| No order code for the 11 mm spacers | Choose one with the measured height |
+| Part rotations in the placement file of the core board | Check the preview of the assembly house |
 | Nut, washer, knob, plug and screw head sizes without a drawing are trial values | Measure the supplied hardware |
 | WQP518MA and 2MS3T1B1M2QES have no order code, and AS3340AD must be bought elsewhere | Choose suppliers |
 | The data sheets of the fuse and the −5 V regulator were read from distributor copies | Read the originals |

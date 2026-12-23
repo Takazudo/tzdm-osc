@@ -1,4 +1,4 @@
-// Verifies and publishes the interactive 3D viewers listed in circuit/publication/viewers.json.
+// Verifies and publishes the interactive 3D viewer listed in circuit/publication/viewers.json.
 //   node doc/viewer/build.mjs              verify, then write doc/public/viewer/ and doc/public/img/
 //   node doc/viewer/build.mjs --check      verify only (no writes)
 //   node doc/viewer/build.mjs --self-test  prove tampered, stale and unlisted inputs are rejected
@@ -15,13 +15,16 @@ const OUT = 'doc/public/viewer';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const read = (path) => readFileSync(join(ROOT, path));
-const cad = (id) => `hardware/${id}/cad`;
-const model = (id) => `${cad(id)}/assembly/${id}-assembly.glb`;
-const published = (id) => `viewer/${id}/${id}-assembly.glb`;
-const sources = (id) => [`${cad(id)}/${id}.kicad_pcb`, `${cad(id)}/${id}-panel.kicad_pcb`, 'hardware/shared/gen/model_geometry.py'];
+// The one model holds both boards, so its sources are the files of both.
+const BOARDS = ['control', 'core'];
+const cad = (folder) => `hardware/${folder}/cad`;
+const model = (id) => `${cad('assembly')}/${id}.glb`;
+const published = (id) => `viewer/${id}/${id}.glb`;
+const SOURCES = [`${cad('control')}/tzdm-osc-control.kicad_pcb`, `${cad('control')}/tzdm-osc-control-panel.kicad_pcb`, `${cad('core')}/tzdm-osc-core.kicad_pcb`,
+  'hardware/shared/gen/model_geometry.py', 'hardware/shared/gen/interface.py'];
 const drawing = (id) => `/img/${id}/layout.svg`;
 // Layout image of each board, published as soon as its drawing exists.
-const LAYOUTS = Object.fromEntries(['control', 'core'].map((folder) => [`tzdm-osc-${folder}`, `hardware/${folder}/cad/drawings/tzdm-osc-${folder}-assembly.svg`]));
+const LAYOUTS = Object.fromEntries(BOARDS.map((folder) => [`tzdm-osc-${folder}`, `hardware/${folder}/cad/drawings/tzdm-osc-${folder}-assembly.svg`]));
 
 function glbJson(bytes) {
   if (bytes.length < 20 || bytes.readUInt32LE(0) !== 0x46546c67 || bytes.readUInt32LE(4) !== 2) throw new Error('not a glTF 2.0 binary');
@@ -42,10 +45,22 @@ function layerOf(material) {
   throw new Error(`unclassified material colour ${[r, g, b].map((v) => v.toFixed(3))}`);
 }
 
-// Part nodes are named REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py.
-const PART = /^([A-Z]+\d+)~[A-Za-z0-9-]+~(front|rear|hardware|harness)~(derived|envelope|family)$/;
+// Part nodes are named board.REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py; spacers have no board.
+const PART = /^((?:(control|core)\.)?([A-Z]+)\d+)~([A-Za-z0-9-]+)~(front|rear|hardware|harness|mate)~(derived|envelope|family)$/;
 
-// node index -> [part, layer]. Every mesh node must be classified, or the build stops.
+// Where each part goes in the exploded view, in mm toward the player.
+const LIFT = { hardware: 60, panel: 35, controls: 0, 'board-control': 0, spacers: -18, 'board-core': -36, 'core-parts': -36, harness: -56 };
+
+// Part group of the check boxes, and the lift of the node.
+function groupOf([, , board, kind, feature, group]) {
+  if (!board) return ['spacers', feature === 'screw-front' ? 18 : feature === 'screw-rear' ? LIFT.harness : LIFT.spacers];
+  if (group === 'hardware' || group === 'harness') return [group, LIFT[group]];
+  if (kind === 'P' && (group === 'mate' || board === 'control' || group === 'front')) return ['connectors', board === 'control' ? 0 : LIFT['board-core']];
+  const part = board === 'control' ? 'controls' : 'core-parts';
+  return [part, LIFT[part]];
+}
+
+// node index -> [part, layer, lift]. Every mesh node must be classified, or the build stops.
 function classify(json, refs) {
   const nodes = {}, seen = new Set();
   json.nodes.forEach((node, index) => {
@@ -60,11 +75,12 @@ function classify(json, refs) {
       if (!refs.includes(part[1])) throw new Error(`node "${name}" names a part that is not on the board`);
       if (layer !== 'body') throw new Error(`part node "${name}" carries a board material`);
       seen.add(part[1]);
-      nodes[index] = [part[2], part[3]];
+      const [group, lift] = groupOf(part);
+      nodes[index] = [group, part[6], lift];
     } else {
-      const body = /^(board|panel)(_\d+)?$/.exec(name);
+      const body = /^(board-control|board-core|panel)(_\d+)?$/.exec(name);
       if (!body || layer === 'body') throw new Error(`unknown node "${name}"`);
-      nodes[index] = [body[1], layer];
+      nodes[index] = [body[1], layer, LIFT[body[1]]];
     }
   });
   const missing = refs.filter((ref) => !seen.has(ref));
@@ -72,9 +88,12 @@ function classify(json, refs) {
   return nodes;
 }
 
-function boardRefs(id, readSource) {
-  const rows = readSource(`${cad(id)}/fab/${id}-bom.csv`).toString('utf8');
-  return [...rows.matchAll(/^"?([A-Z]+\d+(?:,[A-Z]+\d+)*)"?,/gm)].flatMap((m) => m[1].split(','));
+// Every reference of both parts lists, and the four spacers.
+function moduleRefs(readSource) {
+  return BOARDS.flatMap((folder) => {
+    const rows = readSource(`${cad(folder)}/fab/tzdm-osc-${folder}-bom.csv`).toString('utf8');
+    return [...rows.matchAll(/^"?([A-Z]+\d+(?:,[A-Z]+\d+)*)"?,/gm)].flatMap((m) => m[1].split(',').map((ref) => `${folder}.${ref}`));
+  }).concat('M1', 'M2', 'M3', 'M4');
 }
 
 function verify(spec, readSource = read) {
@@ -84,10 +103,10 @@ function verify(spec, readSource = read) {
     const { id } = variant;
     const bytes = readSource(model(id));
     if (sha256(bytes) !== variant.sha256 || bytes.length !== variant.bytes) problems.push(`${id}: the model differs from the reviewed pin`);
-    for (const path of sources(id)) if (sha256(readSource(path)) !== variant.sources[path]) problems.push(`${id}: stale model, ${path} changed after the pin`);
+    for (const path of SOURCES) if (sha256(readSource(path)) !== variant.sources[path]) problems.push(`${id}: stale model, ${path} changed after the pin`);
     if (!listed.delete(published(id))) problems.push(`${id}: the model is not listed in ${ASSETS}`);
     try {
-      config[id] = { url: '/' + published(id), sha256: variant.sha256, bytes: variant.bytes, nodes: classify(glbJson(bytes), boardRefs(id, readSource)) };
+      config[id] = { url: '/' + published(id), sha256: variant.sha256, bytes: variant.bytes, nodes: classify(glbJson(bytes), moduleRefs(readSource)) };
     } catch (error) { problems.push(`${id}: ${error.message}`); }
   }
   for (const path of listed) if (path.endsWith('.glb')) problems.push(`${path}: listed in ${ASSETS} but not a viewer model`);
@@ -95,17 +114,20 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks', rear: 'Rear parts and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const PARTS = {
+  panel: 'Panel', hardware: 'Knobs, nuts and washers (trial)', 'board-control': 'Control board', controls: 'Controls, jacks and ladder resistors', connectors: 'Board connectors',
+  spacers: 'Spacers and screws (trial)', 'board-core': 'Core board', 'core-parts': 'Core board parts and power header', harness: 'Power cable plug and bend (trial)',
+};
 const HIDDEN = new Set(['harness']);
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Jacks and header from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Parts built from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
 function page(spec, variant, nodes) {
   const { id } = variant;
-  const docs = `/docs/project/${id}/`;
+  const docs = '/docs/project/assembly/';
   const used = (index) => new Set(Object.values(nodes).map((groups) => groups[index]));
   const boxes = (kind, labels, index) => Object.keys(labels).filter((key) => used(index).has(key))
     .map((key) => `<label class="check"><input type="checkbox" data-${kind}="${key}"${HIDDEN.has(key) ? '' : ' checked'}> ${escape(labels[key])}</label>`).join('');
-  const image = `<img src="${drawing(id)}" alt="Front and rear assembly drawing of ${id}">`;
+  const image = (folder) => `<img src="${drawing(`tzdm-osc-${folder}`)}" alt="Front and rear assembly drawing of the ${folder} board">`;
   const rows = [[basename(model(id)), variant.sha256], ...Object.entries(variant.sources).map(([path, hash]) => [basename(path), hash])]
     .map(([name, hash]) => `<tr><th scope="row"><code>${escape(name)}</code></th><td><code class="hash">${hash}</code></td></tr>`).join('\n');
   return `<!doctype html>
@@ -113,8 +135,8 @@ function page(spec, variant, nodes) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${id} 3D viewer | tzdm-osc</title>
-<meta name="description" content="Interactive 3D view of the ${id} board, panel and parts. Digital model on physical hold.">
+<title>Oscillator 3D viewer | tzdm-osc</title>
+<meta name="description" content="Interactive 3D view of the oscillator: panel, both boards and their parts. Digital model on physical hold.">
 <link rel="canonical" href="${spec.site}/viewer/${id}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme-packs/graphite/pack.css">
@@ -122,13 +144,13 @@ function page(spec, variant, nodes) {
 <script>(function(){var d=document.documentElement,m="light";try{if(top!==self&&top.document.documentElement.dataset.theme)m=top.document.documentElement.dataset.theme;else{var s=localStorage.getItem("zudo-doc-theme");m=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}}catch(e){m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.dataset.theme=m;d.style.colorScheme=m;if(top!==self)d.dataset.embed="";})();</script>
 </head>
 <body data-variant="${id}">
-<header class="site"><a href="${docs}">← ${id}</a><span>3D viewer</span></header>
+<header class="site"><a href="${docs}">← Assembly</a><span>3D viewer</span></header>
 <main>
-<div class="heading"><h1>${id} in 3D</h1><span class="badge">Physical hold</span></div>
+<div class="heading"><h1>Oscillator in 3D</h1><span class="badge">Physical hold</span></div>
 <div class="workspace">
 <section class="stage-column" aria-label="3D view">
-<div id="stage" tabindex="0" data-state="idle" role="application" aria-roledescription="3D model viewer" aria-label="${id} model" aria-describedby="help">
-<div id="poster">${image}<button id="start" type="button">Load 3D model</button></div>
+<div id="stage" tabindex="0" data-state="idle" role="application" aria-roledescription="3D model viewer" aria-label="Oscillator model" aria-describedby="help">
+<div id="poster">${image('control')}<button id="start" type="button">Load 3D model</button></div>
 </div>
 <div class="state-row"><p id="status" role="status" aria-live="polite">Not loaded. No model is downloaded until you load it.</p><a id="open-large" href="/viewer/${id}/" target="_top">Open the larger viewer</a></div>
 <p id="error" role="alert" hidden></p>
@@ -139,22 +161,23 @@ function page(spec, variant, nodes) {
 <legend class="sr-only">View controls</legend>
 <p class="label">View</p>
 <div class="buttons"><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="iso" aria-pressed="true">Iso</button><button type="button" id="reset">Reset</button></div>
-<label class="check"><input type="checkbox" id="explode"> Exploded: panel lifted off the jacks</label>
+<label class="check"><input type="checkbox" id="explode"> Exploded: panel, control board, core board and cable apart</label>
 <fieldset><legend>Parts</legend>${boxes('part', PARTS, 0)}</fieldset>
 <fieldset><legend>Layers</legend>${boxes('layer', LAYERS, 1)}</fieldset>
 </fieldset>
 </aside>
 </div>
 <section id="fallback" hidden aria-labelledby="fallback-title">
-<h2 id="fallback-title">Assembly drawing</h2>
-<figure>${image}</figure>
+<h2 id="fallback-title">Assembly drawings</h2>
+<figure>${image('control')}</figure>
+<figure>${image('core')}</figure>
 </section>
 <section class="info" aria-labelledby="info-title">
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
-<li>Board and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
-<li>Jacks and the power header are built from their manufacturer drawings. They are not vendor CAD, and the jack terminals, nuts, washers and the power cable use trial sizes.</li>
-<li>The other rear parts are generic KiCad package models.</li>
+<li>Boards and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>Controls, jacks and connectors are built from their manufacturer drawings. They are not vendor CAD. Knobs, nuts, some washers, spacers, screws and the power cable use trial sizes.</li>
+<li>The other parts are generic KiCad package models.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>
 <details><summary>Model and source hashes (SHA-256)</summary>
@@ -164,7 +187,7 @@ ${rows}
 </tbody></table></div>
 </details>
 </section>
-<footer><a href="${docs}" target="_top">Back to ${id}</a> · <a href="/viewer/THREE-LICENSE.txt">Three.js ${spec.three} MIT licence</a></footer>
+<footer><a href="${docs}" target="_top">Back to the assembly page</a> · <a href="/viewer/THREE-LICENSE.txt">Three.js ${spec.three} MIT licence</a></footer>
 </main>
 <script type="module" src="/viewer/boot.js"></script>
 </body>
@@ -210,9 +233,11 @@ function selfTest(spec) {
   const assets = (edit) => (bytes) => { const json = JSON.parse(bytes); edit(json); return Buffer.from(JSON.stringify(json)); };
   for (const [label, path, change, want] of [
     ['a tampered model', model(id), (b) => { const c = Buffer.from(b); c[c.length - 1] ^= 1; return c; }, /differs from the reviewed pin/],
-    ['a model older than its board', sources(id)[0], (b) => Buffer.concat([b, Buffer.from('\n')]), /stale model/],
+    ['a model older than the control board', SOURCES[0], (b) => Buffer.concat([b, Buffer.from('\n')]), /stale model/],
+    ['a model older than the core board', SOURCES[2], (b) => Buffer.concat([b, Buffer.from('\n')]), /stale model/],
     ['an unknown model node', model(id), renamed('J1~body~front', 'J1~body~fromt'), /unknown node/],
-    ['a part without a model', model(id), renamed('"J1~', '"J2~'), /parts without a model: J1/],
+    ['a part without a model', model(id), renamed('"control.J1~', '"control.J2~'), /parts without a model: control\.J1/],
+    ['a core part under the name of a control part', model(id), renamed('"core.U1~', '"core.J1~'), /core\.J1.* not on the board/],
     ['an unlisted model', ASSETS, assets((j) => { j.assets = j.assets.filter((a) => a.path !== published(id)); }), /not listed/],
     ['a listed model without a viewer', ASSETS, assets((j) => { j.assets.push({ path: 'viewer/stray.glb', reason: 'x' }); }), /stray\.glb: listed/],
   ]) {
@@ -228,7 +253,7 @@ if (mode === '--self-test') selfTest(spec);
 else if (mode === '--pin') {
   for (const variant of spec.variants) {
     const bytes = read(model(variant.id));
-    Object.assign(variant, { sha256: sha256(bytes), bytes: bytes.length, sources: Object.fromEntries(sources(variant.id).map((p) => [p, sha256(read(p))])) });
+    Object.assign(variant, { sha256: sha256(bytes), bytes: bytes.length, sources: Object.fromEntries(SOURCES.map((p) => [p, sha256(read(p))])) });
   }
   writeFileSync(join(ROOT, SPEC), JSON.stringify(spec, null, 2) + '\n');
   console.log(`Pinned ${spec.variants.length} models in ${SPEC}. Review the diff.`);

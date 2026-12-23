@@ -70,7 +70,7 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
         sys.exit(f'Unlisted public asset {sorted(extra)}')
     if absent := allowed - set(published):
         sys.exit(f'Missing public asset {sorted(absent)}')
-    models = {f'viewer/{v["id"]}/{v["id"]}-assembly.glb': v['sha256'] for v in VIEWERS}
+    models = {f'viewer/{v["id"]}/{v["id"]}.glb': v['sha256'] for v in VIEWERS}
     for name, data in published.items():
         if name.endswith('.glb') and hashlib.sha256(data).hexdigest() != models.get(name):
             sys.exit(f'Public model {name} differs from circuit/publication/viewers.json')

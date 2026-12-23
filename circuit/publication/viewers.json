@@ -2,5 +2,18 @@
   "schema_version": 1,
   "site": "https://tzdm-osc.zudolab.dev",
   "three": "0.180.0",
-  "variants": []
+  "variants": [
+    {
+      "id": "tzdm-osc-assembly",
+      "sha256": "a3cf9650838c3789f5b2ab85b9c5a3730239c1cf1959af106234df7f31e6c7c9",
+      "bytes": 5943020,
+      "sources": {
+        "hardware/control/cad/tzdm-osc-control.kicad_pcb": "910f9b1386d4f9367b5d8e080cb1facc9154b383f5c9bdadb188c789132e5512",
+        "hardware/control/cad/tzdm-osc-control-panel.kicad_pcb": "da326aae65ae0759e694991ed54cb1914b79f099cbfe38751e8af8aba606d758",
+        "hardware/core/cad/tzdm-osc-core.kicad_pcb": "30c3b747017c7ced93c93019a5b5bd4351d69c6cfda24c4afa303a258973f37b",
+        "hardware/shared/gen/model_geometry.py": "7d5c86463f576c986cc0534eafc90e4a245386e03c9d8856242084924996075a",
+        "hardware/shared/gen/interface.py": "c3078d136d9ab767208022fa0f7e091328b222597aae0d81899c6ceb26834616"
+      }
+    }
+  ]
 }

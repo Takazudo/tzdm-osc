@@ -424,9 +424,15 @@ def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t:
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
+            layers: dict = {}
             for mesh in trimesh.load(str(glb), force='scene').dump():
                 mesh.apply_translation([0, lift / 1000, 0])
-                scene.add_geometry(mesh, geom_name=name)
+                material = mesh.visual.material
+                layers.setdefault((material.alphaMode, *material.baseColorFactor), []).append(mesh)
+            for meshes in layers.values():      # KiCad writes thousands of small meshes; one per layer loads and draws faster
+                start = np.cumsum([0] + [len(m.vertices) for m in meshes])
+                scene.add_geometry(trimesh.Trimesh(np.vstack([m.vertices for m in meshes]), np.vstack([m.faces + n for m, n in zip(meshes, start)]),
+                                                   process=False, visual=meshes[0].visual.__class__(material=meshes[0].visual.material)), geom_name=name)
     solids = [f for b in boards for p in b['parts'].values()
               for f in stacked(placed_features(p, b['board_t'], b['front_z'], panel_t if panel else None), b['front_z'], b['name'])]
     for f in [*solids, *extra]:

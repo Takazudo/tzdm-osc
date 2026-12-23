@@ -12,6 +12,10 @@
     {
       "path": "img/tzdm-osc-core/layout.svg",
       "reason": "Layout image of the core board: copied from hardware/core/cad/drawings/tzdm-osc-core-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py. Published when the drawing exists."
+    },
+    {
+      "path": "viewer/tzdm-osc-assembly/tzdm-osc-assembly.glb",
+      "reason": "3D model of the module: copied from hardware/assembly/cad/tzdm-osc-assembly.glb by doc/viewer/build.mjs, which pins its hash in viewers.json. Project-made geometry and KiCad package models, no vendor CAD."
     }
   ]
 }
