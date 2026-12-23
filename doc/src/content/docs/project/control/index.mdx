@@ -1,0 +1,35 @@
+---
+title: "Control board and panel"
+description: "The front board: every control and jack, the octave ladder and the connectors to the core board."
+sidebar_position: 1
+---
+
+## Not laid out yet
+
+The schematic is done. The board and panel files are open in [issue 3](https://github.com/Takazudo/tzdm-osc/issues/3).
+
+## 23 parts, all passive
+
+| Parts | |
+| --- | --- |
+| SW1 | OCT, Alps Alpine SRBV160803 |
+| SW2, SW3 | RANGE and SYNC, Dailywell 2MS toggles |
+| RV1 to RV5 | TUNE, FINE, FM, PW, PWM, Bourns PTV09A-4025F-B103, 10 kΩ linear |
+| J1 to J8 | WQP518MA jacks |
+| R1 to R5 | Octave ladder, five 1 kΩ 0.1 % resistors, on the rear |
+| P1, P2 | Pin headers on the rear, 16 and 20 pins, to the core board |
+
+The board carries no supply rail and no chip. The input loads and the protection sit on the core board.
+
+## The panel positions are fixed
+
+Front view, millimetres from the top left corner of the panel.
+
+| Part | X | Y |
+| --- | --- | --- |
+| SW1 OCT | 11.50 | 22.00 |
+| RV1 TUNE | 31.75 | 22.00 |
+| RV2 FINE, SW2 RANGE, RV3 FM | 7.75, 20.15, 32.55 | 47.00, 48.40, 47.00 |
+| RV4 PW, SW3 SYNC, RV5 PWM | 7.75, 20.15, 32.55 | 67.00, 68.40, 67.00 |
+| J1 to J4: 1V/OCT, FM, PWM, SYNC | 5.00, 15.10, 25.20, 35.30 | 97.40 |
+| J5 to J8: SIN, TRI, SAW, PUL | 5.00, 15.10, 25.20, 35.30 | 112.20 |

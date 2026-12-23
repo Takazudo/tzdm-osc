@@ -1,0 +1,118 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-pm254v-12-h85",
+    "record_id": "rec-pm254v-12-16-h85",
+    "manufacturer": "XFCN",
+    "mpn": "PM254V-12-16-H85 and PM254V-12-20-H85",
+    "package": "PinSocket_2x08_P2.54mm_H8.5mm",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-osc.3dshapes/PinSocket_2x08_P2.54mm_H8.5mm.wrl",
+      "hardware/shared/lib/tzdm-osc.3dshapes/PinSocket_2x10_P2.54mm_H8.5mm.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: none.",
+    "evidence": [
+      "XFCN drawing PM254V-12-XX-H85 (LCSC mirror): SHEET 1/1"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-pm254v-12-16-h85-drawing": "9ff585d01965b5eaaffe77da7b6d10c431b8818283e72dfcf7a7ccc8fb423863",
+      "hardware/shared/lib/tzdm-osc.pretty/PinSocket_2x08_P2.54mm_H8.5mm.kicad_mod": "7ed5707072ac88d93e517c87906687fff5c24463dc372b799c8b37aae335a690",
+      "hardware/shared/lib/tzdm-osc.pretty/PinSocket_2x10_P2.54mm_H8.5mm.kicad_mod": "9235c8e05be5b8141144ea9005cda6e6b7f5619111cde0edb596a84056ab23b1"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "end": {
+        "value": 1.52,
+        "status": "dimensioned",
+        "locator": "table, body length 20.82 at 2x8 and 25.90 at 2x10"
+      },
+      "width": {
+        "value": 5.0,
+        "status": "dimensioned",
+        "locator": "top view, 5.0"
+      },
+      "body_depth": {
+        "value": 8.5,
+        "status": "dimensioned",
+        "locator": "side view, 8.50 +/-0.15"
+      },
+      "terminal_len": {
+        "value": 3.2,
+        "status": "dimensioned",
+        "locator": "side view, 3.2"
+      },
+      "contact": {
+        "value": 0.64,
+        "status": "dimensioned",
+        "locator": "front view, tail 0.64 x 0.40"
+      }
+    },
+    "output_sha256": {
+      "PinSocket_2x08_P2.54mm_H8.5mm features (canonical JSON)": "7a96dabd71e4ac4bd118b7e68208af1f10d1e1052d5023f72b1f5ebb08c94382",
+      "PinSocket_2x10_P2.54mm_H8.5mm features (canonical JSON)": "cff5afa391ee137f8f0966f0f08fe22f7d5784a33d2301e2989f3b80097a37c0",
+      "hardware/shared/lib/tzdm-osc.3dshapes/PinSocket_2x08_P2.54mm_H8.5mm.wrl": "b0091c162322512bfeb612514d4c04656549ecc47f76291079c55e9e6af63425",
+      "hardware/shared/lib/tzdm-osc.3dshapes/PinSocket_2x10_P2.54mm_H8.5mm.wrl": "697edb2e07af021e6d5702ac4d4c088c835951b44fa3b33733fa8803ba179bd7"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-osc:PinSocket_2x08_P2.54mm_H8.5mm",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-osc.3dshapes/PinSocket_2x08_P2.54mm_H8.5mm.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the body sits on"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "mated height with the plug"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

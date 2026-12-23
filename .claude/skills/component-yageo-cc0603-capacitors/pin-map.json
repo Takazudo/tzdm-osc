@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cc0603jrnpo9bn220",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "core C104: FM_CV, C301: PWM_CV, C302: PW_DRV, C401: TRI_A, C402: SAW_A, C403: PUL_A, C404: SIN_A"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "core C104: FM_INV, C301: PWM_INV, C302: PW_FB, C401: TRI_FB, C402: SAW_FB, C403: PUL_FB, C404: SIN_FB"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "core C101: OCT_P, C102: TUNE_W, C103: FINE_W, C105/C201/C207/C212/C304/C405: VCC, C106/C208/C305/C406: VEE, C202: VEE5, C211: CMP_REF, C303: VTRI_P"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "core C101/C102/C103: REF_RTN, C105/C106/C201/C202/C207/C208/C211/C212/C303/C304/C305/C405/C406: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

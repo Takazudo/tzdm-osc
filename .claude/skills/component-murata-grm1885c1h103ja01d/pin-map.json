@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-grm1885c1h103ja01d",
+      "record_id": "rec-grm1885c1h103ja01d",
+      "symbol": "C",
+      "footprint": "C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "core C203: SUM_RC, C204: LIN_RC"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "core C203/C204: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

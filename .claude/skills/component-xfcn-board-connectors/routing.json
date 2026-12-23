@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-pz254v-12-16p",
+      "record_id": "rec-pz254v-12-16p",
+      "aliases": {
+        "mpn": [
+          "PZ254V-12-16P"
+        ],
+        "lcsc": [
+          "C492425"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "board-to-board plug 16 position"
+        ]
+      },
+      "positive": [
+        "check PZ254V-12-16P pinout",
+        "board-to-board plug 16 position PZ254V-12-16P",
+        "audit C492425"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-pz254v-12-20p",
+      "record_id": "rec-pz254v-12-20p",
+      "aliases": {
+        "mpn": [
+          "PZ254V-12-20P"
+        ],
+        "lcsc": [
+          "C492427"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "board-to-board plug 20 position"
+        ]
+      },
+      "positive": [
+        "check PZ254V-12-20P pinout",
+        "board-to-board plug 20 position PZ254V-12-20P",
+        "audit C492427"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-pm254v-12-16-h85",
+      "record_id": "rec-pm254v-12-16-h85",
+      "aliases": {
+        "mpn": [
+          "PM254V-12-16-H85"
+        ],
+        "lcsc": [
+          "C46595985"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "board-to-board socket 16 position"
+        ]
+      },
+      "positive": [
+        "check PM254V-12-16-H85 pinout",
+        "board-to-board socket 16 position PM254V-12-16-H85",
+        "audit C46595985"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-pm254v-12-20-h85",
+      "record_id": "rec-pm254v-12-20-h85",
+      "aliases": {
+        "mpn": [
+          "PM254V-12-20-H85"
+        ],
+        "lcsc": [
+          "C46595987"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "board-to-board socket 20 position"
+        ]
+      },
+      "positive": [
+        "check PM254V-12-20-H85 pinout",
+        "board-to-board socket 20 position PM254V-12-20-H85",
+        "audit C46595987"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

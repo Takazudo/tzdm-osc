@@ -1,0 +1,321 @@
+{
+  "revision": "i1",
+  "generated_by": "hardware/shared/gen/interface.py",
+  "units": "mm",
+  "frame": "front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel",
+  "status": "Draft for review. Physical hold: no part has been fitted.",
+  "panel": {
+    "hp": 8,
+    "width": 40.3,
+    "height": 128.5,
+    "thickness": 1.6,
+    "thicknesses_checked": [
+      1.6,
+      2.0
+    ],
+    "fixing_holes": {
+      "H1": [
+        7.5,
+        3.0
+      ],
+      "H2": [
+        32.9,
+        3.0
+      ],
+      "H3": [
+        7.5,
+        125.5
+      ],
+      "H4": [
+        32.9,
+        125.5
+      ]
+    },
+    "fixing_hole_diameter": 3.2
+  },
+  "boards": {
+    "outline_x": [
+      0.15,
+      40.15
+    ],
+    "outline_y": [
+      9.35,
+      119.15
+    ],
+    "thickness": 1.6
+  },
+  "depth": {
+    "control_front": 9.0,
+    "gap_between_boards": 11.0,
+    "core_front": 21.6,
+    "core_rear": 23.2,
+    "power_header_top": 32.1,
+    "mated_cable_top": 41.3
+  },
+  "panel_parts": {
+    "SW1": {
+      "function": "OCT",
+      "x": 11.5,
+      "y": 22.0,
+      "rotation": 0,
+      "MPN": "SRBV160803",
+      "Manufacturer": "Alps Alpine",
+      "LCSC": "C470374",
+      "footprint": "SRBV160803"
+    },
+    "RV1": {
+      "function": "TUNE",
+      "x": 31.75,
+      "y": 22.0,
+      "rotation": 0,
+      "MPN": "PTV09A-4025F-B103",
+      "Manufacturer": "Bourns",
+      "LCSC": "C7262626",
+      "footprint": "PTV09A-4020F"
+    },
+    "RV2": {
+      "function": "FINE",
+      "x": 7.75,
+      "y": 47.0,
+      "rotation": 0,
+      "MPN": "PTV09A-4025F-B103",
+      "Manufacturer": "Bourns",
+      "LCSC": "C7262626",
+      "footprint": "PTV09A-4020F"
+    },
+    "SW2": {
+      "function": "RANGE",
+      "x": 20.15,
+      "y": 48.4,
+      "rotation": 90,
+      "MPN": "2MS1T1B1M2QES-5",
+      "Manufacturer": "Dailywell",
+      "LCSC": "C908280",
+      "footprint": "Toggle_Dailywell_2MS_T1B1M2"
+    },
+    "RV3": {
+      "function": "FM",
+      "x": 32.55,
+      "y": 47.0,
+      "rotation": 0,
+      "MPN": "PTV09A-4025F-B103",
+      "Manufacturer": "Bourns",
+      "LCSC": "C7262626",
+      "footprint": "PTV09A-4020F"
+    },
+    "RV4": {
+      "function": "PW",
+      "x": 7.75,
+      "y": 67.0,
+      "rotation": 0,
+      "MPN": "PTV09A-4025F-B103",
+      "Manufacturer": "Bourns",
+      "LCSC": "C7262626",
+      "footprint": "PTV09A-4020F"
+    },
+    "SW3": {
+      "function": "SYNC",
+      "x": 20.15,
+      "y": 68.4,
+      "rotation": 90,
+      "MPN": "2MS3T1B1M2QES",
+      "Manufacturer": "Dailywell",
+      "LCSC": "",
+      "footprint": "Toggle_Dailywell_2MS_T1B1M2"
+    },
+    "RV5": {
+      "function": "PWM",
+      "x": 32.55,
+      "y": 67.0,
+      "rotation": 0,
+      "MPN": "PTV09A-4025F-B103",
+      "Manufacturer": "Bourns",
+      "LCSC": "C7262626",
+      "footprint": "PTV09A-4020F"
+    },
+    "J1": {
+      "function": "1V/OCT",
+      "x": 5.0,
+      "y": 97.4,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J2": {
+      "function": "FM",
+      "x": 15.1,
+      "y": 97.4,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J3": {
+      "function": "PWM",
+      "x": 25.2,
+      "y": 97.4,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J4": {
+      "function": "SYNC",
+      "x": 35.3,
+      "y": 97.4,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J5": {
+      "function": "SIN",
+      "x": 5.0,
+      "y": 112.2,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J6": {
+      "function": "TRI",
+      "x": 15.1,
+      "y": 112.2,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J7": {
+      "function": "SAW",
+      "x": 25.2,
+      "y": 112.2,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    },
+    "J8": {
+      "function": "PUL",
+      "x": 35.3,
+      "y": 112.2,
+      "rotation": 0,
+      "MPN": "WQP518MA",
+      "Manufacturer": "Qingpu",
+      "LCSC": "",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+    }
+  },
+  "connectors": {
+    "P1": {
+      "pin1_x": 11.26,
+      "pin1_y": 35.03,
+      "rotation": 0,
+      "pitch": 2.54,
+      "rows": "odd pins above, even pins below, pin 1 at the left, seen from the front on both boards",
+      "control_board_rear": {
+        "MPN": "PZ254V-12-16P",
+        "Manufacturer": "XFCN",
+        "LCSC": "C492425",
+        "footprint": "PinHeader_2x08_P2.54mm_RearMate"
+      },
+      "core_board_front": {
+        "MPN": "PM254V-12-16-H85",
+        "Manufacturer": "XFCN",
+        "LCSC": "C46595985",
+        "footprint": "PinSocket_2x08_P2.54mm_H8.5mm"
+      },
+      "pins": {
+        "1": "REF5",
+        "2": "REF_RTN",
+        "3": "GND",
+        "4": "OCT_SEL",
+        "5": "TUNE_W",
+        "6": "GND",
+        "7": "GND",
+        "8": "FINE_W",
+        "9": "REF_RTN",
+        "10": "GND",
+        "11": "FM_BUF",
+        "12": "GND",
+        "13": "FM_W",
+        "14": "GND",
+        "15": "RANGE_CTL",
+        "16": "GND"
+      }
+    },
+    "P2": {
+      "pin1_x": 8.72,
+      "pin1_y": 78.93,
+      "rotation": 0,
+      "pitch": 2.54,
+      "rows": "odd pins above, even pins below, pin 1 at the left, seen from the front on both boards",
+      "control_board_rear": {
+        "MPN": "PZ254V-12-20P",
+        "Manufacturer": "XFCN",
+        "LCSC": "C492427",
+        "footprint": "PinHeader_2x10_P2.54mm_RearMate"
+      },
+      "core_board_front": {
+        "MPN": "PM254V-12-20-H85",
+        "Manufacturer": "XFCN",
+        "LCSC": "C46595987",
+        "footprint": "PinSocket_2x10_P2.54mm_H8.5mm"
+      },
+      "pins": {
+        "1": "PITCH_IN",
+        "2": "GND",
+        "3": "GND",
+        "4": "FM_IN",
+        "5": "PWM_IN",
+        "6": "PW_W",
+        "7": "PWM_BUF",
+        "8": "PWM_W",
+        "9": "GND",
+        "10": "SYNC_IN",
+        "11": "SYNC_GATE",
+        "12": "SOFT_DRV",
+        "13": "HARD_DRV",
+        "14": "GND",
+        "15": "SIN",
+        "16": "TRI",
+        "17": "GND",
+        "18": "GND",
+        "19": "SAW",
+        "20": "PUL"
+      }
+    }
+  },
+  "spacers": {
+    "positions": {
+      "M1": [
+        4.9,
+        36.3
+      ],
+      "M2": [
+        35.4,
+        36.3
+      ],
+      "M3": [
+        4.9,
+        86.2
+      ],
+      "M4": [
+        35.4,
+        86.2
+      ]
+    },
+    "length": 11.0,
+    "hole_diameter": 3.2,
+    "keep_out_diameter": 7.0,
+    "part": "M3 x 11 mm female-female hex spacer, trial size"
+  }
+}

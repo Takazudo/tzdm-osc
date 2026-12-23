@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-mc79l05acdr-load",
+      "record_ids": [
+        "rec-mc79l05acdr"
+      ],
+      "fact_ids": [
+        "fact-mc79l05acdr-output-voltage",
+        "fact-mc79l05acdr-thermal"
+      ],
+      "conditions": "Load: the negative supply current of U1. Power is at most (12.6 V - 4.75 V) times the sum of that current and the bias current. Check the regulator voltage before U1 is soldered.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

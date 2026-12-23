@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ref5050aidgkr-output-capacitor",
+      "record_ids": [
+        "rec-ref5050aidgkr"
+      ],
+      "fact_ids": [
+        "fact-ref5050aidgkr-output-cap"
+      ],
+      "conditions": "1.2 ohm in series with 10 uF at the output keeps the capacitor inside the required range of value and series resistance.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-ref5050aidgkr-return",
+      "record_ids": [
+        "rec-ref5050aidgkr"
+      ],
+      "fact_ids": [
+        "fact-ref5050aidgkr-accuracy-drift"
+      ],
+      "conditions": "The reference return joins GND once, beside the reference. Octave accuracy between steps rests on the 0.1 % ladder, not on the absolute 5 V.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

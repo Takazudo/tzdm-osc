@@ -1,0 +1,181 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-srbv160803",
+    "record_id": "rec-srbv160803",
+    "manufacturer": "Alps Alpine",
+    "mpn": "SRBV160803",
+    "package": "SRBV160803",
+    "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-osc.3dshapes/SRBV160803.wrl"
+    ],
+    "formats": [
+      "wrl",
+      "features written into the assembly GLBs"
+    ],
+    "units": "mm (footprint frame: x right, y down; h above the mounting face); WRL in KiCad 0.1 inch units",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: knob_d.",
+    "evidence": [
+      "Alps Alpine SRBV Series catalogue, Update 2510, page 4: Drawing No.7 and mounting holes"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-srbv160803-catalogue": "4389058192ce8e89188d5c1c0f23de85945916542cd477ba04f3c75ac9f69ec8",
+      "hardware/shared/lib/tzdm-osc.pretty/SRBV160803.kicad_mod": "a0caf25cbe0f43580d7ea2be1c6b3ca8f369275ed972ef6b51a90eaeb72384ff"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py",
+    "tool_version": "committed with this receipt",
+    "parameters": {
+      "body_w": {
+        "value": 16.2,
+        "status": "dimensioned",
+        "locator": "view A, 16.2"
+      },
+      "support_w": {
+        "value": 18.2,
+        "status": "dimensioned",
+        "locator": "side view, 18.2 over the support legs"
+      },
+      "axis_to_top": {
+        "value": 10.5,
+        "status": "dimensioned",
+        "locator": "view A, 10.5"
+      },
+      "axis_to_bottom": {
+        "value": 8.0,
+        "status": "dimensioned",
+        "locator": "view A, 8"
+      },
+      "body_depth": {
+        "value": 7.5,
+        "status": "dimensioned",
+        "locator": "side view, 7.5 from the board to the body front"
+      },
+      "bushing_d": {
+        "value": 9.0,
+        "status": "dimensioned",
+        "locator": "side view, M9 x 0.75"
+      },
+      "bushing_h": {
+        "value": 7.0,
+        "status": "dimensioned",
+        "locator": "side view, 7 from the body front"
+      },
+      "shaft_d": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "shaft 6"
+      },
+      "shaft_l": {
+        "value": 15.0,
+        "status": "dimensioned",
+        "locator": "table, L = 15 +/-0.5 from the body front"
+      },
+      "key_w": {
+        "value": 3.0,
+        "status": "dimensioned",
+        "locator": "view A, locating key 3 +0/-0.2"
+      },
+      "key_t": {
+        "value": 0.8,
+        "status": "dimensioned",
+        "locator": "side view, key 0.8 thick"
+      },
+      "key_h": {
+        "value": 2.4,
+        "status": "dimensioned",
+        "locator": "side view, key 2.4 from the body front"
+      },
+      "terminal_len": {
+        "value": 3.5,
+        "status": "dimensioned",
+        "locator": "side view, 3.5 behind the board mounting face"
+      },
+      "washer_d": {
+        "value": 14.0,
+        "status": "dimensioned",
+        "locator": "hardware table of the retained record, washer 14 x 9.1 x 0.5"
+      },
+      "washer_h": {
+        "value": 0.5,
+        "status": "dimensioned",
+        "locator": "as above"
+      },
+      "nut_d": {
+        "value": 12.7,
+        "status": "dimensioned",
+        "locator": "hardware table of the retained record, nut 11 across flats, 12.7 across corners"
+      },
+      "nut_h": {
+        "value": 2.0,
+        "status": "dimensioned",
+        "locator": "as above"
+      },
+      "knob_d": {
+        "value": 16.0,
+        "status": "trial",
+        "locator": "UNSOURCED, project trial"
+      }
+    },
+    "output_sha256": {
+      "SRBV160803 features (canonical JSON)": "f0fb4231da257f3b136e467e99b9b89abcdb2d8ae0811065deaaf8a5a65fd304",
+      "hardware/shared/lib/tzdm-osc.3dshapes/SRBV160803.wrl": "66009a519dfa029b29a81c2913a3a50105489503978ef1a8a36ad3dd333ba2e7"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-osc:SRBV160803",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-osc.3dshapes/SRBV160803.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the face of the board that the body sits on"
+  },
+  "checks": {
+    "performed": [
+      "drawing dimensions against the parameters",
+      "pad positions against the footprint"
+    ],
+    "remaining_physical_checks": [
+      "shim between the body front and the panel",
+      "locating key in its panel slot",
+      "nut on the panel"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied"
+  }
+}

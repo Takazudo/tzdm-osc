@@ -1,0 +1,312 @@
+{
+  "circuit_sha256": "fa4427cd9c65c7f629b0e7b0fe77998aa588cef71cbbe4031dcf74ba13322e1e",
+  "ngspice": "42",
+  "model": {
+    "part": "OPA4197IPWR (the model covers OPAx197)",
+    "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+    "url": "https://www.ti.com/lit/zip/SBOMA34",
+    "zip_sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5",
+    "file": "OPAx197.LIB",
+    "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5"
+  },
+  "model_note": "Noise generators of the op amp model are removed for convergence: noise is not simulated. Diodes are data-sheet fits. Equations at 25 C, ngspice at 27 C.",
+  "gates": {
+    "Pulse width over the PW travel, and pin 5 under full modulation": {
+      "limit": "3 to 6 %, 45 to 55 %, 90 to 97 %; pin 5 from -0.5 V to VCC/3 + 0.5 V",
+      "result": "3.6 / 48.5 / 94.0 %; pin 5 -0.251 to 4.132 V",
+      "status": "PASS",
+      "basis": "ideal op amps, fitted diode model; triangle peak at the typical VCC/3 of the AS3340 data sheet",
+      "detail": {
+        "pulse width over the PW travel (%)": [
+          3.6,
+          48.5,
+          94.0
+        ],
+        "triangle peak VCC/3 (V)": 3.883,
+        "pin 5 under full modulation (V)": [
+          -0.251,
+          4.132
+        ]
+      }
+    },
+    "Pitch voltage path, worst octave step after calibration": {
+      "limit": "2 mV or less",
+      "result": "1.87 mV = 2.24 cents",
+      "status": "PASS",
+      "basis": "calculation, worst case of all tolerances",
+      "budget": {
+        "octave step from resistor mismatch (mV)": 1.746,
+        "match trimmer setting (mV)": 0.1,
+        "followers (mV)": 0.02,
+        "total (mV)": 1.866,
+        "without the match trimmer (mV)": 4.766,
+        "match trimmer range (%)": 0.36,
+        "match range needed (%)": 0.3
+      }
+    },
+    "Control range, nothing patched, VCO": {
+      "limit": "3.8 Hz to 2.2 kHz within 10 %",
+      "result": "3.77 Hz to 2269 Hz, centre 65.41 Hz",
+      "status": "PASS",
+      "basis": "AS3340 data sheet equations, no chip model"
+    },
+    "Control range, nothing patched, LFO": {
+      "limit": "about 100 times lower",
+      "result": "0.0373 Hz to 22.5 Hz, 101 times lower",
+      "status": "PASS",
+      "basis": "AS3340 data sheet equations, no chip model"
+    },
+    "Smallest current into pin 15, nothing patched": {
+      "limit": "above 0",
+      "result": "14.4 uA",
+      "status": "PASS",
+      "basis": "calculation",
+      "centre": "55.6 uA",
+      "largest": "106.7 uA"
+    },
+    "Output levels into 100 k, VCC 11.0 to 12.3 V": {
+      "limit": "+/-5 V within 10 %, centred within 100 mV",
+      "result": "-4.60 / +4.66 V at worst, centre within 33 mV",
+      "status": "PASS",
+      "basis": "TI op amp model; ideal sources at the typical levels of the AS3340 data sheet",
+      "levels": {
+        "TRI, VCC 11.0 V": {
+          "low": -4.694,
+          "high": 4.693,
+          "centre_mV": -0.8
+        },
+        "TRI, VCC 11.65 V": {
+          "low": -4.972,
+          "high": 4.97,
+          "centre_mV": -0.8
+        },
+        "TRI, VCC 12.3 V": {
+          "low": -5.249,
+          "high": 5.247,
+          "centre_mV": -0.9
+        },
+        "TRI, VCC 11.65 V, pair mismatch +2 mV": {
+          "low": -4.972,
+          "high": 4.97,
+          "centre_mV": -0.8
+        },
+        "TRI, VCC 11.65 V, pair mismatch -2 mV": {
+          "low": -4.972,
+          "high": 4.97,
+          "centre_mV": -0.8
+        },
+        "SAW, VCC 11.0 V": {
+          "low": -4.694,
+          "high": 4.751,
+          "centre_mV": 28.5
+        },
+        "SAW, VCC 11.65 V": {
+          "low": -4.972,
+          "high": 5.032,
+          "centre_mV": 30.2
+        },
+        "SAW, VCC 12.3 V": {
+          "low": -5.249,
+          "high": 5.313,
+          "centre_mV": 31.8
+        },
+        "SAW, VCC 11.65 V, pair mismatch +2 mV": {
+          "low": -4.972,
+          "high": 5.032,
+          "centre_mV": 30.2
+        },
+        "SAW, VCC 11.65 V, pair mismatch -2 mV": {
+          "low": -4.972,
+          "high": 5.032,
+          "centre_mV": 30.2
+        },
+        "PUL, VCC 11.0 V": {
+          "low": -4.601,
+          "high": 4.661,
+          "centre_mV": 29.9
+        },
+        "PUL, VCC 11.65 V": {
+          "low": -4.873,
+          "high": 4.936,
+          "centre_mV": 31.6
+        },
+        "PUL, VCC 12.3 V": {
+          "low": -5.145,
+          "high": 5.212,
+          "centre_mV": 33.4
+        },
+        "PUL, VCC 11.65 V, pair mismatch +2 mV": {
+          "low": -4.873,
+          "high": 4.936,
+          "centre_mV": 31.6
+        },
+        "PUL, VCC 11.65 V, pair mismatch -2 mV": {
+          "low": -4.873,
+          "high": 4.936,
+          "centre_mV": 31.6
+        },
+        "SIN, VCC 11.0 V": {
+          "low": -4.647,
+          "high": 4.715,
+          "centre_mV": -0.0
+        },
+        "SIN, VCC 11.65 V": {
+          "low": -4.963,
+          "high": 5.037,
+          "centre_mV": 0.1
+        },
+        "SIN, VCC 12.3 V": {
+          "low": -5.277,
+          "high": 5.356,
+          "centre_mV": 0.2
+        },
+        "SIN, VCC 11.65 V, pair mismatch +2 mV": {
+          "low": -4.963,
+          "high": 5.037,
+          "centre_mV": 0.1
+        },
+        "SIN, VCC 11.65 V, pair mismatch -2 mV": {
+          "low": -4.963,
+          "high": 5.037,
+          "centre_mV": 0.1
+        }
+      },
+      "resistor_tolerance": {
+        "TRI": {
+          "peaks (V)": [
+            -5.032,
+            5.07
+          ],
+          "centre (mV)": [
+            -29,
+            28
+          ]
+        },
+        "SAW": {
+          "peaks (V)": [
+            -5.032,
+            5.105
+          ],
+          "centre (mV)": [
+            14,
+            47
+          ]
+        },
+        "PUL": {
+          "peaks (V)": [
+            -4.988,
+            5.031
+          ],
+          "centre (mV)": [
+            -24,
+            98
+          ]
+        }
+      }
+    },
+    "Sine distortion": {
+      "limit": "3 % or less",
+      "result": "2.08 % at worst, 1.52 % nominal",
+      "status": "PASS",
+      "basis": "model only: generic transistor pair, ideal triangle",
+      "cases": {
+        "VCC 11.0 V": 0.99,
+        "VCC 11.65 V": 1.52,
+        "VCC 12.3 V": 2.08,
+        "VCC 11.65 V, pair mismatch +2 mV": 1.52,
+        "VCC 11.65 V, pair mismatch -2 mV": 1.52
+      }
+    },
+    "Phase margin of every amplifier, 1 nF on every output jack": {
+      "limit": "45 degrees or more",
+      "result": "63.9 degrees",
+      "status": "PASS",
+      "basis": "TI op amp model",
+      "worst": "U6 section 1, crossover 8.71 MHz",
+      "all": {
+        "U6 section 1": 63.9,
+        "U6 section 2": 63.9,
+        "U6 section 3": 65.9,
+        "U6 section 4": 70.3,
+        "U7 section 1": 65.9,
+        "U7 section 2": 70.3,
+        "U7 section 3": 73.3,
+        "U7 section 4": 64.2,
+        "U8 section 1": 81.1,
+        "U8 section 2": 75.8,
+        "U8 section 3": 79.3,
+        "U8 section 4": 79.4
+      }
+    },
+    "One output shorted to GND, VCC 12.3 V": {
+      "limit": "1 k below 0.25 W",
+      "result": "0.029 W, 5.4 mA",
+      "status": "PASS",
+      "basis": "TI op amp model"
+    },
+    "+/-12 V into any input with the module off": {
+      "limit": "clamp 160 mA; op amp inputs 10 mA or less",
+      "result": "2.47 mA from the source",
+      "status": "PASS",
+      "basis": "fitted diode models",
+      "note": "Unpowered chips have no model. The source current flows through the series resistor and bounds every input current.",
+      "by_input": {
+        "PITCH_IN": "2.47 mA, node +0.94 V",
+        "FM_IN": "2.47 mA, node +0.94 V",
+        "PWM_IN": "2.47 mA, node +0.94 V",
+        "SYNC_IN": "0.24 mA, node +0.25 V"
+      }
+    }
+  },
+  "not run": {
+    "V/oct tracking of the real chip": "no maker model exists; bench item",
+    "Temperature drift": "bench item",
+    "Soft and hard sync behaviour": "no maker model exists; bench item",
+    "Start-up of the oscillator": "bench item",
+    "Noise and jitter": "bench item"
+  },
+  "report": {
+    "pitch currents at pin 15 (uA): lowest, centre, highest": {
+      "octave switch": [
+        0.0,
+        20.0,
+        50.0
+      ],
+      "TUNE": [
+        0.0,
+        20.16,
+        40.32
+      ],
+      "FINE": [
+        0.0,
+        1.0,
+        2.01
+      ],
+      "bias, set by the base frequency trimmer": [
+        14.39,
+        14.39,
+        14.39
+      ]
+    },
+    "frequency at zero base voltage (Hz)": 1250.0,
+    "multiplier current It (uA)": 98.12,
+    "base frequency trimmer range (octaves around the setting)": [
+      -0.44,
+      0.56
+    ],
+    "sine trimmer positions (0 to 1)": {
+      "pair mismatch +0 mV": {
+        "symmetry": 0.479,
+        "level": 0.554
+      },
+      "pair mismatch +2 mV": {
+        "symmetry": 0.57,
+        "level": 0.554
+      },
+      "pair mismatch -2 mV": {
+        "symmetry": 0.389,
+        "level": 0.554
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bcm847bs-115",
+  "records": [
+    {
+      "record_id": "rec-bcm847bs-115",
+      "line_id": "line-bcm847bs-115",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BCM847BS,115",
+      "manufacturer": "Nexperia",
+      "lcsc": "C396099",
+      "package": "SOT363 (SC-88)",
+      "source_ids": [
+        "src-bcm847bs-115-datasheet",
+        "src-bcm847bs-115-jlcpcb",
+        "src-bcm847bs-115-project"
+      ],
+      "fact_ids": [
+        "fact-bcm847bs-115-manufacturer",
+        "fact-bcm847bs-115-orderable-identity",
+        "fact-bcm847bs-115-pinout",
+        "fact-bcm847bs-115-vbe-matching",
+        "fact-bcm847bs-115-package-land",
+        "fact-bcm847bs-115-lcsc-identity",
+        "fact-bcm847bs-115-application",
+        "fact-bcm847bs-115-procurement",
+        "fact-bcm847bs-115-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

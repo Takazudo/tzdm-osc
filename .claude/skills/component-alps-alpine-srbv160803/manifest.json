@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "component-alps-alpine-srbv160803",
+  "records": [
+    {
+      "record_id": "rec-srbv160803",
+      "line_id": "line-srbv160803",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "SRBV160803",
+      "manufacturer": "Alps Alpine",
+      "lcsc": "C470374",
+      "package": "rotary switch, 1 pole 6 positions, 30 degrees, M9 bushing (THT)",
+      "source_ids": [
+        "src-srbv160803-catalogue",
+        "src-srbv160803-shaft",
+        "src-srbv160803-hardware",
+        "src-srbv160803-outline-specifications",
+        "src-srbv160803-jlcpcb",
+        "src-srbv160803-project"
+      ],
+      "fact_ids": [
+        "fact-srbv160803-pin",
+        "fact-srbv160803-manufacturer",
+        "fact-srbv160803-envelope",
+        "fact-srbv160803-shaft",
+        "fact-srbv160803-hardware",
+        "fact-srbv160803-operating-temperature",
+        "fact-srbv160803-panel-fit",
+        "fact-srbv160803-lcsc-identity",
+        "fact-srbv160803-application",
+        "fact-srbv160803-procurement",
+        "fact-srbv160803-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-srbv160803-break"
+      ],
+      "open_domains": [
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

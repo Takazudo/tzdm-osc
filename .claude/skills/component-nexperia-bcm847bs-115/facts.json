@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bcm847bs-115-manufacturer",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "src-bcm847bs-115-datasheet: title block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-orderable-identity",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "manufacturer": "Nexperia",
+        "mpn": "BCM847BS,115",
+        "package": "SOT-363"
+      },
+      "unit": "NONE",
+      "conditions": "Exact complete orderable identifier in the selected package; does not establish supplier stock.",
+      "locator": "Section/table audit: src-bcm847bs-115-datasheet: retained source does not establish complete exact MPN BCM847BS,115; the packing suffix comes from the listing",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-pinout",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 E1 -> pad 1; pin 2 B1 -> pad 2; pin 3 C2 -> pad 3; pin 4 E2 -> pad 4; pin 5 B2 -> pad 5; pin 6 C1 -> pad 6",
+      "unit": "NONE",
+      "conditions": "Manufacturer pin functions are source-backed only when a retained primary document names the product family.",
+      "locator": "src-bcm847bs-115-datasheet: Pin configuration/function table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-vbe-matching",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-datasheet",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "maximum_difference": 2
+      },
+      "unit": "mV",
+      "conditions": "BCM847BS per device; VCE=5 V; IC=2 mA; TAmb=25 C.",
+      "locator": "src-bcm847bs-115-datasheet: PDF page index 0, printed page 1, Table 1 quick reference, VBE1-VBE2 matching row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-package-land",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "SOT363 (SC-88); project land tzdm-osc:SOT-363_SC-70-6",
+      "unit": "NONE",
+      "conditions": "Outline type only; land dimensions follow the KiCad IPC family pattern.",
+      "locator": "Package outline table and figure SOT363",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-lcsc-identity",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C396099",
+        "manufacturer": "Nexperia",
+        "mpn": "BCM847BS,115",
+        "variant": "listed model BCM847BS,115, brand Nexperia, package TSSOP-6; JLCPCB library Extended; stock 8890 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C396099",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-application",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-project",
+      "class": "PROJECT_STATE",
+      "value": "Q1 rounds the triangle into a sine. Placed on the core board: Q1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The worked values are on the circuit review page of the docs. No oscillator of this design has been built.",
+      "locator": "Section BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-procurement",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C396099: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bcm847bs-115-mechanical-fit",
+      "record_id": "rec-bcm847bs-115",
+      "source_id": "src-bcm847bs-115-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

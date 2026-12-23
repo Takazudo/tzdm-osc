@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "contract": "For each line, the validator constructs literal positive queries for exact MPN, exact LCSC, manufacturer plus MPN, and function plus MPN; every query must resolve directly and uniquely. The negative query must resolve no line.",
+  "cases": [
+    {
+      "line_id": "line-wqp518ma",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-ptv09a-4025f-b103",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-srbv160803",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-toggle-2ms1t1b1m2qes-5",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-toggle-2ms3t1b1m2qes",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-pz254v-12-16p",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-pz254v-12-20p",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-pm254v-12-16-h85",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-pm254v-12-20-h85",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-as3340ad",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-ref5050aidgkr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-mc79l05acdr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tmux6112pwr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-lm393bipwr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-opa4197ipwr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-bcm847bs-115",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-bav199-7-f",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-bat54s-215",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-littelfuse-1206l016wr",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tc33x-2-501e",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tc33x-2-102e",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tc33x-2-103e",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tc33x-2-203e",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-tc33x-2-503e",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd071kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd071k5l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd075k76l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd0710kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd0723k2l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rt0603brd07100kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603jr-070rl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-071r2l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07100rl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07390rl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07470rl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-071kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-074k7l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-078k66l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0715kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0720kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0724kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0727kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-0761k9l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07100kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07124kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07200kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-07499kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-071m2l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603fr-072m49l",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc0603jr-0722ml",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-rc1206fr-071kl",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn220",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cl10c102jb8nnnc",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-grm1885c1h103ja01d",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb104",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cga5l2c0g1h104jt0y0n",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cl10a105kb8nnnc",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "negative": "unrelated supplier 999999 item 10"
+    }
+  ]
+}

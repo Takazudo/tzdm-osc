@@ -1,0 +1,35 @@
+---
+title: "Core board"
+description: "The rear board: oscillator chip, pitch summing, pulse width, sync, output shaping, power and trimmers."
+sidebar_position: 1
+---
+
+## Not laid out yet
+
+The schematic is done. The board files are open in [issue 4](https://github.com/Takazudo/tzdm-osc/issues/4).
+
+## 143 parts in five blocks
+
+| Block | Main parts |
+| --- | --- |
+| Power | P3 header, a diode and a resettable fuse per rail, U2 REF5050 5 V reference, U3 MC79L05 −5 V regulator |
+| Pitch | U6 OPA4197: 1V/OCT follower, octave follower, FM buffer and attenuverter |
+| Oscillator | U1 AS3340AD, timing capacitors, U4 TMUX6112 range switch, one half of U5 LM393 for sync |
+| Pulse width | U7 OPA4197: PWM buffer and attenuverter, sum, VCC/3 follower |
+| Shaping | U8 OPA4197 output amplifiers, the other half of U5 for the pulse, Q1 BCM847BS sine shaper |
+
+The [circuit review](/docs/architecture/circuit-review/) has the values and their calculation.
+
+## Seven trimmers face the rear
+
+They stay in reach while the module is assembled.
+
+| Trimmer | Value | Sets |
+| --- | --- | --- |
+| RV102 | 10 kΩ | Base frequency |
+| RV202 | 500 Ω | Volts per octave |
+| RV101 | 1 kΩ | Octave switch, matched to the 1V/OCT input |
+| RV201 | 10 kΩ | Temperature compensation |
+| RV203 | 20 kΩ | Tracking at high frequencies |
+| RV401 | 50 kΩ | Sine symmetry |
+| RV402 | 10 kΩ | Sine level |

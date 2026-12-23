@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-mc79l05acdr",
+  "records": [
+    {
+      "record_id": "rec-mc79l05acdr",
+      "line_id": "line-mc79l05acdr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "MC79L05ACDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C7374",
+      "package": "SOIC-8 (D)",
+      "source_ids": [
+        "src-mc79l05acdr-ds",
+        "src-mc79l05acdr-jlcpcb",
+        "src-mc79l05acdr-project"
+      ],
+      "fact_ids": [
+        "fact-mc79l05acdr-manufacturer",
+        "fact-mc79l05acdr-orderable-identity",
+        "fact-mc79l05acdr-pinout",
+        "fact-mc79l05acdr-input-absolute",
+        "fact-mc79l05acdr-input-recommended",
+        "fact-mc79l05acdr-output-voltage",
+        "fact-mc79l05acdr-dropout-bias",
+        "fact-mc79l05acdr-capacitors",
+        "fact-mc79l05acdr-thermal",
+        "fact-mc79l05acdr-lcsc-identity",
+        "fact-mc79l05acdr-application",
+        "fact-mc79l05acdr-procurement",
+        "fact-mc79l05acdr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-mc79l05acdr-load"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

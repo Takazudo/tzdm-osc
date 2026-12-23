@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bcm847bs-115",
+      "record_id": "rec-bcm847bs-115",
+      "aliases": {
+        "mpn": [
+          "BCM847BS,115"
+        ],
+        "lcsc": [
+          "C396099"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "matched NPN pair for the sine shaper"
+        ]
+      },
+      "positive": [
+        "check BCM847BS,115 pinout",
+        "matched NPN pair for the sine shaper BCM847BS,115",
+        "audit C396099"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

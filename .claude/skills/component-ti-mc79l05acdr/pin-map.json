@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-mc79l05acdr",
+      "record_id": "rec-mc79l05acdr",
+      "symbol": "MC79L05ACDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "OUTPUT",
+          "footprint_pad": "1",
+          "function": "regulated output",
+          "net": "core U3: VEE5"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "COMMON",
+          "footprint_pad": "5",
+          "function": "ground",
+          "net": "core U3: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "NC",
+          "footprint_pad": "4",
+          "function": "no internal connection",
+          "net": "core U3: no connection"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "NC",
+          "footprint_pad": "8",
+          "function": "no internal connection",
+          "net": "core U3: no connection"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "INPUT",
+          "footprint_pad": "2",
+          "function": "input, internally connected",
+          "net": "core U3: VEE"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "INPUT",
+          "footprint_pad": "3",
+          "function": "input, internally connected",
+          "net": "core U3: VEE"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "INPUT",
+          "footprint_pad": "6",
+          "function": "input, internally connected",
+          "net": "core U3: VEE"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "INPUT",
+          "footprint_pad": "7",
+          "function": "input, internally connected",
+          "net": "core U3: VEE"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}
