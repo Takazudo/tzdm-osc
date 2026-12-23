@@ -1,35 +1,123 @@
 ---
 title: "Core board"
-description: "The rear board: oscillator chip, pitch summing, pulse width, sync, output shaping, power and trimmers."
+description: "The rear board: layout, trimmer and probe map, nets, checks and holds."
 sidebar_position: 1
 ---
 
-## Not laid out yet
+The core board holds the oscillator chip, pitch summing, pulse width, sync, output shaping and the power entry. **Physical hold:** nothing is ordered, built or measured.
 
-The schematic is done. The board files are open in [issue 4](https://github.com/Takazudo/tzdm-osc/issues/4).
+## All 143 parts fit on 40.0 × 109.8 mm
 
-## 143 parts in five blocks
-
-| Block | Main parts |
+| Item | Value |
 | --- | --- |
-| Power | P3 header, a diode and a resettable fuse per rail, U2 REF5050 5 V reference, U3 MC79L05 −5 V regulator |
-| Pitch | U6 OPA4197: 1V/OCT follower, octave follower, FM buffer and attenuverter |
-| Oscillator | U1 AS3340AD, timing capacitors, U4 TMUX6112 range switch, one half of U5 LM393 for sync |
-| Pulse width | U7 OPA4197: PWM buffer and attenuverter, sum, VCC/3 follower |
-| Shaping | U8 OPA4197 output amplifiers, the other half of U5 for the pulse, Q1 BCM847BS sine shaper |
+| Board | 40.0 × 109.8 mm, 4 layers, 1.6 mm |
+| Front | Sockets P1 and P2 toward the control board, four spacer holes |
+| Rear | 141 parts: power header, seven trimmers and all surface-mount parts |
+| Depth behind the panel | 32.1 mm to the top of the power header, 41.3 mm to the top of the plugged cable socket |
+
+![Front and rear views of the core board with every part and its reference](/img/tzdm-osc-core/layout.svg)
+
+[Parts list](/docs/project/core/bom/)
+
+| Block | Place, seen from the rear | Main parts |
+| --- | --- | --- |
+| Pitch and reference | Top | U6 OPA4197 followers and FM, U2 REF5050 |
+| Oscillator | Below P1 | U1 AS3340AD, timing capacitors, U4 TMUX6112 range switch |
+| Sync and pulse comparator | Above P2, left | U5 LM393 |
+| Pulse width | Above P2, right | U7 OPA4197 |
+| Waveforms | Bottom left | U8 OPA4197, Q1 BCM847BS sine shaper |
+| Power | Bottom right | P3 header, a diode and a resettable fuse per rail, U3 MC79L05 |
 
 The [circuit review](/docs/architecture/circuit-review/) has the values and their calculation.
 
-## Seven trimmers face the rear
+## Seven trimmers stay in reach on the rear
 
-They stay in reach while the module is assembled.
+The board prints the label under each trimmer. Positions are seen from the rear, with the red stripe at the bottom.
 
-| Trimmer | Value | Sets |
+| Label | Part | Value | Sets | Position |
+| --- | --- | --- | --- | --- |
+| `BASE` | RV102 | 10 kΩ | Base frequency | 28 mm from the left, 16 mm from the top |
+| `OCT` | RV101 | 1 kΩ | Octave switch, matched to the 1V/OCT input | 33 mm from the left, 35 mm from the top |
+| `TEMP` | RV201 | 10 kΩ | Temperature compensation | 9 mm from the left, 37 mm from the top |
+| `V/OCT` | RV202 | 500 Ω | Volts per octave | 34 mm from the left, 41 mm from the top |
+| `HF` | RV203 | 20 kΩ | Tracking at high frequencies | 17 mm from the left, 50 mm from the top |
+| `SYM` | RV401 | 50 kΩ | Sine symmetry | 16 mm from the left, 103 mm from the top |
+| `LEVEL` | RV402 | 10 kΩ | Sine level | 5 mm from the left, 104 mm from the top |
+
+## Nine probe pads show the supplies and raw signals
+
+They are bare copper discs of 1.5 mm, not parts. None is under the power cable socket.
+
+| Label | Net | Reading | Position |
+| --- | --- | --- | --- |
+| `VCC` | VCC | +11.65 V expected at 12 V | 24 mm from the left, 101 mm from the top |
+| `VEE` | VEE | about −11.6 V | 23 mm from the left, 96 mm from the top |
+| `-5V` | VEE5 | −4.75 to −5.25 V. Check before U1 is soldered | 8 mm from the left, 47 mm from the top |
+| `+5V` | REF5 | 5.0 V reference | 28 mm from the left, 11 mm from the top |
+| `GND` | GND | Ground for the meter | 37 mm from the left, 32 mm from the top |
+| `PITCH` | PITCH_BUF | Copy of the 1V/OCT input | 34 mm from the left, 21 mm from the top |
+| `TRI` | TRI_RAW | Raw triangle, 0 to VCC/3 | 21 mm from the left, 50 mm from the top |
+| `SAW` | SAW_RAW | Raw saw, 0 to 2/3 VCC | 18 mm from the left, 77 mm from the top |
+| `PULSE` | PULSE_RAW | Raw pulse | 12 mm from the left, 50 mm from the top |
+
+The readings are calculated, not measured.
+
+## Pins 1 and 2 of the power header are at the bottom
+
+The red stripe goes to the end marked `PIN 1 -12 V` and `RED STRIPE`. The other end is marked `+12 V`.
+
+The odd pins are the row at the right board edge, seen from the rear. The drawing of the header does not say on which long side its key slot is, so **check the slot against pin 1 on the real part before soldering**. The diodes block a reversed cable.
+
+## Four layers keep the pitch parts over unbroken ground
+
+| Layer | Use |
+| --- | --- |
+| F.Cu | Tracks and ground |
+| In1.Cu | VCC area with a few short tracks |
+| In2.Cu | Ground only, in one piece, without a track |
+| B.Cu | Parts, short tracks and ground |
+
+Two layers would not be enough: the front tracks would cut the ground under the oscillator parts.
+
+- The nets that set the frequency run only on the rear layer, without a via. TIMING is 3.4 mm long and SUM, with eleven pads, 17.0 mm.
+- Fast tracks (pulse, saw, sync) stay out of the oscillator area. The nearest one on the rear is 2.9 mm from TIMING and 6.5 mm from SUM.
+- RZ and RT return to pin 3 of U1 by their own short track.
+- The octave ladder and the pots return over `REF_RTN`, which joins ground only at R2, beside the reference. Their 2.5 mA drop 0.09 mV on this board, a fixed 0.1 cents that `BASE` takes up. The control board and the connector add their own part.
+
+## Nets between the blocks
+
+| Net | From | To |
 | --- | --- | --- |
-| RV102 | 10 kΩ | Base frequency |
-| RV202 | 500 Ω | Volts per octave |
-| RV101 | 1 kΩ | Octave switch, matched to the 1V/OCT input |
-| RV201 | 10 kΩ | Temperature compensation |
-| RV203 | 20 kΩ | Tracking at high frequencies |
-| RV401 | 50 kΩ | Sine symmetry |
-| RV402 | 10 kΩ | Sine level |
+| `SUM` | All pitch resistors, RV101 | U1 pin 15 |
+| `TIMING` | C205, C206 | U1 pin 11 |
+| `TRI_RAW` | U1 pin 10 | U8 pin 3 |
+| `SAW_RAW` | U1 pin 8 | R405 |
+| `PULSE_RAW` | U1 pin 4 | R410 |
+| `PW_PIN` | R310, D302 | U1 pin 5 |
+| `SOFT_PIN`, `HARD_PIN` | C209, C210 | U1 pins 9 and 6 |
+| `REF5`, `REF_RTN` | U2 pins 6 and 4 | P1, RV102, R110, comparator threshold, R307 |
+| `VEE5` | U3 pin 1 | U1 pin 3, RV201, R202 |
+
+The connector pins are on the [assembly page](/docs/project/assembly/).
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Frozen interface i1 | Outline, sockets, pins and spacers are equal |
+| Rebuild from the sources | All files are identical, with the 3D model |
+| Room for an iron beside the pads of U1 | 1.0 mm |
+| Farthest supply capacitor from its pin | 1.9 mm |
+| U1 to the −5 V regulator, the warmest part | 37 mm |
+| Faults put in on purpose | 23 in the fit check and 5 in KiCad, all reported |
+
+The [full list of measured limits](https://github.com/Takazudo/tzdm-osc/blob/main/hardware/core/test/fit-report.md) comes from the board file. The Gerber, drill, parts and placement files are for review only.
+
+## Open before an order
+
+- **U1 has no assembly stock.** Solder it by hand, last, after `-5V` reads right. A dot marks pin 1.
+- **No simulation covers tracking, drift, sync or start-up.** Test the circuit on a breadboard first.
+- **Sync values** R214, C209, R216 and C210 are starting values for the bench.
+- **Part rotations** in the placement file need the check of the assembly house.
+- **Physical fit** is open: the key side of P3, the height of the mated connectors, and the spacers.
