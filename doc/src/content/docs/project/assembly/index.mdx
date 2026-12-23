@@ -4,9 +4,23 @@ description: "How the panel and both boards stack: spacing, connectors, spacers 
 sidebar_position: 1
 ---
 
-## The trial placement fits; the real boards are not checked yet
+## Both real boards fit together
 
-`python3 hardware/assembly/trial.py --mutate` places every part of both boards with its drawing size and finds no collision. The core board uses a packed trial placement, not a real layout. Its rear parts fill 32 % of the board. The check of the real board files is open in [issue 5](https://github.com/Takazudo/tzdm-osc/issues/5).
+The check reads the three committed board files. All 166 parts, the spacers and the mated cable have room, with a 1.6 mm and a 2.0 mm panel. **Nothing has been fitted by hand:** several sizes are trial values.
+
+<iframe src="/viewer/tzdm-osc-assembly/" title="Interactive 3D viewer of the oscillator" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+| Check | Result |
+| --- | --- |
+| Collisions | None |
+| Connector pins | All 36 meet a pin with the same net |
+| Pin inside the socket | 6.0 mm nominal, 5.65 mm at worst |
+| Connector height against the 11 mm spacers | Equal; the tallest socket in tolerance is 0.15 mm higher |
+| Screwdriver at the trimmers | 1.8 mm of room beside taller parts, 11.7 mm to the plugged cable |
+| M3 × 6 mm screws | 4.4 mm inside the spacer from each side |
+| Faults put in on purpose | 11, all rejected |
+
+The [list of measured values](https://github.com/Takazudo/tzdm-osc/blob/main/hardware/assembly/fit-report.md) has the limits. The [net of every connector pin](/docs/architecture/#nothing-that-sets-the-frequency-directly-crosses-a-connector) is on the architecture page.
 
 ## The stack is 41 mm deep with a power cable
 
@@ -20,8 +34,9 @@ Millimetres behind the rear face of the panel.
 | Core board, rear face | 23.2 |
 | Power header, top | 32.1 |
 | Mated power cable, estimated | 41.3 |
+| With a trial bend of the cable | 51.3 |
 
-Four M3 spacers, 11 mm long, hold the boards together at (4.9, 36.3), (35.4, 36.3), (4.9, 86.2) and (35.4, 86.2). The connectors P1 and P2 must not carry the load alone.
+Four M3 spacers, 11 mm long, hold the boards together at (4.9, 36.3), (35.4, 36.3), (4.9, 86.2) and (35.4, 86.2). The connectors P1 and P2 must not carry the load alone. The screws at the front of the spacers sit under the panel, so fit them first: see the [build order](/docs/project/build/).
 
 ## The octave switch needs a shim and a slot in the panel
 

@@ -4,10 +4,13 @@ Both boards and the panel together. Digital work on physical hold.
 
 | Path | Purpose |
 | --- | --- |
-| `trial.py` | Trial placement of every part of both boards against the frozen interface: collisions, depth, room on the core board (`--mutate` proves that faults are rejected) |
+| `fit.py` | Fit of the three committed board files: collisions, pin nets, mating depth, spacers, trimmer access, depth (`--mutate` proves that faults are rejected, `--report` writes `fit-report.md`) |
+| `cad/build.py` | Writes the 3D model `cad/tzdm-osc-assembly.glb` from the board files with KiCad's Python (`--check` compares). Then run `pnpm viewer:pin` |
+| `trial.py` | The collision check itself, and the trial placement behind the frozen interface |
 | `width_study.py` | Writes `width-study.md`: why 8HP (`--check` compares) |
-| `test/offline.sh` | Runs both, and the interface check, without KiCad |
+| `test/offline.sh` | Runs all checks that need no KiCad |
+| `test/check.sh` | Compares the 3D model |
 
-The trial uses the interface positions and a packed placement, not board files. The check of the real boards follows when both are laid out ([issue 5](https://github.com/Takazudo/tzdm-osc/issues/5)).
+After a change of either board or the panel, run `fit.py --report`, `cad/build.py` and `pnpm viewer:pin`, and commit the results.
 
 See the [assembly page](../../doc/src/content/docs/project/assembly/index.mdx).

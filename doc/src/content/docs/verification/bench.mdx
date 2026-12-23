@@ -1,0 +1,64 @@
+---
+title: "Bench tests"
+description: "The breadboard test before any board order, and the tests of the first finished module."
+sidebar_position: 2
+---
+
+**Status: NOT RUN.** No part has been bought and nothing has been measured.
+
+## Build the oscillator core on a breadboard before ordering boards
+
+The original oscillator was never built, and no simulation model of the chip exists. The breadboard costs one chip and an evening. Two four-layer boards with a mistake in the oscillator cost far more.
+
+**Parts:** AS3340A in its 16-pin DIP version, a −5 V regulator or bench supply, ±12 V, a stable 5 V, and the parts around U1 from the [core board parts list](/docs/project/core/bom/).
+
+| Pin of the chip | Connect |
+| --- | --- |
+| 1 | 24 kΩ and a 10 kΩ trimmer to −5 V |
+| 2 | 5.76 kΩ to −5 V |
+| 3 | −5 V, with 100 nF to ground |
+| 4 | 51 kΩ to ground: the pulse output can only pull up |
+| 5 | A voltage from 0 to 3.9 V |
+| 6, 9 | Sync: comparator, 15 kΩ and 1 nF each; open at first |
+| 7 | 20 kΩ trimmer to ground, its wiper through 1 MΩ to pin 15 |
+| 11 | 1 nF C0G to ground; 100 nF C0G in parallel for LFO |
+| 12 | Ground |
+| 13 | 1.2 MΩ to +12 V; 470 Ω and 10 nF in series to ground |
+| 14 | 1.5 kΩ and a 500 Ω trimmer to ground, no capacitor |
+| 15 | 100 kΩ from the pitch voltage; 82 kΩ and a 20 kΩ trimmer from 5 V for a bias of about 55 µA; 470 Ω and 10 nF in series to ground |
+| 16 | +12 V, with 100 nF to ground |
+
+| Question | Continue with the boards if |
+| --- | --- |
+| Does it start? | It starts at every one of 20 power-ups, with either rail first |
+| Is the base frequency as calculated? | 55.6 µA into pin 15 gives 65 Hz, give or take half an octave |
+| Does it track? | After trimming, five octaves from 65 Hz stay within 5 cents |
+| Does the LFO range work? | 100 nF in parallel slow it about 100 times, down to 0.04 Hz |
+| Do both sync modes lock? | Hard sync restarts the wave, and soft sync pulls near whole ratios. Change 15 kΩ and 1 nF if not |
+| Are the levels typical? | Triangle top near VCC/3, saw top near 2/3 VCC |
+
+The 5 cent limit is a project choice. A breadboard adds stray capacitance and drift, so it does not show the final accuracy.
+
+If a value changes, change `hardware/shared/gen/spec.py` and rebuild both boards before an order.
+
+## Then test the first finished module
+
+After [calibration](/docs/project/calibration/):
+
+| Test | How | Record |
+| --- | --- | --- |
+| Tracking | 1V/OCT from 0 to 7 V in steps of 1 V, OCT at the lowest position | Error of each octave in cents |
+| Octave switch | All six positions, 1V/OCT open | Error of each step. The budget is 2.2 cents without the chip |
+| Warm-up | From a cold start, once a minute for 30 minutes at 262 Hz | Drift in cents |
+| Temperature | Warm the closed case by about 10 °C and let it settle | Cents per °C. Adjust `TEMP` and repeat if it is large |
+| Supply | Change +12 V, then −12 V, by ±0.5 V | Pitch change in cents |
+| Range | TUNE, FINE and OCT at both ends, in VCO and LFO | 3.8 Hz to 2.3 kHz, and about 100 times lower |
+| Levels | All outputs into 100 kΩ | ±5 V ± 10 %; centre of the saw |
+| Sine | Spectrum at 262 Hz | Distortion. The simulated value is 1.5 % |
+| Pulse width | PW at both ends and in the middle, then PWM at ±5 V | About 4, 48 and 94 % |
+| Sync | A second oscillator into SYNC, soft and hard | Which ratios lock, and any double triggers |
+| Start-up | 20 power-ups, warm and cold | Any failure |
+| Crosstalk | Listen to SIN at a low pitch, without and with cables on SAW and PUL | Audible steps or clicks |
+| Load | Short one output to ground for 10 seconds | The other outputs stay unchanged |
+
+Copy `circuit/templates/project-docs/verification/bring-up.mdx` for the record of a run. State the board revision, the serial number and the instruments.

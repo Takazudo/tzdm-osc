@@ -1,0 +1,84 @@
+---
+title: "Calibration"
+description: "The seven trimmers in order: what to connect, what to measure and what each one changes."
+sidebar_position: 4
+---
+
+This procedure follows the circuit and the data sheet of the chip. It has not been tried on a real module.
+
+## Set the seven trimmers in this order
+
+| Step | Label | Sets | Goal |
+| --- | --- | --- | --- |
+| 1 | `TEMP` | Temperature compensation | Equal currents into pins 1 and 2 of U1 |
+| 2 | `V/OCT` | Volts per octave | Five switch steps are a ratio of 32 |
+| 3 | `OCT` | Match of 1V/OCT to the switch | 5 V are also a ratio of 32 |
+| 4 | `BASE` | Base frequency | 65.41 Hz with everything centred |
+| 5 | `HF` | Tracking at high frequencies | Correct octaves up to 8 kHz |
+| 6 | `SYM` | Sine symmetry | Average of 0 V |
+| 7 | `LEVEL` | Sine level | ±5 V peak |
+
+All trimmers are on the rear. [Their positions](/docs/project/core/#seven-trimmers-stay-in-reach-on-the-rear) are on the core board page, and they stay in reach with the power cable plugged in.
+
+## Prepare
+
+- Use an insulated screwdriver, a frequency counter or tuner with 0.1 cent resolution, an oscilloscope, a battery-powered meter, and a voltage source that you can set within 1 mV from 0 to 5 V.
+- Set every trimmer to its middle, except `HF`. Turn `HF` to the end that gives the lower pitch.
+- Set RANGE to VCO, SYNC to off, and FM and PWM to their middle. Patch nothing.
+- Let the module run for 30 minutes in its normal position, and keep draughts away.
+
+Measure the frequency at the TRI output.
+
+## 1. TEMP: the current of pin 1 must equal that of pin 2
+
+The data sheet asks for equal currents into pins 1 and 2, about 0.1 mA. Two resistors show them:
+
+1. Measure the voltage across R202, 5.76 kΩ. Expect about 0.6 V.
+2. Measure the voltage across R201, 24 kΩ.
+3. Turn `TEMP` until the voltage across R201 is **4.17 times** the voltage across R202.
+
+Do this first, because it shifts pitch and scale. The [warm-up test](/docs/verification/bench/) shows whether the setting really cancels the drift.
+
+## 2. V/OCT: the switch must cover exactly five octaves
+
+1. Set OCT to the lowest position and note the frequency, about 16 Hz.
+2. Set OCT to the highest position. The frequency must be 32 times higher.
+3. Ratio too small: turn `V/OCT` so that the high note rises. Repeat both measurements, because the low note moves as well.
+
+Use the whole span and not one step. The ladder resistors make single steps differ by up to 2.2 cents, and the span averages that out.
+
+## 3. OCT: 5 V at the jack must do the same as the switch
+
+1. Leave OCT at the lowest position. Patch 0.000 V into 1V/OCT and note the frequency.
+2. Patch 5.000 V. The frequency must be 32 times higher.
+3. Correct with `OCT`, not with `V/OCT`. Repeat until the ratio is right.
+
+This trimmer changes only the path from the jack. Its range is ±0.36 %, about 22 cents over five octaves.
+
+## 4. BASE: 65.41 Hz in the middle
+
+1. Unpatch 1V/OCT. Set OCT to the third position, and TUNE and FINE to their middle.
+2. Turn `BASE` until TRI shows 65.41 Hz, the note C2.
+
+It covers −0.44 to +0.56 octaves. The knobs have no centre click, so align their marks first.
+
+## 5. HF: raise the top octaves
+
+1. Set OCT to the highest position, 523 Hz. Patch 0, 1, 2, 3 and 4 V into 1V/OCT. The goal is 523, 1047, 2093, 4186 and 8372 Hz.
+2. If the upper octaves are flat, turn `HF` up until they fit.
+3. Repeat steps 2 to 4, because `HF` has a small effect on them.
+
+If the upper octaves are already sharp with `HF` at its low end, leave it there and note the error.
+
+## 6 and 7. SYM and LEVEL: centre the sine, then set its size
+
+1. Look at SIN with the oscilloscope at about 65 Hz.
+2. Turn `SYM` until the top and bottom peaks are equally far from 0 V and equally round.
+3. Turn `LEVEL` until the peaks reach ±5 V.
+4. Repeat both once.
+
+TRI, SAW and PUL have no trimmer.
+
+## Write the results down
+
+Note every frequency before and after, the supply voltages and the room temperature. These are the first measurements of the design, and they go into [Verification](/docs/verification/).

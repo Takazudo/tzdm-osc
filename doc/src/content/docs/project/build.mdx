@@ -1,0 +1,67 @@
+---
+title: "Build and first power-up"
+description: "Order of assembly for both boards, and the checks before and after the oscillator chip is soldered."
+sidebar_position: 3
+---
+
+Nobody has built this module yet. The order comes from the board files and drawings; the [holds](/docs/project/next-actions/) must be settled first.
+
+## The oscillator chip goes on last
+
+A wrong −5 V supply can destroy U1, and the module cannot protect it. So check the supplies while its place is empty.
+
+| Stage | Result |
+| --- | --- |
+| 1. Core board without U1 | Supplies and reference measured |
+| 2. U1 | The board oscillates |
+| 3. Control board and panel | Front half finished |
+| 4. Stack | Finished module, ready for [calibration](/docs/project/calibration/) |
+
+## 1. Core board: test the supplies with U1 missing
+
+The assembly house can place the surface-mount parts on the rear, except U1.
+
+1. Check the key slot of P3 against the marks `PIN 1 -12 V` and `RED STRIPE`. Then fit P3 on the rear and solder it from the front.
+2. Measure from `VCC`, `VEE`, `-5V` and `+5V` to `GND` with a meter. None may be a short circuit.
+3. Connect a bench supply to P3, with ±12 V and a limit of 60 mA per rail. Leave the control board off.
+4. Measure the probe pads:
+
+| Pad | Expected | Stop if |
+| --- | --- | --- |
+| `VCC` | About +11.65 V | Below 11.2 V |
+| `VEE` | About −11.6 V | Above −11.2 V |
+| `-5V` | −5 V | Outside −4.75 to −5.25 V |
+| `+5V` | 5.0 V | Outside 4.95 to 5.05 V |
+
+Without U1 each rail must take less than 35 mA. A higher current means a fault. The limits are calculated, so write the real values down.
+
+## 2. Solder U1 and look for the raw waves
+
+1. Switch the supply off and wait until `VCC` and `VEE` are near 0 V.
+2. Solder U1 with its pin 1 at the dot on the board.
+3. Switch on and measure `-5V` again. It must stay inside −4.75 to −5.25 V.
+4. Each rail must take less than 45 mA.
+5. Look at `TRI` with an oscilloscope: a triangle from 0 V to about 3.9 V. `SAW` runs from 0 V to about 7.8 V.
+
+Without the control board the pitch is far below the audio range, so set a slow time base.
+
+## 3. Control board: spacers and plugs before the panel
+
+The panel later covers the screws of the spacers and the joints of the plugs.
+
+1. Solder R1 to R5 on the rear.
+2. Fit the plugs P1 and P2 on the rear and solder them from the front.
+3. Screw the four 11 mm spacers to the rear, with M3 × 6 mm screws from the front.
+4. Push the sockets P1 and P2 onto the plugs. Lay the core board over them, fasten it to the spacers and solder the sockets from its rear. This lines both connectors up. Then take the core board off again.
+5. Follow [the panel steps of the control board](/docs/project/control/#solder-the-plugs-before-the-panel-goes-on) from step 3: panel parts, shim at the octave switch, panel, nuts, then solder.
+
+## 4. Stack the boards
+
+1. Plug the core board on, straight and without force. It must reach all four spacers.
+2. If the connectors touch first and leave a gap at a spacer, do not pull it closed with the screw. Put a thin washer on all four spacers.
+3. Fasten it with four M3 × 6 mm screws.
+4. Connect the bench supply again and repeat the measurements of the first table. Each rail must stay below 45 mA.
+5. Turn OCT through its positions. The pitch must rise by one octave per step, clockwise.
+6. Try both toggles and note which lever position gives VCO, LFO, SOFT and HARD.
+
+Then [calibrate](/docs/project/calibration/). Use the module in a case only after that.

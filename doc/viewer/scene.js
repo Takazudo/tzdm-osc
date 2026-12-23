@@ -5,7 +5,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 /* global __VIEWERS__ */
 // Expected hashes, sizes and node groups, fixed when the site was built (doc/viewer/build.mjs).
 const VIEWERS = __VIEWERS__;
-const EXPLODE_M = 0.025;
 
 export class ModelError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -128,15 +127,15 @@ export function createViewer({ variant, host, ui, onError }) {
   }
   function applyExplode() {
     if (!current) return;
-    const offset = ui.exploded() ? EXPLODE_M : 0;
-    for (const { object, original } of current.panel) object.position.y = original + offset;
-    host.dataset.exploded = String(Boolean(offset));
+    const exploded = ui.exploded();
+    for (const { object, original, lift } of current.nodes) object.position.y = original + (exploded ? lift : 0);
+    host.dataset.exploded = String(exploded);
     fit();
   }
   function reset() {
     ui.resetInputs();
     applyVisibility();
-    if (current) for (const { object, original } of current.panel) object.position.y = original;
+    if (current) for (const { object, original } of current.nodes) object.position.y = original;
     host.dataset.exploded = 'false';
     preset('iso');
   }
@@ -155,7 +154,7 @@ export function createViewer({ variant, host, ui, onError }) {
         if (disposed) return;
         throw new ModelError('missing', 'Loading the model took too long.');
       }
-      const next = { group: gltf.scene, meshes: [], panel: [] };
+      const next = { group: gltf.scene, meshes: [], nodes: [] };
       let mapped = 0, total = 0;
       gltf.scene.traverse((object) => {
         if (object.isMesh) total++;
@@ -177,7 +176,8 @@ export function createViewer({ variant, host, ui, onError }) {
           if (groups[1] === 'silk') mesh.renderOrder = 2;
           next.meshes.push({ object: mesh, part: groups[0], layer: groups[1] });
         }
-        if (groups[0] === 'panel' || groups[0] === 'hardware') next.panel.push({ object, original: object.position.y });
+        // The build-time map holds the lift in millimetres; the model is in metres.
+        next.nodes.push({ object, original: object.position.y, lift: groups[2] / 1000 });
       });
       if (total !== next.meshes.length || mapped !== Object.keys(config.nodes).length) {
         throw new ModelError('parse', `Model has ${total} meshes on ${mapped} nodes, which disagrees with the build-time map.`);
