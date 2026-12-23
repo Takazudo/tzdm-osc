@@ -21,6 +21,13 @@ VIEWER_CODE = {'viewer/boot.js', 'viewer/scene.js', 'viewer/viewer.css', 'viewer
 PRIVATE_LINK = re.compile(rb'/docs/claude/|/files/|@[\w.-]+\.(?:com|dev)\b')
 
 
+LAYOUT = re.compile(r'img/tzdm-osc-(control|core)/layout\.svg')
+
+
+def drawing(folder):
+    return Path(f'hardware/{folder}/cad/drawings/tzdm-osc-{folder}-assembly.svg')
+
+
 class Page(HTMLParser):
     def __init__(self, name):
         super().__init__()
@@ -56,6 +63,8 @@ def files(folder):
 
 def check(root=Path('doc/dist'), public=Path('doc/public')):
     allowed = {a['path'] for a in json.loads(Path('circuit/publication/assets.json').read_text())['assets']} | VIEWER_CODE
+    # A listed layout image is due only when its board has a drawing.
+    allowed = {a for a in allowed if not (match := LAYOUT.fullmatch(a)) or drawing(match[1]).exists()}
     published = dict(files(public))
     if extra := set(published) - allowed:
         sys.exit(f'Unlisted public asset {sorted(extra)}')
@@ -65,10 +74,9 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
     for name, data in published.items():
         if name.endswith('.glb') and hashlib.sha256(data).hexdigest() != models.get(name):
             sys.exit(f'Public model {name} differs from circuit/publication/viewers.json')
-        if match := re.fullmatch(r'img/([\w-]+)/layout\.svg', name):
-            variant = match[1]
-            source = Path(f'hardware/{variant}/cad/drawings/{variant}-assembly.svg')
-            if not source.exists() or source.read_bytes() != data:
+        if match := LAYOUT.fullmatch(name):
+            source = drawing(match[1])
+            if source.read_bytes() != data:
                 sys.exit(f'Public asset {name} differs from {source}')
     missing = FIXED | routes() | set(published)
     for name, data in files(root):

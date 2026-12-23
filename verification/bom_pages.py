@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = {
-    'control': 'The resistors on the rear are for machine assembly. The panel parts and the two plugs are soldered by hand, after they are bolted to the panel.',
+    'control': 'The resistors on the rear are for machine assembly. The two plugs are soldered next, from the front. The panel parts are then bolted to the panel and soldered from the rear.',
     'core': 'The surface-mount parts are for machine assembly. The sockets on the front and the power header on the rear are soldered by hand. The oscillator chip U1 is not in the assembly stock and is soldered last, after the supply check.',
 }
 FOLDERS = [f for f in NOTES if (ROOT / f'hardware/{f}/cad/fab/tzdm-osc-{f}-bom.csv').exists()]
