@@ -4,6 +4,14 @@
     {
       "path": "favicon.svg",
       "reason": "Site favicon; not component evidence or CAD."
+    },
+    {
+      "path": "img/tzdm-osc-control/layout.svg",
+      "reason": "Layout image of the control board: copied from hardware/control/cad/drawings/tzdm-osc-control-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py. Published when the drawing exists."
+    },
+    {
+      "path": "img/tzdm-osc-core/layout.svg",
+      "reason": "Layout image of the core board: copied from hardware/core/cad/drawings/tzdm-osc-core-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py. Published when the drawing exists."
     }
   ]
 }

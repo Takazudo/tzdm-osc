@@ -4,7 +4,7 @@
 //   node doc/viewer/build.mjs --self-test  prove tampered, stale and unlisted inputs are rejected
 //   node doc/viewer/build.mjs --pin        record the current model and source hashes for review in the diff
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +20,8 @@ const model = (id) => `${cad(id)}/assembly/${id}-assembly.glb`;
 const published = (id) => `viewer/${id}/${id}-assembly.glb`;
 const sources = (id) => [`${cad(id)}/${id}.kicad_pcb`, `${cad(id)}/${id}-panel.kicad_pcb`, 'hardware/shared/gen/model_geometry.py'];
 const drawing = (id) => `/img/${id}/layout.svg`;
+// Layout image of each board, published as soon as its drawing exists.
+const LAYOUTS = Object.fromEntries(['control', 'core'].map((folder) => [`tzdm-osc-${folder}`, `hardware/${folder}/cad/drawings/tzdm-osc-${folder}-assembly.svg`]));
 
 function glbJson(bytes) {
   if (bytes.length < 20 || bytes.readUInt32LE(0) !== 0x46546c67 || bytes.readUInt32LE(4) !== 2) throw new Error('not a glTF 2.0 binary');
@@ -175,11 +177,15 @@ async function build(spec, config) {
   const three = JSON.parse(read('node_modules/three/package.json'));
   if (three.version !== spec.three) throw new Error(`Review the Three.js pin: installed ${three.version}, reviewed ${spec.three}`);
   rmSync(join(ROOT, OUT), { recursive: true, force: true });
+  rmSync(join(ROOT, 'doc/public/img'), { recursive: true, force: true });
+  for (const [id, source] of Object.entries(LAYOUTS)) {
+    if (!existsSync(join(ROOT, source))) continue;
+    mkdirSync(join(ROOT, 'doc/public/img', id), { recursive: true });
+    copyFileSync(join(ROOT, source), join(ROOT, 'doc/public', drawing(id)));
+  }
   for (const variant of spec.variants) {
     mkdirSync(join(ROOT, OUT, variant.id), { recursive: true });
     copyFileSync(join(ROOT, model(variant.id)), join(ROOT, 'doc/public', published(variant.id)));
-    mkdirSync(join(ROOT, 'doc/public/img', variant.id), { recursive: true });
-    copyFileSync(join(ROOT, cad(variant.id), 'drawings', `${variant.id}-assembly.svg`), join(ROOT, 'doc/public', drawing(variant.id)));
     writeFileSync(join(ROOT, OUT, variant.id, 'index.html'), page(spec, variant, config[variant.id].nodes));
   }
   const common = { bundle: true, format: 'esm', minify: true, target: 'es2022', legalComments: 'inline', logLevel: 'warning', absWorkingDir: ROOT };
