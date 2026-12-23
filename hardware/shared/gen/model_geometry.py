@@ -408,12 +408,14 @@ def prism(shape, y0: float, y1: float, colour):
     return mesh
 
 
-def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t: float = 0.0, extra: list[dict] = (), limit=8_000_000) -> None:
+def write_glb(out: Path, boards: list[dict], panel: list | Path | None = None, panel_t: float = 0.0, extra: list[dict] = (), limit=8_000_000, nuts: dict[str, tuple] | None = None) -> None:
     """Boards, panel, parts, trial hardware and power cable in one GLB.
 
     boards: dicts of name, pcb, parts (exports.parts), board_t and front_z. extra: features in module Z, such as spacers.
     All files share their coordinates. Frame: metres, x right, y toward the player with 0 at the rear face of the panel,
-    z = KiCad y. Part nodes are named board.REF~feature~group~fidelity, plates board-NAME and panel."""
+    z = KiCad y. Part nodes are named board.REF~feature~group~fidelity, plates board-NAME and panel.
+
+    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
@@ -422,6 +424,10 @@ def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t:
         plates.append(('panel', panel, 0.0))
     with tempfile.TemporaryDirectory() as d:
         for name, pcb, lift in plates:
+            if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
+                for mesh in pcb:
+                    scene.add_geometry(mesh, geom_name=name)
+                continue
             glb = Path(d) / f'{name}.glb'
             subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask',
                             '--include-silkscreen', '-o', str(glb), str(pcb)], check=True, capture_output=True)
@@ -440,7 +446,7 @@ def write_glb(out: Path, boards: list[dict], panel: Path | None = None, panel_t:
         if f['name'] == 'package' or f['name'].startswith('joint'):
             continue
         name = f'{f["ref"]}~{f["name"]}~{f["group"]}~{f["fid"]}'
-        mesh = prism(f['shape'], -f['z'][1], -f['z'][0], COLOURS.get(f['name'].split('-')[0], TERMINAL))
+        mesh = prism(f['shape'], -f['z'][1], -f['z'][0], ((nuts or {}).get(f['ref']) if f['name'] == 'nut' else None) or COLOURS.get(f['name'].split('-')[0], TERMINAL))
         scene.add_geometry(mesh, geom_name=name, node_name=name)
     for b in boards:
         for ref, part in sorted(b['parts'].items()):

@@ -34,6 +34,7 @@ BODY_TOL = {'jack': 0.15, 'octave': 0.2, 'toggle': 0.25, 'pot': 0.2}        # 0.
 PANEL_T_TOL = 0.10          # relative
 NUT_TOL = 0.10
 WEB_MIN = 1.0               # trial panel material beside a hole
+SLOT_WEB_MIN = 0.5          # trial panel material between a screw slot and the panel side
 SPARE_THREAD_MIN = 0.5      # trial thread left in front of the nut
 SOLDER_GAP = 0.5            # trial room between a small part and a hand-soldered pad
 PLUG_D, PLUG_D_WIDE, PLUG_ALLOW = 8.0, 10.0, 0.6    # trial plug barrels, only the first is a limit; allowance as for tzdm-ao
@@ -106,8 +107,8 @@ def interface_errors(d: dict) -> list[str]:
     if {r: v[:2] for r, v in d['spacers'].items()} != {r: tuple(v) for r, v in s['positions'].items()} or any(v[2] != s['hole_diameter'] for v in d['spacers'].values()):
         out.append('interface: spacer holes differ')
     fix = {r: (h['x'], h['y']) for r, h in d['holes'].items() if r[0] == 'H'}
-    if fix != {r: tuple(v) for r, v in p['fixing_holes'].items()} or any(h['holes'] != [[p['fixing_hole_diameter']]] for r, h in d['holes'].items() if r[0] == 'H'):
-        out.append('interface: fixing holes differ')
+    if fix != {r: tuple(v) for r, v in p['fixing_slots'].items()} or any(h['holes'] != [p['fixing_slot_size']] for r, h in d['holes'].items() if r[0] == 'H'):
+        out.append('interface: screw slots differ')
     return out
 
 
@@ -208,15 +209,18 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('octave key in its panel slot, across', sw / 2 - max(abs(k[2] - slot['y']), abs(k[4] - slot['y'])), BORE_TOL / 2 + AXIS_ERR, 'slot 0.10, position 0.10')
     row('octave key in its panel slot, along', straight - max(abs(k[1] - slot['x']), abs(k[3] - slot['x'])), BORE_TOL / 2 + AXIS_ERR, 'slot 0.10, position 0.10')
     slot_box = ('rect', slot['x'] - sl / 2, slot['y'] - sw / 2, slot['x'] + sl / 2, slot['y'] + sw / 2)
-    every = [('circle', h['x'], h['y'], h['holes'][0][0]) for r, h in holes.items() if r != 'K_SW1'] + [slot_box]
-    row('panel material beside a hole', min(inside(h, d['face']) for h in every), WEB_MIN, 'trial 1.0')
+    screws = [('rect', h['x'] - a / 2, h['y'] - b / 2, h['x'] + a / 2, h['y'] + b / 2) for r, h in holes.items() if r[0] == 'H' for a, b in h['holes']]
+    round_or_key = [('circle', h['x'], h['y'], h['holes'][0][0]) for h in bores.values()] + [slot_box]
+    every = round_or_key + screws
+    row('panel material beside a hole', min(inside(h, d['face']) for h in round_or_key), WEB_MIN, 'trial 1.0')
+    row('panel material beside a screw slot', min(inside(s, d['face']) for s in screws), SLOT_WEB_MIN + BORE_TOL / 2, 'trial 0.5 at the round end of the slot, slot 0.10')
     row('panel material between holes', min(G.clearance(a, b) for a, b in pairs(every)), WEB_MIN, 'trial 1.0')
 
     # Heights
     front = G.P['jack']['body_depth']
     for kind, reach in (('octave', G.P['octave']['body_depth']), ('toggle', G.P['toggle']['body_depth']), ('pot', G.P['pot']['housing_depth'] + G.P['pot']['front_feature'])):
         row(f'{kind} body behind the panel', front - reach, BODY_TOL[kind], f'body {BODY_TOL[kind]}')
-    for t in INTERFACE['panel']['thicknesses_checked']:
+    for t in (INTERFACE['panel']['thickness'],):
         for kind in ('jack', 'octave', 'toggle'):
             row(f'{kind} thread left in front of the nut, {t} panel', thread_left(kind, t), 0.15 + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN,
                 'part 0.15, panel 10 %, nut 0.10, trial 0.5 left')
@@ -263,7 +267,7 @@ def stack_errors(d: dict) -> list[str]:
     """The collision check of the frozen interface, with the real control board."""
     placed = trial.placement()
     placed[spec.CONTROL] = {r: p for r, p in d['parts'].items()}
-    return [f'stack: {i}' for i in dict.fromkeys(i for t in INTERFACE['panel']['thicknesses_checked'] for i in trial.check(placed, panel_t=t))]
+    return [f'stack: {i}' for i in dict.fromkeys(trial.check(placed, panel_t=INTERFACE['panel']['thickness']))]
 
 
 def failures(d: dict, stack: bool = True) -> list[str]:
@@ -276,7 +280,7 @@ def reported(d: dict) -> list[str]:
     top = {'OCT shaft': G.P['octave']['body_depth'] + G.P['octave']['shaft_l'], 'pot shafts': G.P['pot']['shaft_l'],
            'toggle levers': G.P['toggle']['body_depth'] + G.P['toggle']['bushing_h'] + G.P['toggle']['lever_h'], 'jack threads': G.P['jack']['body_depth'] + G.P['jack']['bushing_h']}
     total = {n: sum(math.dist(a, b) for net, _, _, a, b in d['tracks'] if net == n) for n in (*QUIET_LENGTH, 'TUNE_W', 'FINE_W')}
-    return [*(f'in front of a {t} panel: ' + ', '.join(f'{k} {v - G.P["jack"]["body_depth"] - t:.1f}' for k, v in top.items()) for t in INTERFACE['panel']['thicknesses_checked']),
+    return [*(f'in front of a {t} panel: ' + ', '.join(f'{k} {v - G.P["jack"]["body_depth"] - t:.1f}' for k, v in top.items()) for t in (INTERFACE['panel']['thickness'],)),
             f'10 mm plugs: {pitch - PLUG_D_WIDE:.2f} between plugs in a row',
             'track lengths: ' + ', '.join(f'{k} {v:.1f}' for k, v in total.items())]
 
@@ -308,7 +312,9 @@ MUTATIONS = {
     'a shifted plug': ('interface: P1 differs', lambda d: _part(d, 'P1', x=d['parts']['P1']['x'] + 2.54)),
     'two plug pins exchanged': ('interface: P2 pins', lambda d: _swap(d, 'P2', '1', '2')),
     'a moved spacer hole': ('interface: spacer', lambda d: d['spacers'].update(M1=(5.0, 36.3, 3.2))),
-    'a moved fixing hole': ('interface: fixing', lambda d: _hole(d, 'H1', x=8.0)),
+    'a moved screw slot': ('interface: screw slots', lambda d: _hole(d, 'H1', x=36.3)),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _hole(d, 'H2', x=3.3)),
+    'a screw slot near a knob': ('fixing screw head', lambda d: _hole(d, 'H1', y=16.0)),
     'a wider board': ('interface: board outline', lambda d: d.update(card=(*d['card'][:3], d['card'][3] + 0.3, d['card'][4]))),
     'a thick panel': ('interface: thicknesses', lambda d: d.update(thickness=(1.6, 3.0))),
     'two octave positions exchanged': ('octave: clockwise levels', lambda d: _swap(d, 'SW1', '3', '4')),

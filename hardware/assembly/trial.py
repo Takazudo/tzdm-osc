@@ -205,7 +205,7 @@ def mutations(placed) -> int:
 
 def main() -> int:
     placed = placement()
-    issues = [i for t in I.PANEL_THICKNESSES for i in check(placed, panel_t=t)]
+    issues = [i for i in check(placed)]
     for i in dict.fromkeys(issues):
         print('FAIL', i)
     if issues:

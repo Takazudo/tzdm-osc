@@ -60,9 +60,9 @@ def check(d: dict) -> tuple[list[str], list[tuple[str, str, str]]]:
         if (value < limit - 1e-6) if least else (value > limit + 1e-6):
             issues.append(f'{name}: {value:.3f} {unit}')
 
-    # Collisions of the real boards, for both panel thicknesses
+    # Collisions of the real boards
     placed = {spec.CONTROL: control['parts'], spec.CORE: core['parts']}
-    found = dict.fromkeys(i for t in I.PANEL_THICKNESSES for i in trial.check(placed, panel_t=t))
+    found = dict.fromkeys(i for i in trial.check(placed))
     issues += found
     rows.append((f'collisions of {sum(map(len, placed.values()))} parts, spacers and mated cable', str(len(found)), 'none'))
 
