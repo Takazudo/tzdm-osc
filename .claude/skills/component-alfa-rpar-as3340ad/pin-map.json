@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-as3340ad",
+      "record_id": "rec-as3340ad",
+      "symbol": "AS3340AD",
+      "footprint": "SOIC-16_3.9x9.9mm_P1.27mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "SCALE1",
+          "footprint_pad": "1",
+          "function": "Scale adjust 1",
+          "net": "core U1: SCALE1"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "SCALE2",
+          "footprint_pad": "2",
+          "function": "Scale adjust 2",
+          "net": "core U1: SCALE2"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "VEE",
+          "footprint_pad": "3",
+          "function": "Negative supply",
+          "net": "core U1: VEE5"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "VP",
+          "footprint_pad": "4",
+          "function": "Pulse output",
+          "net": "core U1: PULSE_RAW"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "VPWM",
+          "footprint_pad": "5",
+          "function": "PWM control input",
+          "net": "core U1: PW_PIN"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "VHSI",
+          "footprint_pad": "6",
+          "function": "Hard synchronization input",
+          "net": "core U1: HARD_PIN"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "VHFT",
+          "footprint_pad": "7",
+          "function": "High-frequency track",
+          "net": "core U1: HF_TRACK"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "VSO",
+          "footprint_pad": "8",
+          "function": "Sawtooth output",
+          "net": "core U1: SAW_RAW"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "VSSI",
+          "footprint_pad": "9",
+          "function": "Soft synchronization input",
+          "net": "core U1: SOFT_PIN"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "VTO",
+          "footprint_pad": "10",
+          "function": "Triangle output",
+          "net": "core U1: TRI_RAW"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "CAP",
+          "footprint_pad": "11",
+          "function": "Capacitor",
+          "net": "core U1: TIMING"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "GND",
+          "footprint_pad": "12",
+          "function": "Ground",
+          "net": "core U1: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "VLFI",
+          "footprint_pad": "13",
+          "function": "Linear FM input",
+          "net": "core U1: LIN_REF"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "VS",
+          "footprint_pad": "14",
+          "function": "Scale",
+          "net": "core U1: SCALE"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "VFCI",
+          "footprint_pad": "15",
+          "function": "Frequency-control input",
+          "net": "core U1: SUM"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "VCC",
+          "footprint_pad": "16",
+          "function": "Positive supply",
+          "net": "core U1: VCC"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

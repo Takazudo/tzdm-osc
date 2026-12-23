@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-tc33x-2-203e-stock",
+      "record_ids": [
+        "rec-tc33x-2-203e"
+      ],
+      "fact_ids": [
+        "fact-tc33x-2-203e-nominal"
+      ],
+      "conditions": "Only 7 pieces were listed on 2026-12-23. Fallback: the 50 k trimmer with 33 k across it.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

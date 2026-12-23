@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-pz254v-12-16p-exact-orderable-identity",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-manufacturer",
+        "fact-pz254v-12-16p-exact-identity",
+        "fact-pz254v-12-16p-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-16p-package-and-land",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pin above.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-body",
+        "fact-pz254v-12-16p-pin-above",
+        "fact-pz254v-12-16p-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-16p-pin-above"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-16p-electrical-limits",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-16p-project-operating-point",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No oscillator of this design has been built or measured.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-16p-procurement",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-16p-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-16p-mechanical-fit",
+      "record_id": "rec-pz254v-12-16p",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-pz254v-12-16p-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-16p-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-exact-orderable-identity",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-manufacturer",
+        "fact-pz254v-12-20p-exact-identity",
+        "fact-pz254v-12-20p-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-package-and-land",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: pin above.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-body",
+        "fact-pz254v-12-20p-pin-above",
+        "fact-pz254v-12-20p-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-20p-pin-above"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-electrical-limits",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-project-operating-point",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No oscillator of this design has been built or measured.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-procurement",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-20p-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-20p-mechanical-fit",
+      "record_id": "rec-pz254v-12-20p",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-pz254v-12-20p-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-20p-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-exact-orderable-identity",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer, exact identity.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-manufacturer",
+        "fact-pm254v-12-16-h85-exact-identity",
+        "fact-pm254v-12-16-h85-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-16-h85-manufacturer",
+        "fact-pm254v-12-16-h85-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-package-and-land",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: body.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-body"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-16-h85-body"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-electrical-limits",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: ratings, mated gap.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-ratings",
+        "fact-pm254v-12-16-h85-mated-gap"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-16-h85-ratings",
+        "fact-pm254v-12-16-h85-mated-gap"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-project-operating-point",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No oscillator of this design has been built or measured.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-procurement",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-16-h85-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-16-h85-mechanical-fit",
+      "record_id": "rec-pm254v-12-16-h85",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-16-h85-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-exact-orderable-identity",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer, exact identity.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-manufacturer",
+        "fact-pm254v-12-20-h85-exact-identity",
+        "fact-pm254v-12-20-h85-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-20-h85-manufacturer",
+        "fact-pm254v-12-20-h85-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-package-and-land",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: body.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-body"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-20-h85-body"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-electrical-limits",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: ratings, mated gap.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-ratings",
+        "fact-pm254v-12-20-h85-mated-gap"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-20-h85-ratings",
+        "fact-pm254v-12-20-h85-mated-gap"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-project-operating-point",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No oscillator of this design has been built or measured.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-procurement",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-20-h85-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-pm254v-12-20-h85-mechanical-fit",
+      "record_id": "rec-pm254v-12-20-h85",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pm254v-12-20-h85-mechanical-fit"
+      ]
+    }
+  ]
+}

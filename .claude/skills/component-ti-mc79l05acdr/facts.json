@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-mc79l05acdr-manufacturer",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Distributor copy of the TI data sheet.",
+      "locator": "Page 1, title block",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-orderable-identity",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "MC79L05ACDR",
+        "package": "SOIC (D)",
+        "packing": "reel of 2500",
+        "marking": "79L05A"
+      },
+      "unit": "NONE",
+      "conditions": "Ordering Information table of the distributor copy.",
+      "locator": "Ordering Information table row MC79L05ACDR, printed page 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-pinout",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "PROJECT_STATE",
+      "value": "OUTPUT 1; INPUT 2, 3, 6, 7 (internally connected); NC 4 and 8; COMMON 5",
+      "unit": "NONE",
+      "conditions": "D package, top view.",
+      "locator": "D PACKAGE figure, printed page 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-input-absolute",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": -30,
+      "unit": "V",
+      "conditions": "MC79L05, over the free-air temperature range.",
+      "locator": "Absolute maximum ratings table, printed page 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-input-recommended",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "min_V": -7,
+        "max_V": -20,
+        "IO_max_mA": 100,
+        "TJ_C": "0..125"
+      },
+      "unit": "V / mA / C",
+      "conditions": "MC79L05.",
+      "locator": "Recommended operating conditions table, printed page 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-output-voltage",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_V": -4.75,
+        "typ_V": -5,
+        "max_V": -5.25
+      },
+      "unit": "V",
+      "conditions": "MC79L05AC: VI -7 V to -20 V, IO 1 mA to 40 mA, 0 C to 125 C. The oscillator chip accepts -4.5 V to -6 V at pin 3.",
+      "locator": "Electrical characteristics table, output voltage row, printed page 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-dropout-bias",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "dropout_typ_V": 1.7,
+        "bias_max_mA": 6
+      },
+      "unit": "V / mA",
+      "conditions": "IO 40 mA; TJ 25 C.",
+      "locator": "Electrical characteristics table, dropout and bias rows, printed page 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-capacitors",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "input_uF": 0.33,
+        "output_uF": 0.1
+      },
+      "unit": "uF",
+      "conditions": "Measurement condition of the characteristics. The board uses 1 uF at both places.",
+      "locator": "Electrical characteristics table, footnote, printed page 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-thermal",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-ds",
+      "class": "THERMAL_SOA",
+      "value": 97,
+      "unit": "C/W",
+      "conditions": "D package, JESD 51-7.",
+      "locator": "Absolute maximum ratings table, thermal impedance row, printed page 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-lcsc-identity",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C7374",
+        "manufacturer": "Texas Instruments",
+        "mpn": "MC79L05ACDR",
+        "variant": "listed model MC79L05ACDR, brand Texas Instruments, package SOIC-8; JLCPCB library Extended; stock 4159 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C7374",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-application",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-project",
+      "class": "PROJECT_STATE",
+      "value": "U3 feeds pin 3 of the oscillator chip at -5 V, which the maker recommends to reduce self-heating. Placed on the core board: U3.",
+      "unit": "NONE",
+      "conditions": "Design choice. The worked values are on the circuit review page of the docs. No oscillator of this design has been built.",
+      "locator": "Section BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-procurement",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C7374: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-mc79l05acdr-mechanical-fit",
+      "record_id": "rec-mc79l05acdr",
+      "source_id": "src-mc79l05acdr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

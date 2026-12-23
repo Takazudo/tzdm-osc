@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-tc33x-2-501e",
+      "record_id": "rec-tc33x-2-501e",
+      "aliases": {
+        "mpn": [
+          "TC33X-2-501E"
+        ],
+        "lcsc": [
+          "C720649"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "500 ohm scale trimmer"
+        ]
+      },
+      "positive": [
+        "check TC33X-2-501E pinout",
+        "500 ohm scale trimmer TC33X-2-501E",
+        "audit C720649"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-tc33x-2-102e",
+      "record_id": "rec-tc33x-2-102e",
+      "aliases": {
+        "mpn": [
+          "TC33X-2-102E"
+        ],
+        "lcsc": [
+          "C719174"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "1 k octave match trimmer"
+        ]
+      },
+      "positive": [
+        "check TC33X-2-102E pinout",
+        "1 k octave match trimmer TC33X-2-102E",
+        "audit C719174"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-tc33x-2-103e",
+      "record_id": "rec-tc33x-2-103e",
+      "aliases": {
+        "mpn": [
+          "TC33X-2-103E"
+        ],
+        "lcsc": [
+          "C719176"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "10 k calibration trimmer"
+        ]
+      },
+      "positive": [
+        "check TC33X-2-103E pinout",
+        "10 k calibration trimmer TC33X-2-103E",
+        "audit C719176"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-tc33x-2-203e",
+      "record_id": "rec-tc33x-2-203e",
+      "aliases": {
+        "mpn": [
+          "TC33X-2-203E"
+        ],
+        "lcsc": [
+          "C720648"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "20 k high-frequency tracking trimmer"
+        ]
+      },
+      "positive": [
+        "check TC33X-2-203E pinout",
+        "20 k high-frequency tracking trimmer TC33X-2-203E",
+        "audit C720648"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-tc33x-2-503e",
+      "record_id": "rec-tc33x-2-503e",
+      "aliases": {
+        "mpn": [
+          "TC33X-2-503E"
+        ],
+        "lcsc": [
+          "C913246"
+        ],
+        "manufacturer": [
+          "Bourns"
+        ],
+        "function": [
+          "50 k sine symmetry trimmer"
+        ]
+      },
+      "positive": [
+        "check TC33X-2-503E pinout",
+        "50 k sine symmetry trimmer TC33X-2-503E",
+        "audit C913246"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

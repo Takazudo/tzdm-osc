@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-as3340ad-manufacturer",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "ALFA RPAR",
+      "unit": "NONE",
+      "conditions": "Manufacturer attribution from the retained document header; it does not establish a current factory route.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.0, printed p.1, manufacturer in the title block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-pinout",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "1": "SCALE1",
+        "2": "SCALE2",
+        "3": "VEE",
+        "4": "VP",
+        "5": "VPWM",
+        "6": "VHSI",
+        "7": "VHFT",
+        "8": "VSO",
+        "9": "VSSI",
+        "10": "VTO",
+        "11": "CAP",
+        "12": "GND",
+        "13": "VLFI",
+        "14": "VS",
+        "15": "VFCI",
+        "16": "VCC"
+      },
+      "unit": "NONE",
+      "conditions": "ALFA RPAR's AS3340/AS3340A PDIP-16/SOIC-16 table; pin identities are source-backed, but schematic nets and board placements are not bound.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.1, printed p.2, AS3340/AS3340A PDIP-16/SOIC-16 Pin Information table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-absolute-maximum-vee-to-ground",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "minimum": -6,
+        "maximum": 0.5
+      },
+      "unit": "V",
+      "conditions": "Voltage between pin 3 VEE and GND, as listed in Absolute Maximum Ratings. This is a stress limit, not a normal supply range or proof that a directly connected project rail is suitable.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.2, printed p.3, Absolute Maximum Ratings, Voltage Between VEE and GND Pins row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-supply-guidance",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "RECOMMENDED_OPERATION",
+      "value": "The datasheet describes an on-chip 7.4 V Zener; for VEE values above -7.5 V it requires a series current-limiting resistor, and it recommends external VEE = -5 V to reduce self-heating.",
+      "unit": "NONE",
+      "conditions": "Manufacturer supply guidance only; it does not validate the supply circuit, current budget, startup, or fault behavior.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.0, printed p.1, General Description section, supply paragraph",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-package-outline",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_length_drawing": 10.0,
+        "body_width_drawing": 4.0,
+        "lead_pitch_basic": 1.27
+      },
+      "unit": "mm",
+      "conditions": "The SOIC-16 (150 mil) drawing labels these planform/pitch values. Values are drawing dimensions, not a tolerance envelope; no exact body height is promoted.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.5, printed p.6, SOIC-16 (150 Mil) package outline figure",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-absolute-maximum-supply",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCC_to_VEE_max_V": 24,
+        "VCC_to_VEE_min_V": -0.5,
+        "VCC_to_GND_max_V": 18,
+        "VCC_to_GND_min_V": -0.5
+      },
+      "unit": "V",
+      "conditions": "Voltage between VCC and VEE pins +24 V / -0.5 V; between VCC and GND +18 V / -0.5 V. Absolute maximum stress rating, not an operating condition.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.2, printed p.3, Absolute Maximum Ratings, VCC rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-absolute-maximum-pins",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "any_pin_current_mA": 40,
+        "control_or_reference_pin_to_GND_V": 6,
+        "multiplier_output_max_V": 6,
+        "multiplier_output_min_V": -1
+      },
+      "unit": "V and mA",
+      "conditions": "Current through any pin +/-40 mA; frequency-control or reference-current pin to GND +/-6 V; multiplier output to GND +6 V / -1 V. Absolute maximum stress rating, not an operating condition.",
+      "locator": "src-as3340ad-datasheet: physical PDF p.2, printed p.3, Absolute Maximum Ratings, pin rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-positive-supply-current",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "min_mA": 4,
+        "typ_mA": 5,
+        "max_mA": 6.5
+      },
+      "unit": "mA",
+      "conditions": "Table titled \"Typical Electrical Characteristics\": VCC = +15 V, VEE = internal Zener, TA = 20 C. Min/typ/max columns are printed, but the table is titled typical and gives no other supply or temperature condition, so the 6.5 mA maximum is not a guarantee at the OSC +12 V / -5 V operating point.",
+      "locator": "Section/table audit: src-as3340ad-datasheet physical PDF page index 3, printed p.4, Typical Electrical Characteristics table, Positive Supply Current row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-supply-voltage-ranges",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "positive_min_V": 10,
+        "positive_max_V": 18,
+        "negative_min_V": -4.5,
+        "negative_max_V": -18
+      },
+      "unit": "V",
+      "conditions": "Same typical table (VCC = +15 V, VEE = internal Zener, TA = 20 C): positive supply range +10 V to +18 V; negative supply range -4.5 V to -18 V. Note 8: current limiting resistor required for negative supplies greater than -6 V.",
+      "locator": "Section/table audit: src-as3340ad-datasheet physical PDF page index 3, printed p.4, Typical Electrical Characteristics table, Positive and Negative Supply Voltage Range rows and Note 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-negative-supply-guidance",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "On-chip 7.4 V Zener; for negative supplies beyond -7.5 V a series resistor REE = (VEE - 7.4) / 0.008 is required between pin 3 and the supply; keeping VEE = -5 V from an external supply is recommended to minimise self-heating. No Zener tolerance, current range or VEE pin current table is given.",
+      "unit": "NONE",
+      "conditions": "Manufacturer application text only; it is not a guaranteed Zener voltage or pin current.",
+      "locator": "Section/table audit: src-as3340ad-datasheet physical PDF page index 0, printed p.1, Description paragraph on the on-chip Zener and REE formula",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-orderable-identity",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "manufacturer": "ALFA RPAR",
+        "mpn": "AS3340AD",
+        "package": "SOIC-16 (150 mil)"
+      },
+      "unit": "NONE",
+      "conditions": "The document lists AS3340D and AS3340AD in SOIC-16. It calls the A versions improved: more frequency stability against the supplies and a more symmetric triangle.",
+      "locator": "Variant list, printed page 1, and package table, printed page 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-no-model",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-datasheet",
+      "class": "PROJECT_STATE",
+      "value": "No simulation model from the maker was found on 2026-12-23. Tracking, drift, sync and start-up are not simulated.",
+      "unit": "NONE",
+      "conditions": "The data sheet names no model.",
+      "locator": "Section list of the data sheet; it names no model",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-lcsc-identity",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C9900110722",
+        "manufacturer": "ALFA RPAR",
+        "mpn": "AS3340AD",
+        "variant": "listed model AS3340AD, brand JLCPCB Assembly, package SOIC-16-150mil; JLCPCB assembly consignment code: the customer supplies the part; stock 0 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C9900110722",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-application",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-project",
+      "class": "PROJECT_STATE",
+      "value": "U1, the oscillator core: exponential pitch law, triangle, saw and pulse, hard and soft sync. Placed on the core board: U1.",
+      "unit": "NONE",
+      "conditions": "Design choice. The worked values are on the circuit review page of the docs. No oscillator of this design has been built.",
+      "locator": "Section BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-procurement",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C9900110722: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-as3340ad-mechanical-fit",
+      "record_id": "rec-as3340ad",
+      "source_id": "src-as3340ad-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

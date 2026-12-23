@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-srbv160803",
+      "record_id": "rec-srbv160803",
+      "symbol": "SRBV160803",
+      "footprint": "SRBV160803",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "COMMON_A",
+          "footprint_pad": "1",
+          "function": "common contact",
+          "net": "control SW1: OCT_SEL"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "POS1",
+          "footprint_pad": "2",
+          "function": "position 1",
+          "net": "control SW1: REF_RTN"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "POS2",
+          "footprint_pad": "3",
+          "function": "position 2",
+          "net": "control SW1: TAP1"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "POS3",
+          "footprint_pad": "4",
+          "function": "position 3",
+          "net": "control SW1: TAP2"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "POS4",
+          "footprint_pad": "5",
+          "function": "position 4",
+          "net": "control SW1: TAP3"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "POS5",
+          "footprint_pad": "6",
+          "function": "position 5",
+          "net": "control SW1: TAP4"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "POS6",
+          "footprint_pad": "7",
+          "function": "position 6",
+          "net": "control SW1: REF5"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "DUMMY",
+          "footprint_pad": "8",
+          "function": "dummy terminal",
+          "net": "control SW1: no connection"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "DUMMY",
+          "footprint_pad": "9",
+          "function": "dummy terminal",
+          "net": "control SW1: no connection"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "COMMON_B",
+          "footprint_pad": "10",
+          "function": "common contact",
+          "net": "control SW1: OCT_SEL"
+        },
+        {
+          "symbol_pin": "MP1",
+          "name": "MOUNT",
+          "footprint_pad": "MP1",
+          "function": "mounting tab",
+          "net": "control SW1: GND"
+        },
+        {
+          "symbol_pin": "MP2",
+          "name": "MOUNT",
+          "footprint_pad": "MP2",
+          "function": "mounting tab",
+          "net": "control SW1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

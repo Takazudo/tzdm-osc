@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm393bipwr-single-supply",
+      "record_ids": [
+        "rec-lm393bipwr"
+      ],
+      "fact_ids": [
+        "fact-lm393bipwr-common-mode-range"
+      ],
+      "conditions": "The comparator runs between VCC and GND, so its output never pulls the sync or pulse network below 0 V.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

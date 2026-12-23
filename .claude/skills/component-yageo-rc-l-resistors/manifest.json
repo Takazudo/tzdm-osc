@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rc-l-resistors",
+  "records": [
+    {
+      "record_id": "rec-rc0603jr-070rl",
+      "line_id": "line-rc0603jr-070rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603JR-070RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C95177",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603jr-070rl-ds",
+        "src-rc0603jr-070rl-jlcpcb",
+        "src-rc0603jr-070rl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603jr-070rl-manufacturer",
+        "fact-rc0603jr-070rl-code",
+        "fact-rc0603jr-070rl-resistance",
+        "fact-rc0603jr-070rl-power",
+        "fact-rc0603jr-070rl-working-voltage",
+        "fact-rc0603jr-070rl-dimensions",
+        "fact-rc0603jr-070rl-lcsc-identity",
+        "fact-rc0603jr-070rl-application",
+        "fact-rc0603jr-070rl-procurement",
+        "fact-rc0603jr-070rl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-071r2l",
+      "line_id": "line-rc0603fr-071r2l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071R2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137771",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-071r2l-ds",
+        "src-rc0603fr-071r2l-jlcpcb",
+        "src-rc0603fr-071r2l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071r2l-manufacturer",
+        "fact-rc0603fr-071r2l-code",
+        "fact-rc0603fr-071r2l-resistance",
+        "fact-rc0603fr-071r2l-tolerance",
+        "fact-rc0603fr-071r2l-tcr",
+        "fact-rc0603fr-071r2l-power",
+        "fact-rc0603fr-071r2l-working-voltage",
+        "fact-rc0603fr-071r2l-dimensions",
+        "fact-rc0603fr-071r2l-rcwv-squared",
+        "fact-rc0603fr-071r2l-lcsc-identity",
+        "fact-rc0603fr-071r2l-application",
+        "fact-rc0603fr-071r2l-procurement",
+        "fact-rc0603fr-071r2l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07100rl",
+      "line_id": "line-rc0603fr-07100rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07100RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105588",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07100rl-ds",
+        "src-rc0603fr-07100rl-jlcpcb",
+        "src-rc0603fr-07100rl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07100rl-manufacturer",
+        "fact-rc0603fr-07100rl-code",
+        "fact-rc0603fr-07100rl-resistance",
+        "fact-rc0603fr-07100rl-tolerance",
+        "fact-rc0603fr-07100rl-tcr",
+        "fact-rc0603fr-07100rl-power",
+        "fact-rc0603fr-07100rl-working-voltage",
+        "fact-rc0603fr-07100rl-dimensions",
+        "fact-rc0603fr-07100rl-rcwv-squared",
+        "fact-rc0603fr-07100rl-lcsc-identity",
+        "fact-rc0603fr-07100rl-application",
+        "fact-rc0603fr-07100rl-procurement",
+        "fact-rc0603fr-07100rl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07390rl",
+      "line_id": "line-rc0603fr-07390rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07390RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114620",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07390rl-ds",
+        "src-rc0603fr-07390rl-jlcpcb",
+        "src-rc0603fr-07390rl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07390rl-manufacturer",
+        "fact-rc0603fr-07390rl-code",
+        "fact-rc0603fr-07390rl-resistance",
+        "fact-rc0603fr-07390rl-tolerance",
+        "fact-rc0603fr-07390rl-tcr",
+        "fact-rc0603fr-07390rl-power",
+        "fact-rc0603fr-07390rl-working-voltage",
+        "fact-rc0603fr-07390rl-dimensions",
+        "fact-rc0603fr-07390rl-rcwv-squared",
+        "fact-rc0603fr-07390rl-lcsc-identity",
+        "fact-rc0603fr-07390rl-application",
+        "fact-rc0603fr-07390rl-procurement",
+        "fact-rc0603fr-07390rl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07470rl",
+      "line_id": "line-rc0603fr-07470rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07470RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114669",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07470rl-ds",
+        "src-rc0603fr-07470rl-jlcpcb",
+        "src-rc0603fr-07470rl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07470rl-manufacturer",
+        "fact-rc0603fr-07470rl-code",
+        "fact-rc0603fr-07470rl-resistance",
+        "fact-rc0603fr-07470rl-tolerance",
+        "fact-rc0603fr-07470rl-tcr",
+        "fact-rc0603fr-07470rl-power",
+        "fact-rc0603fr-07470rl-working-voltage",
+        "fact-rc0603fr-07470rl-dimensions",
+        "fact-rc0603fr-07470rl-rcwv-squared",
+        "fact-rc0603fr-07470rl-lcsc-identity",
+        "fact-rc0603fr-07470rl-application",
+        "fact-rc0603fr-07470rl-procurement",
+        "fact-rc0603fr-07470rl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-071kl",
+      "line_id": "line-rc0603fr-071kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C22548",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-071kl-ds",
+        "src-rc0603fr-071kl-jlcpcb",
+        "src-rc0603fr-071kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071kl-manufacturer",
+        "fact-rc0603fr-071kl-code",
+        "fact-rc0603fr-071kl-resistance",
+        "fact-rc0603fr-071kl-tolerance",
+        "fact-rc0603fr-071kl-tcr",
+        "fact-rc0603fr-071kl-power",
+        "fact-rc0603fr-071kl-working-voltage",
+        "fact-rc0603fr-071kl-dimensions",
+        "fact-rc0603fr-071kl-rcwv-squared",
+        "fact-rc0603fr-071kl-lcsc-identity",
+        "fact-rc0603fr-071kl-application",
+        "fact-rc0603fr-071kl-procurement",
+        "fact-rc0603fr-071kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-074k7l",
+      "line_id": "line-rc0603fr-074k7l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C99782",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-074k7l-ds",
+        "src-rc0603fr-074k7l-jlcpcb",
+        "src-rc0603fr-074k7l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-074k7l-manufacturer",
+        "fact-rc0603fr-074k7l-code",
+        "fact-rc0603fr-074k7l-resistance",
+        "fact-rc0603fr-074k7l-tolerance",
+        "fact-rc0603fr-074k7l-tcr",
+        "fact-rc0603fr-074k7l-power",
+        "fact-rc0603fr-074k7l-working-voltage",
+        "fact-rc0603fr-074k7l-dimensions",
+        "fact-rc0603fr-074k7l-rcwv-squared",
+        "fact-rc0603fr-074k7l-lcsc-identity",
+        "fact-rc0603fr-074k7l-application",
+        "fact-rc0603fr-074k7l-procurement",
+        "fact-rc0603fr-074k7l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-078k66l",
+      "line_id": "line-rc0603fr-078k66l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-078K66L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C141682",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-078k66l-ds",
+        "src-rc0603fr-078k66l-jlcpcb",
+        "src-rc0603fr-078k66l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-078k66l-manufacturer",
+        "fact-rc0603fr-078k66l-code",
+        "fact-rc0603fr-078k66l-resistance",
+        "fact-rc0603fr-078k66l-tolerance",
+        "fact-rc0603fr-078k66l-tcr",
+        "fact-rc0603fr-078k66l-power",
+        "fact-rc0603fr-078k66l-working-voltage",
+        "fact-rc0603fr-078k66l-dimensions",
+        "fact-rc0603fr-078k66l-rcwv-squared",
+        "fact-rc0603fr-078k66l-lcsc-identity",
+        "fact-rc0603fr-078k66l-application",
+        "fact-rc0603fr-078k66l-procurement",
+        "fact-rc0603fr-078k66l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0710kl",
+      "line_id": "line-rc0603fr-0710kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0710kl-ds",
+        "src-rc0603fr-0710kl-jlcpcb",
+        "src-rc0603fr-0710kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0710kl-manufacturer",
+        "fact-rc0603fr-0710kl-code",
+        "fact-rc0603fr-0710kl-resistance",
+        "fact-rc0603fr-0710kl-tolerance",
+        "fact-rc0603fr-0710kl-tcr",
+        "fact-rc0603fr-0710kl-power",
+        "fact-rc0603fr-0710kl-working-voltage",
+        "fact-rc0603fr-0710kl-dimensions",
+        "fact-rc0603fr-0710kl-rcwv-squared",
+        "fact-rc0603fr-0710kl-lcsc-identity",
+        "fact-rc0603fr-0710kl-application",
+        "fact-rc0603fr-0710kl-procurement",
+        "fact-rc0603fr-0710kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0715kl",
+      "line_id": "line-rc0603fr-0715kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0715KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114661",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0715kl-ds",
+        "src-rc0603fr-0715kl-jlcpcb",
+        "src-rc0603fr-0715kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0715kl-manufacturer",
+        "fact-rc0603fr-0715kl-code",
+        "fact-rc0603fr-0715kl-resistance",
+        "fact-rc0603fr-0715kl-tolerance",
+        "fact-rc0603fr-0715kl-tcr",
+        "fact-rc0603fr-0715kl-power",
+        "fact-rc0603fr-0715kl-working-voltage",
+        "fact-rc0603fr-0715kl-dimensions",
+        "fact-rc0603fr-0715kl-rcwv-squared",
+        "fact-rc0603fr-0715kl-lcsc-identity",
+        "fact-rc0603fr-0715kl-application",
+        "fact-rc0603fr-0715kl-procurement",
+        "fact-rc0603fr-0715kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0720kl",
+      "line_id": "line-rc0603fr-0720kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0720KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105575",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0720kl-ds",
+        "src-rc0603fr-0720kl-jlcpcb",
+        "src-rc0603fr-0720kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0720kl-manufacturer",
+        "fact-rc0603fr-0720kl-code",
+        "fact-rc0603fr-0720kl-resistance",
+        "fact-rc0603fr-0720kl-tolerance",
+        "fact-rc0603fr-0720kl-tcr",
+        "fact-rc0603fr-0720kl-power",
+        "fact-rc0603fr-0720kl-working-voltage",
+        "fact-rc0603fr-0720kl-dimensions",
+        "fact-rc0603fr-0720kl-rcwv-squared",
+        "fact-rc0603fr-0720kl-lcsc-identity",
+        "fact-rc0603fr-0720kl-application",
+        "fact-rc0603fr-0720kl-procurement",
+        "fact-rc0603fr-0720kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0724kl",
+      "line_id": "line-rc0603fr-0724kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0724KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137760",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0724kl-ds",
+        "src-rc0603fr-0724kl-jlcpcb",
+        "src-rc0603fr-0724kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0724kl-manufacturer",
+        "fact-rc0603fr-0724kl-code",
+        "fact-rc0603fr-0724kl-resistance",
+        "fact-rc0603fr-0724kl-tolerance",
+        "fact-rc0603fr-0724kl-tcr",
+        "fact-rc0603fr-0724kl-power",
+        "fact-rc0603fr-0724kl-working-voltage",
+        "fact-rc0603fr-0724kl-dimensions",
+        "fact-rc0603fr-0724kl-rcwv-squared",
+        "fact-rc0603fr-0724kl-lcsc-identity",
+        "fact-rc0603fr-0724kl-application",
+        "fact-rc0603fr-0724kl-procurement",
+        "fact-rc0603fr-0724kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0727kl",
+      "line_id": "line-rc0603fr-0727kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0727KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114614",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0727kl-ds",
+        "src-rc0603fr-0727kl-jlcpcb",
+        "src-rc0603fr-0727kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0727kl-manufacturer",
+        "fact-rc0603fr-0727kl-code",
+        "fact-rc0603fr-0727kl-resistance",
+        "fact-rc0603fr-0727kl-tolerance",
+        "fact-rc0603fr-0727kl-tcr",
+        "fact-rc0603fr-0727kl-power",
+        "fact-rc0603fr-0727kl-working-voltage",
+        "fact-rc0603fr-0727kl-dimensions",
+        "fact-rc0603fr-0727kl-rcwv-squared",
+        "fact-rc0603fr-0727kl-lcsc-identity",
+        "fact-rc0603fr-0727kl-application",
+        "fact-rc0603fr-0727kl-procurement",
+        "fact-rc0603fr-0727kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-0761k9l",
+      "line_id": "line-rc0603fr-0761k9l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0761K9L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137696",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-0761k9l-ds",
+        "src-rc0603fr-0761k9l-jlcpcb",
+        "src-rc0603fr-0761k9l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0761k9l-manufacturer",
+        "fact-rc0603fr-0761k9l-code",
+        "fact-rc0603fr-0761k9l-resistance",
+        "fact-rc0603fr-0761k9l-tolerance",
+        "fact-rc0603fr-0761k9l-tcr",
+        "fact-rc0603fr-0761k9l-power",
+        "fact-rc0603fr-0761k9l-working-voltage",
+        "fact-rc0603fr-0761k9l-dimensions",
+        "fact-rc0603fr-0761k9l-rcwv-squared",
+        "fact-rc0603fr-0761k9l-lcsc-identity",
+        "fact-rc0603fr-0761k9l-application",
+        "fact-rc0603fr-0761k9l-procurement",
+        "fact-rc0603fr-0761k9l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07100kl",
+      "line_id": "line-rc0603fr-07100kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14675",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07100kl-ds",
+        "src-rc0603fr-07100kl-jlcpcb",
+        "src-rc0603fr-07100kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07100kl-manufacturer",
+        "fact-rc0603fr-07100kl-code",
+        "fact-rc0603fr-07100kl-resistance",
+        "fact-rc0603fr-07100kl-tolerance",
+        "fact-rc0603fr-07100kl-tcr",
+        "fact-rc0603fr-07100kl-power",
+        "fact-rc0603fr-07100kl-working-voltage",
+        "fact-rc0603fr-07100kl-dimensions",
+        "fact-rc0603fr-07100kl-rcwv-squared",
+        "fact-rc0603fr-07100kl-lcsc-identity",
+        "fact-rc0603fr-07100kl-application",
+        "fact-rc0603fr-07100kl-procurement",
+        "fact-rc0603fr-07100kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07124kl",
+      "line_id": "line-rc0603fr-07124kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07124KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137800",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07124kl-ds",
+        "src-rc0603fr-07124kl-jlcpcb",
+        "src-rc0603fr-07124kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07124kl-manufacturer",
+        "fact-rc0603fr-07124kl-code",
+        "fact-rc0603fr-07124kl-resistance",
+        "fact-rc0603fr-07124kl-tolerance",
+        "fact-rc0603fr-07124kl-tcr",
+        "fact-rc0603fr-07124kl-power",
+        "fact-rc0603fr-07124kl-working-voltage",
+        "fact-rc0603fr-07124kl-dimensions",
+        "fact-rc0603fr-07124kl-rcwv-squared",
+        "fact-rc0603fr-07124kl-lcsc-identity",
+        "fact-rc0603fr-07124kl-application",
+        "fact-rc0603fr-07124kl-procurement",
+        "fact-rc0603fr-07124kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07200kl",
+      "line_id": "line-rc0603fr-07200kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07200KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105574",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07200kl-ds",
+        "src-rc0603fr-07200kl-jlcpcb",
+        "src-rc0603fr-07200kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07200kl-manufacturer",
+        "fact-rc0603fr-07200kl-code",
+        "fact-rc0603fr-07200kl-resistance",
+        "fact-rc0603fr-07200kl-tolerance",
+        "fact-rc0603fr-07200kl-tcr",
+        "fact-rc0603fr-07200kl-power",
+        "fact-rc0603fr-07200kl-working-voltage",
+        "fact-rc0603fr-07200kl-dimensions",
+        "fact-rc0603fr-07200kl-rcwv-squared",
+        "fact-rc0603fr-07200kl-lcsc-identity",
+        "fact-rc0603fr-07200kl-application",
+        "fact-rc0603fr-07200kl-procurement",
+        "fact-rc0603fr-07200kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-07499kl",
+      "line_id": "line-rc0603fr-07499kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07499KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C131054",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-07499kl-ds",
+        "src-rc0603fr-07499kl-jlcpcb",
+        "src-rc0603fr-07499kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07499kl-manufacturer",
+        "fact-rc0603fr-07499kl-code",
+        "fact-rc0603fr-07499kl-resistance",
+        "fact-rc0603fr-07499kl-tolerance",
+        "fact-rc0603fr-07499kl-tcr",
+        "fact-rc0603fr-07499kl-power",
+        "fact-rc0603fr-07499kl-working-voltage",
+        "fact-rc0603fr-07499kl-dimensions",
+        "fact-rc0603fr-07499kl-rcwv-squared",
+        "fact-rc0603fr-07499kl-lcsc-identity",
+        "fact-rc0603fr-07499kl-application",
+        "fact-rc0603fr-07499kl-procurement",
+        "fact-rc0603fr-07499kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-071ml",
+      "line_id": "line-rc0603fr-071ml",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-071ml-ds",
+        "src-rc0603fr-071ml-jlcpcb",
+        "src-rc0603fr-071ml-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071ml-manufacturer",
+        "fact-rc0603fr-071ml-code",
+        "fact-rc0603fr-071ml-resistance",
+        "fact-rc0603fr-071ml-tolerance",
+        "fact-rc0603fr-071ml-tcr",
+        "fact-rc0603fr-071ml-power",
+        "fact-rc0603fr-071ml-working-voltage",
+        "fact-rc0603fr-071ml-dimensions",
+        "fact-rc0603fr-071ml-rcwv-squared",
+        "fact-rc0603fr-071ml-lcsc-identity",
+        "fact-rc0603fr-071ml-application",
+        "fact-rc0603fr-071ml-procurement",
+        "fact-rc0603fr-071ml-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-071m2l",
+      "line_id": "line-rc0603fr-071m2l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071M2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137774",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-071m2l-ds",
+        "src-rc0603fr-071m2l-jlcpcb",
+        "src-rc0603fr-071m2l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071m2l-manufacturer",
+        "fact-rc0603fr-071m2l-code",
+        "fact-rc0603fr-071m2l-resistance",
+        "fact-rc0603fr-071m2l-tolerance",
+        "fact-rc0603fr-071m2l-tcr",
+        "fact-rc0603fr-071m2l-power",
+        "fact-rc0603fr-071m2l-working-voltage",
+        "fact-rc0603fr-071m2l-dimensions",
+        "fact-rc0603fr-071m2l-rcwv-squared",
+        "fact-rc0603fr-071m2l-lcsc-identity",
+        "fact-rc0603fr-071m2l-application",
+        "fact-rc0603fr-071m2l-procurement",
+        "fact-rc0603fr-071m2l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603fr-072m49l",
+      "line_id": "line-rc0603fr-072m49l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-072M49L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C482797",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603fr-072m49l-ds",
+        "src-rc0603fr-072m49l-jlcpcb",
+        "src-rc0603fr-072m49l-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-072m49l-manufacturer",
+        "fact-rc0603fr-072m49l-code",
+        "fact-rc0603fr-072m49l-resistance",
+        "fact-rc0603fr-072m49l-tolerance",
+        "fact-rc0603fr-072m49l-tcr",
+        "fact-rc0603fr-072m49l-power",
+        "fact-rc0603fr-072m49l-working-voltage",
+        "fact-rc0603fr-072m49l-dimensions",
+        "fact-rc0603fr-072m49l-rcwv-squared",
+        "fact-rc0603fr-072m49l-lcsc-identity",
+        "fact-rc0603fr-072m49l-application",
+        "fact-rc0603fr-072m49l-procurement",
+        "fact-rc0603fr-072m49l-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc0603jr-0722ml",
+      "line_id": "line-rc0603jr-0722ml",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603JR-0722ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C165216",
+      "package": "0603",
+      "source_ids": [
+        "src-rc0603jr-0722ml-ds",
+        "src-rc0603jr-0722ml-jlcpcb",
+        "src-rc0603jr-0722ml-project"
+      ],
+      "fact_ids": [
+        "fact-rc0603jr-0722ml-manufacturer",
+        "fact-rc0603jr-0722ml-code",
+        "fact-rc0603jr-0722ml-resistance",
+        "fact-rc0603jr-0722ml-tolerance",
+        "fact-rc0603jr-0722ml-tcr",
+        "fact-rc0603jr-0722ml-power",
+        "fact-rc0603jr-0722ml-working-voltage",
+        "fact-rc0603jr-0722ml-dimensions",
+        "fact-rc0603jr-0722ml-rcwv-squared",
+        "fact-rc0603jr-0722ml-lcsc-identity",
+        "fact-rc0603jr-0722ml-application",
+        "fact-rc0603jr-0722ml-procurement",
+        "fact-rc0603jr-0722ml-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rc1206fr-071kl",
+      "line_id": "line-rc1206fr-071kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC1206FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C131398",
+      "package": "1206",
+      "source_ids": [
+        "src-rc1206fr-071kl-ds",
+        "src-rc1206fr-071kl-jlcpcb",
+        "src-rc1206fr-071kl-project"
+      ],
+      "fact_ids": [
+        "fact-rc1206fr-071kl-manufacturer",
+        "fact-rc1206fr-071kl-code",
+        "fact-rc1206fr-071kl-resistance",
+        "fact-rc1206fr-071kl-tolerance",
+        "fact-rc1206fr-071kl-tcr",
+        "fact-rc1206fr-071kl-power",
+        "fact-rc1206fr-071kl-working-voltage",
+        "fact-rc1206fr-071kl-dimensions",
+        "fact-rc1206fr-071kl-rcwv-squared",
+        "fact-rc1206fr-071kl-lcsc-identity",
+        "fact-rc1206fr-071kl-application",
+        "fact-rc1206fr-071kl-procurement",
+        "fact-rc1206fr-071kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

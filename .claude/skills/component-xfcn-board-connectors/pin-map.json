@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-pz254v-12-16p",
+      "record_id": "rec-pz254v-12-16p",
+      "symbol": "Conn_02x08_Odd_Even",
+      "footprint": "PinHeader_2x08_P2.54mm_RearMate",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "position 1, meets position 1 of the mating part",
+          "net": "control P1: REF5"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "position 2, meets position 2 of the mating part",
+          "net": "control P1: REF_RTN"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "position 3, meets position 3 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "position 4, meets position 4 of the mating part",
+          "net": "control P1: OCT_SEL"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "position 5, meets position 5 of the mating part",
+          "net": "control P1: TUNE_W"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "position 6, meets position 6 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "position 7, meets position 7 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "position 8, meets position 8 of the mating part",
+          "net": "control P1: FINE_W"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "9",
+          "footprint_pad": "9",
+          "function": "position 9, meets position 9 of the mating part",
+          "net": "control P1: REF_RTN"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "10",
+          "footprint_pad": "10",
+          "function": "position 10, meets position 10 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "11",
+          "footprint_pad": "11",
+          "function": "position 11, meets position 11 of the mating part",
+          "net": "control P1: FM_BUF"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "12",
+          "footprint_pad": "12",
+          "function": "position 12, meets position 12 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "13",
+          "footprint_pad": "13",
+          "function": "position 13, meets position 13 of the mating part",
+          "net": "control P1: FM_W"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "14",
+          "footprint_pad": "14",
+          "function": "position 14, meets position 14 of the mating part",
+          "net": "control P1: GND"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "15",
+          "footprint_pad": "15",
+          "function": "position 15, meets position 15 of the mating part",
+          "net": "control P1: RANGE_CTL"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "16",
+          "footprint_pad": "16",
+          "function": "position 16, meets position 16 of the mating part",
+          "net": "control P1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-pz254v-12-20p",
+      "record_id": "rec-pz254v-12-20p",
+      "symbol": "Conn_02x10_Odd_Even",
+      "footprint": "PinHeader_2x10_P2.54mm_RearMate",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "position 1, meets position 1 of the mating part",
+          "net": "control P2: PITCH_IN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "position 2, meets position 2 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "position 3, meets position 3 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "position 4, meets position 4 of the mating part",
+          "net": "control P2: FM_IN"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "position 5, meets position 5 of the mating part",
+          "net": "control P2: PWM_IN"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "position 6, meets position 6 of the mating part",
+          "net": "control P2: PW_W"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "position 7, meets position 7 of the mating part",
+          "net": "control P2: PWM_BUF"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "position 8, meets position 8 of the mating part",
+          "net": "control P2: PWM_W"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "9",
+          "footprint_pad": "9",
+          "function": "position 9, meets position 9 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "10",
+          "footprint_pad": "10",
+          "function": "position 10, meets position 10 of the mating part",
+          "net": "control P2: SYNC_IN"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "11",
+          "footprint_pad": "11",
+          "function": "position 11, meets position 11 of the mating part",
+          "net": "control P2: SYNC_GATE"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "12",
+          "footprint_pad": "12",
+          "function": "position 12, meets position 12 of the mating part",
+          "net": "control P2: SOFT_DRV"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "13",
+          "footprint_pad": "13",
+          "function": "position 13, meets position 13 of the mating part",
+          "net": "control P2: HARD_DRV"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "14",
+          "footprint_pad": "14",
+          "function": "position 14, meets position 14 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "15",
+          "footprint_pad": "15",
+          "function": "position 15, meets position 15 of the mating part",
+          "net": "control P2: SIN"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "16",
+          "footprint_pad": "16",
+          "function": "position 16, meets position 16 of the mating part",
+          "net": "control P2: TRI"
+        },
+        {
+          "symbol_pin": "17",
+          "name": "17",
+          "footprint_pad": "17",
+          "function": "position 17, meets position 17 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "18",
+          "name": "18",
+          "footprint_pad": "18",
+          "function": "position 18, meets position 18 of the mating part",
+          "net": "control P2: GND"
+        },
+        {
+          "symbol_pin": "19",
+          "name": "19",
+          "footprint_pad": "19",
+          "function": "position 19, meets position 19 of the mating part",
+          "net": "control P2: SAW"
+        },
+        {
+          "symbol_pin": "20",
+          "name": "20",
+          "footprint_pad": "20",
+          "function": "position 20, meets position 20 of the mating part",
+          "net": "control P2: PUL"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-pm254v-12-16-h85",
+      "record_id": "rec-pm254v-12-16-h85",
+      "symbol": "Conn_02x08_Odd_Even",
+      "footprint": "PinSocket_2x08_P2.54mm_H8.5mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "position 1, meets position 1 of the mating part",
+          "net": "core P1: REF5"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "position 2, meets position 2 of the mating part",
+          "net": "core P1: REF_RTN"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "position 3, meets position 3 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "position 4, meets position 4 of the mating part",
+          "net": "core P1: OCT_SEL"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "position 5, meets position 5 of the mating part",
+          "net": "core P1: TUNE_W"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "position 6, meets position 6 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "position 7, meets position 7 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "position 8, meets position 8 of the mating part",
+          "net": "core P1: FINE_W"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "9",
+          "footprint_pad": "9",
+          "function": "position 9, meets position 9 of the mating part",
+          "net": "core P1: REF_RTN"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "10",
+          "footprint_pad": "10",
+          "function": "position 10, meets position 10 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "11",
+          "footprint_pad": "11",
+          "function": "position 11, meets position 11 of the mating part",
+          "net": "core P1: FM_BUF"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "12",
+          "footprint_pad": "12",
+          "function": "position 12, meets position 12 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "13",
+          "footprint_pad": "13",
+          "function": "position 13, meets position 13 of the mating part",
+          "net": "core P1: FM_W"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "14",
+          "footprint_pad": "14",
+          "function": "position 14, meets position 14 of the mating part",
+          "net": "core P1: GND"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "15",
+          "footprint_pad": "15",
+          "function": "position 15, meets position 15 of the mating part",
+          "net": "core P1: RANGE_CTL"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "16",
+          "footprint_pad": "16",
+          "function": "position 16, meets position 16 of the mating part",
+          "net": "core P1: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-pm254v-12-20-h85",
+      "record_id": "rec-pm254v-12-20-h85",
+      "symbol": "Conn_02x10_Odd_Even",
+      "footprint": "PinSocket_2x10_P2.54mm_H8.5mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "position 1, meets position 1 of the mating part",
+          "net": "core P2: PITCH_IN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "position 2, meets position 2 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "3",
+          "footprint_pad": "3",
+          "function": "position 3, meets position 3 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "4",
+          "footprint_pad": "4",
+          "function": "position 4, meets position 4 of the mating part",
+          "net": "core P2: FM_IN"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "5",
+          "footprint_pad": "5",
+          "function": "position 5, meets position 5 of the mating part",
+          "net": "core P2: PWM_IN"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "6",
+          "footprint_pad": "6",
+          "function": "position 6, meets position 6 of the mating part",
+          "net": "core P2: PW_W"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "7",
+          "footprint_pad": "7",
+          "function": "position 7, meets position 7 of the mating part",
+          "net": "core P2: PWM_BUF"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "8",
+          "footprint_pad": "8",
+          "function": "position 8, meets position 8 of the mating part",
+          "net": "core P2: PWM_W"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "9",
+          "footprint_pad": "9",
+          "function": "position 9, meets position 9 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "10",
+          "footprint_pad": "10",
+          "function": "position 10, meets position 10 of the mating part",
+          "net": "core P2: SYNC_IN"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "11",
+          "footprint_pad": "11",
+          "function": "position 11, meets position 11 of the mating part",
+          "net": "core P2: SYNC_GATE"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "12",
+          "footprint_pad": "12",
+          "function": "position 12, meets position 12 of the mating part",
+          "net": "core P2: SOFT_DRV"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "13",
+          "footprint_pad": "13",
+          "function": "position 13, meets position 13 of the mating part",
+          "net": "core P2: HARD_DRV"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "14",
+          "footprint_pad": "14",
+          "function": "position 14, meets position 14 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "15",
+          "footprint_pad": "15",
+          "function": "position 15, meets position 15 of the mating part",
+          "net": "core P2: SIN"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "16",
+          "footprint_pad": "16",
+          "function": "position 16, meets position 16 of the mating part",
+          "net": "core P2: TRI"
+        },
+        {
+          "symbol_pin": "17",
+          "name": "17",
+          "footprint_pad": "17",
+          "function": "position 17, meets position 17 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "18",
+          "name": "18",
+          "footprint_pad": "18",
+          "function": "position 18, meets position 18 of the mating part",
+          "net": "core P2: GND"
+        },
+        {
+          "symbol_pin": "19",
+          "name": "19",
+          "footprint_pad": "19",
+          "function": "position 19, meets position 19 of the mating part",
+          "net": "core P2: SAW"
+        },
+        {
+          "symbol_pin": "20",
+          "name": "20",
+          "footprint_pad": "20",
+          "function": "position 20, meets position 20 of the mating part",
+          "net": "core P2: PUL"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

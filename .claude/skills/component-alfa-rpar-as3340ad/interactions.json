@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-as3340ad-supply",
+      "record_ids": [
+        "rec-as3340ad"
+      ],
+      "fact_ids": [
+        "fact-as3340ad-absolute-maximum-vee-to-ground",
+        "fact-as3340ad-absolute-maximum-supply"
+      ],
+      "conditions": "Pin 3 runs at -5 V from U3. VCC to VEE is at most 12.6 V + 5.25 V = 17.85 V against 24 V. The worked supply check is on the circuit review page.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-as3340ad-returns",
+      "record_ids": [
+        "rec-as3340ad"
+      ],
+      "fact_ids": [
+        "fact-as3340ad-pinout"
+      ],
+      "conditions": "RZ and RT return to pin 3, not to ground. RS is the only path from pin 14. 470 ohm and 10 nF stand at pins 13 and 15. The high-frequency correction enters pin 15 through 1 M. These differ from the original draft circuit.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

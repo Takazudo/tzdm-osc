@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "skill": "component-xfcn-board-connectors",
+  "records": [
+    {
+      "record_id": "rec-pz254v-12-16p",
+      "line_id": "line-pz254v-12-16p",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PZ254V-12-16P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492425",
+      "package": "2x8 pin header, 2.54 mm (THT)",
+      "source_ids": [
+        "src-pz254v-12-16p-xfcn-drawing",
+        "src-pz254v-12-16p-jlcpcb",
+        "src-pz254v-12-16p-project"
+      ],
+      "fact_ids": [
+        "fact-pz254v-12-16p-manufacturer",
+        "fact-pz254v-12-16p-exact-identity",
+        "fact-pz254v-12-16p-ratings",
+        "fact-pz254v-12-16p-body",
+        "fact-pz254v-12-16p-pin-above",
+        "fact-pz254v-12-16p-land",
+        "fact-pz254v-12-16p-lcsc-identity",
+        "fact-pz254v-12-16p-application",
+        "fact-pz254v-12-16p-procurement",
+        "fact-pz254v-12-16p-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-pz254v-12-20p",
+      "line_id": "line-pz254v-12-20p",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PZ254V-12-20P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492427",
+      "package": "2x10 pin header, 2.54 mm (THT)",
+      "source_ids": [
+        "src-pz254v-12-20p-xfcn-drawing",
+        "src-pz254v-12-20p-jlcpcb",
+        "src-pz254v-12-20p-project"
+      ],
+      "fact_ids": [
+        "fact-pz254v-12-20p-manufacturer",
+        "fact-pz254v-12-20p-exact-identity",
+        "fact-pz254v-12-20p-ratings",
+        "fact-pz254v-12-20p-body",
+        "fact-pz254v-12-20p-pin-above",
+        "fact-pz254v-12-20p-land",
+        "fact-pz254v-12-20p-lcsc-identity",
+        "fact-pz254v-12-20p-application",
+        "fact-pz254v-12-20p-procurement",
+        "fact-pz254v-12-20p-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-pm254v-12-16-h85",
+      "line_id": "line-pm254v-12-16-h85",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PM254V-12-16-H85",
+      "manufacturer": "XFCN",
+      "lcsc": "C46595985",
+      "package": "2x8 socket, 2.54 mm, 8.5 mm high (THT)",
+      "source_ids": [
+        "src-pm254v-12-16-h85-drawing",
+        "src-pm254v-12-16-h85-jlcpcb",
+        "src-pm254v-12-16-h85-project"
+      ],
+      "fact_ids": [
+        "fact-pm254v-12-16-h85-manufacturer",
+        "fact-pm254v-12-16-h85-exact-identity",
+        "fact-pm254v-12-16-h85-ratings",
+        "fact-pm254v-12-16-h85-body",
+        "fact-pm254v-12-16-h85-mated-gap",
+        "fact-pm254v-12-16-h85-lcsc-identity",
+        "fact-pm254v-12-16-h85-application",
+        "fact-pm254v-12-16-h85-procurement",
+        "fact-pm254v-12-16-h85-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "package and land",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-pm254v-12-20-h85",
+      "line_id": "line-pm254v-12-20-h85",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PM254V-12-20-H85",
+      "manufacturer": "XFCN",
+      "lcsc": "C46595987",
+      "package": "2x10 socket, 2.54 mm, 8.5 mm high (THT)",
+      "source_ids": [
+        "src-pm254v-12-20-h85-drawing",
+        "src-pm254v-12-20-h85-jlcpcb",
+        "src-pm254v-12-20-h85-project"
+      ],
+      "fact_ids": [
+        "fact-pm254v-12-20-h85-manufacturer",
+        "fact-pm254v-12-20-h85-exact-identity",
+        "fact-pm254v-12-20-h85-ratings",
+        "fact-pm254v-12-20-h85-body",
+        "fact-pm254v-12-20-h85-mated-gap",
+        "fact-pm254v-12-20-h85-lcsc-identity",
+        "fact-pm254v-12-20-h85-application",
+        "fact-pm254v-12-20-h85-procurement",
+        "fact-pm254v-12-20-h85-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "package and land",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-as3340ad",
+      "record_id": "rec-as3340ad",
+      "aliases": {
+        "mpn": [
+          "AS3340AD"
+        ],
+        "lcsc": [
+          "C9900110722"
+        ],
+        "manufacturer": [
+          "ALFA RPAR"
+        ],
+        "function": [
+          "voltage controlled oscillator chip"
+        ]
+      },
+      "positive": [
+        "check AS3340AD pinout",
+        "voltage controlled oscillator chip AS3340AD",
+        "audit C9900110722"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

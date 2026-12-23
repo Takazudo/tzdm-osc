@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-srbv160803-break",
+      "record_ids": [
+        "rec-srbv160803"
+      ],
+      "fact_ids": [
+        "fact-srbv160803-pin"
+      ],
+      "conditions": "The contact opens between positions. 100 nF and 22 M hold the last octave, so that the pitch does not jump to an end while the knob turns.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

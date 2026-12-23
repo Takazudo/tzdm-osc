@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-srbv160803-exact-orderable-identity",
+      "record_id": "rec-srbv160803",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-srbv160803-manufacturer",
+        "fact-srbv160803-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-srbv160803-pinout",
+      "record_id": "rec-srbv160803",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin functions rest on the manufacturer document.",
+      "fact_ids": [
+        "fact-srbv160803-pin"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-srbv160803-package-and-land",
+      "record_id": "rec-srbv160803",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-srbv160803-envelope",
+        "fact-srbv160803-shaft",
+        "fact-srbv160803-hardware"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-srbv160803-electrical-limits",
+      "record_id": "rec-srbv160803",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: operating temperature, panel fit.",
+      "fact_ids": [
+        "fact-srbv160803-operating-temperature",
+        "fact-srbv160803-panel-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-srbv160803-operating-temperature",
+        "fact-srbv160803-panel-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-srbv160803-project-operating-point",
+      "record_id": "rec-srbv160803",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No oscillator of this design has been built or measured.",
+      "fact_ids": [
+        "fact-srbv160803-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-srbv160803-procurement",
+      "record_id": "rec-srbv160803",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-srbv160803-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-srbv160803-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-srbv160803-mechanical-fit",
+      "record_id": "rec-srbv160803",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-srbv160803-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-srbv160803-mechanical-fit"
+      ]
+    }
+  ]
+}

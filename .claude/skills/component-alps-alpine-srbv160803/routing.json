@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-srbv160803",
+      "record_id": "rec-srbv160803",
+      "aliases": {
+        "mpn": [
+          "SRBV160803"
+        ],
+        "lcsc": [
+          "C470374"
+        ],
+        "manufacturer": [
+          "Alps Alpine"
+        ],
+        "function": [
+          "six position octave rotary switch"
+        ]
+      },
+      "positive": [
+        "check SRBV160803 pinout",
+        "six position octave rotary switch SRBV160803",
+        "audit C470374"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

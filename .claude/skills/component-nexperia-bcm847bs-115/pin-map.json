@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bcm847bs-115",
+      "record_id": "rec-bcm847bs-115",
+      "symbol": "BCM847BS",
+      "footprint": "SOT-363_SC-70-6",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "E1",
+          "footprint_pad": "1",
+          "function": "emitter 1",
+          "net": "core Q1: SINE_E1"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "B1",
+          "footprint_pad": "2",
+          "function": "base 1",
+          "net": "core Q1: SINE_B1"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "C2",
+          "footprint_pad": "3",
+          "function": "collector 2",
+          "net": "core Q1: SINE_C2"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "E2",
+          "footprint_pad": "4",
+          "function": "emitter 2",
+          "net": "core Q1: SINE_E2"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "B2",
+          "footprint_pad": "5",
+          "function": "base 2",
+          "net": "core Q1: SINE_B2"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "C1",
+          "footprint_pad": "6",
+          "function": "collector 1",
+          "net": "core Q1: SINE_C1"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

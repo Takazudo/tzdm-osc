@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-alfa-rpar-as3340ad",
+  "records": [
+    {
+      "record_id": "rec-as3340ad",
+      "line_id": "line-as3340ad",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AS3340AD",
+      "manufacturer": "ALFA RPAR",
+      "lcsc": "C9900110722",
+      "package": "SOIC-16, 150 mil",
+      "source_ids": [
+        "src-as3340ad-datasheet",
+        "src-as3340ad-jlcpcb",
+        "src-as3340ad-project"
+      ],
+      "fact_ids": [
+        "fact-as3340ad-manufacturer",
+        "fact-as3340ad-pinout",
+        "fact-as3340ad-absolute-maximum-vee-to-ground",
+        "fact-as3340ad-supply-guidance",
+        "fact-as3340ad-package-outline",
+        "fact-as3340ad-absolute-maximum-supply",
+        "fact-as3340ad-absolute-maximum-pins",
+        "fact-as3340ad-positive-supply-current",
+        "fact-as3340ad-supply-voltage-ranges",
+        "fact-as3340ad-negative-supply-guidance",
+        "fact-as3340ad-orderable-identity",
+        "fact-as3340ad-no-model",
+        "fact-as3340ad-lcsc-identity",
+        "fact-as3340ad-application",
+        "fact-as3340ad-procurement",
+        "fact-as3340ad-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-as3340ad-supply",
+        "int-as3340ad-returns"
+      ],
+      "open_domains": [
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

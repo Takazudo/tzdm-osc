@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-capacitive-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "The feedback is taken before the 1 k output resistor, so a cable cannot make the amplifier unstable. The output impedance is 1 k.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

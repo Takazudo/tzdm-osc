@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-tmux6112pwr-leakage",
+      "record_ids": [
+        "rec-tmux6112pwr"
+      ],
+      "fact_ids": [
+        "fact-tmux6112pwr-off-leakage-85c",
+        "fact-tmux6112pwr-supply-range"
+      ],
+      "conditions": "Off-state leakage adds to the timing current of the VCO range. The smallest pin 15 current is 14.4 uA, so the leakage is not significant.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
