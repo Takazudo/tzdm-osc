@@ -74,6 +74,8 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
     for name, data in published.items():
         if name.endswith('.glb') and hashlib.sha256(data).hexdigest() != models.get(name):
             sys.exit(f'Public model {name} differs from circuit/publication/viewers.json')
+        if name == 'img/tzdm-osc-control/panel.svg' and Path('hardware/control/cad/drawings/panel-front.svg').read_bytes() != data:
+            sys.exit(f'Public asset {name} differs from the panel drawing')
         if match := LAYOUT.fullmatch(name):
             source = drawing(match[1])
             if source.read_bytes() != data:

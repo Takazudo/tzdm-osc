@@ -10,17 +10,17 @@ The board behind the panel. It carries every control and jack, the octave ladder
 
 | Item | Value |
 | --- | --- |
-| Panel | 40.30 × 128.50 mm (8HP), drawn 1.6 mm thick; 2.0 mm aluminium is checked as well |
+| Panel | 40.30 × 128.50 mm (8HP), 2.0 mm black anodised aluminium, white print |
 | Board | 40.0 × 109.8 mm, 2 layers, 1.6 mm, front face 9.0 mm behind the panel |
 | Parts | 23, all passive: 16 panel parts on the front, 5 resistors and 2 plugs on the rear |
 | Copper | Ground poured on both sides, no supply rail |
-| Fixing | Four M3 holes, Ø3.2 mm, 7.5 and 32.9 mm from the left edge |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the control board with the octave switch at the top, five pots, two toggles, eight jacks and the two plugs](/img/tzdm-osc-control/layout.svg)
 
 [Parts list](/docs/project/control/bom/)
 
-## The panel has 16 round holes and one slot
+## The panel has 16 round holes, one key slot and two screw slots
 
 Front view, millimetres from the top left corner of the panel.
 
@@ -38,17 +38,23 @@ Front view, millimetres from the top left corner of the panel.
 
 The toggle holes are round. The maker draws a 4.95 mm hole with a flat, but that leaves too little room for position errors across a board with 16 panel parts. The three soldered pins stop the toggle from turning.
 
-The panel is mechanical only. Its artwork is on hold, so the bare panel names nothing. The rear of the board names every part.
+The rear of the board names every part, as the panel does on the front.
+
+## Black panel with white print
+
+![Front panel of tzdm-osc-control: white lines run round the parts and along the signal path on black metal](/img/tzdm-osc-control/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-osc/tree/main/hardware/control). **No panel has been made.**
 
 ## The controls stand at different heights
 
-| In front of the panel | 1.6 mm panel | 2.0 mm panel |
-| --- | --- | --- |
-| OCT shaft | 11.9 mm | 11.5 mm |
-| Pot shafts | 14.4 mm | 14.0 mm |
-| Toggle levers | 13.0 mm | 12.6 mm |
-| Jack threads | 3.9 mm | 3.5 mm |
-| Thread left after the nut: jack, OCT, toggle | 1.8, 1.4, 2.0 mm | 1.4, 1.0, 1.6 mm |
+| In front of the panel | |
+| --- | --- |
+| OCT shaft | 11.5 mm |
+| Pot shafts | 14.0 mm |
+| Toggle levers | 12.6 mm |
+| Jack threads | 3.5 mm |
+| Thread left after the nut: jack, OCT, toggle | 1.4, 1.0, 1.6 mm |
 
 Washers and nuts of the jacks are trial sizes. The toggles have a 10-48 thread, and the maker's drawing gives their nut (7.00 mm across flats, 1.19 mm thick) and lock washer (0.46 mm).
 
@@ -102,11 +108,11 @@ The [build page](/docs/project/build/) has the order for the whole module.
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper traced without net names | Each of the 27 nets is one separate piece, and every open pin is alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
-| Frozen interface | Outlines, all part positions, connector pins, spacers and fixing holes match revision i1 |
+| Frozen interface | Outlines, all part positions, connector pins, spacers and fixing holes match revision i2 |
 | Collisions | None on the board, against the spacers or against the core board |
 | Jack to jack | 1.10 mm between bodies, 0.60 mm left after tolerances |
 | Toggle bushing in its hole | 0.285 mm on each side, 0.010 mm left after tolerances |
-| OCT thread left with a 2.0 mm panel | 0.05 mm above the trial minimum after tolerances |
+| OCT thread left in front of its nut | 0.05 mm above the trial minimum after tolerances |
 | Ladder resistors to a hand-soldered pin | 0.97 mm or more |
 | Pitch, octave, TUNE and FINE tracks | 8.6 mm or more from the saw, pulse and sync tracks |
 | Knobs, trial sizes 12 mm and 16 mm at OCT | 6.2 mm or more between knobs, 5.1 mm to a tilted toggle lever |
@@ -124,4 +130,4 @@ The checks also reject 36 deliberate faults, such as two exchanged octave positi
 | Which lever position closes which toggle contact. The rear marks `LFO`, `HARD` and `SOFT` name the contacts, not the lever positions | Check one toggle of each type with a meter |
 | Thick plugs: 10 mm barrels almost touch | Measure the cables in use |
 | Jack nut and washer, knob, plug and screw head sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

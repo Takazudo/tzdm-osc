@@ -13,7 +13,7 @@ import sys
 
 sys.dont_write_bytecode = True
 CAD = Path(__file__).resolve().parent
-sys.path[:0] = [str(CAD), str(CAD.parents[1] / 'shared/gen')]
+sys.path[:0] = [str(CAD), str(CAD.parents[1] / 'shared/gen'), str(CAD.parents[1] / 'shared/panel')]
 import pcbnew  # noqa: E402
 
 import board_tools as T  # noqa: E402
@@ -21,6 +21,8 @@ import exports as X  # noqa: E402
 import interface as I  # noqa: E402
 import layout as L  # noqa: E402
 import model_geometry as G  # noqa: E402
+import panel_art as A  # noqa: E402
+from panel import PANEL as FACE  # noqa: E402
 
 PCB, PANEL = CAD / f'{L.NAME}.kicad_pcb', CAD / f'{L.NAME}-panel.kicad_pcb'
 LAYERS = {L.F: pcbnew.F_Cu, L.B: pcbnew.B_Cu}
@@ -70,27 +72,17 @@ def silk(board):
         label(ref, x + (0 if ref != 'R4' else 2.0), y - (2.3 if ref != 'R4' else 0), size=1.0)
 
 
-def slot(board, ref, x, y, length, width, value):
-    """Unplated horizontal slot."""
-    T.npth(board, ref, x, y, width, value)
-    fp = next(f for f in board.GetFootprints() if f.GetReference() == ref)
-    fp.SetFPID(pcbnew.LIB_ID('panel', f'NPTH_Slot_{length:.2f}x{width:.2f}'))
-    for pad in fp.Pads():
-        size = pcbnew.VECTOR2I(T.mm(length), T.mm(width))
-        pad.SetShape(pcbnew.PAD_SHAPE_OVAL)
-        pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
-        pad.SetSize(size)
-        pad.SetDrillSize(size)
-
-
 def draw_panel():
+    if faults := A.check(FACE):
+        raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(I.PANEL_T, 'tzdm-osc panel', L.REVISION)
     T.outline(panel, 0, 0, I.PANEL_W, I.PANEL_H)
     for ref, (x, y, d) in L.bores().items():
         T.npth(panel, f'B_{ref}', x, y, d, ref)
-    slot(panel, 'K_SW1', *L.KEY_SLOT, 'SW1 key')
+    A.slot_on(panel, 'K_SW1', *L.KEY_SLOT, 'SW1 key')
     for ref, (x, y) in I.FIX.items():
-        T.npth(panel, ref, x, y, I.FIX_D, 'M3')
+        A.slot_on(panel, ref, x, y, I.FIX_L, I.FIX_D)
+    A.print_on(panel, FACE)
     return panel
 
 
@@ -117,9 +109,10 @@ def export() -> None:
                         'bolted to the panel first and soldered from the rear. Fill the 1.5 mm at SW1 with a shim.'])
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
-    X.layer_svg(PANEL, drawings / 'panel-front.svg', 'F.Cu,F.Mask,Edge.Cuts')
+    (drawings / 'panel-front.svg').write_text(A.svg(FACE))
     G.write_glb(CAD / f'assembly/{L.NAME}-assembly.glb',
-                [dict(name='control', pcb=PCB, parts=X.parts(PCB), board_t=I.BOARD_T, front_z=I.CONTROL_FRONT)], PANEL, I.PANEL_T)
+                [dict(name='control', pcb=PCB, parts=X.parts(PCB), board_t=I.BOARD_T, front_z=I.CONTROL_FRONT)], A.meshes(FACE, 0.0), I.PANEL_T,
+                nuts={f'control.{ref}': rgb for ref, rgb in A.nut_colours(FACE).items()})
 
 
 def main() -> None:

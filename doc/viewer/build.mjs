@@ -23,6 +23,7 @@ const published = (id) => `viewer/${id}/${id}.glb`;
 const SOURCES = [`${cad('control')}/tzdm-osc-control.kicad_pcb`, `${cad('control')}/tzdm-osc-control-panel.kicad_pcb`, `${cad('core')}/tzdm-osc-core.kicad_pcb`,
   'hardware/shared/gen/model_geometry.py', 'hardware/shared/gen/interface.py'];
 const drawing = (id) => `/img/${id}/layout.svg`;
+const PANEL = 'img/tzdm-osc-control/panel.svg';
 // Layout image of each board, published as soon as its drawing exists.
 const LAYOUTS = Object.fromEntries(BOARDS.map((folder) => [`tzdm-osc-${folder}`, `hardware/${folder}/cad/drawings/tzdm-osc-${folder}-assembly.svg`]));
 
@@ -39,6 +40,9 @@ function layerOf(material) {
   const [r, g, b] = material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1, 1];
   const near = (c) => Math.abs(r - c[0]) < 0.03 && Math.abs(g - c[1]) < 0.03 && Math.abs(b - c[2]) < 0.03;
   if (material.alphaMode === 'BLEND' && Math.max(r, g, b) < 0.3) return 'mask';
+  // The panel is no circuit board: colours of hardware/shared/panel/panel_art.py
+  if (near([0.012, 0.012, 0.012])) return 'metal';
+  if (near([0.855, 0.855, 0.824])) return 'print';
   if (Math.min(r, g, b) > 0.85) return 'silk';
   if (near([0.42, 0.45, 0.29])) return 'substrate';
   if (material.alphaMode !== 'BLEND' && (near([0.7, 0.61, 0]) || near([0.5, 0.5, 0.5]))) return 'pads';
@@ -119,7 +123,7 @@ const PARTS = {
   spacers: 'Spacers and screws (trial)', 'board-core': 'Core board', 'core-parts': 'Core board parts and power header', harness: 'Power cable plug and bend (trial)',
 };
 const HIDDEN = new Set(['harness']);
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Parts built from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Parts built from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
 function page(spec, variant, nodes) {
   const { id } = variant;
@@ -175,7 +179,8 @@ function page(spec, variant, nodes) {
 <section class="info" aria-labelledby="info-title">
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
-<li>Boards and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>The boards come from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>The panel is 2.0 mm black anodised aluminium with white print, drawn by the same program as its KiCad file. Nut colours: black for inputs, red for outputs.</li>
 <li>Controls, jacks and connectors are built from their manufacturer drawings. They are not vendor CAD. Knobs, nuts, some washers, spacers, screws and the power cable use trial sizes.</li>
 <li>The other parts are generic KiCad package models.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
@@ -206,6 +211,7 @@ async function build(spec, config) {
     mkdirSync(join(ROOT, 'doc/public/img', id), { recursive: true });
     copyFileSync(join(ROOT, source), join(ROOT, 'doc/public', drawing(id)));
   }
+  copyFileSync(join(ROOT, cad('control'), 'drawings/panel-front.svg'), join(ROOT, 'doc/public', PANEL));
   for (const variant of spec.variants) {
     mkdirSync(join(ROOT, OUT, variant.id), { recursive: true });
     copyFileSync(join(ROOT, model(variant.id)), join(ROOT, 'doc/public', published(variant.id)));

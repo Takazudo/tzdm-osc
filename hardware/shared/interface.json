@@ -1,5 +1,5 @@
 {
-  "revision": "i1",
+  "revision": "i2",
   "generated_by": "hardware/shared/gen/interface.py",
   "units": "mm",
   "frame": "front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel",
@@ -8,30 +8,22 @@
     "hp": 8,
     "width": 40.3,
     "height": 128.5,
-    "thickness": 1.6,
-    "thicknesses_checked": [
-      1.6,
-      2.0
-    ],
-    "fixing_holes": {
+    "thickness": 2.0,
+    "material": "black anodised aluminium, white print",
+    "fixing_slots": {
       "H1": [
-        7.5,
+        36.795,
         3.0
       ],
       "H2": [
-        32.9,
-        3.0
-      ],
-      "H3": [
-        7.5,
-        125.5
-      ],
-      "H4": [
-        32.9,
+        3.505,
         125.5
       ]
     },
-    "fixing_hole_diameter": 3.2
+    "fixing_slot_size": [
+      5.7,
+      3.2
+    ]
   },
   "boards": {
     "outline_x": [

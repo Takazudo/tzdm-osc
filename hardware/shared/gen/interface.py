@@ -20,14 +20,14 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 
 OUT = HERE.parent / 'interface.json'
-REVISION = 'i1'
+REVISION = 'i2'
 
 # Panel: Doepfer A-100 construction details, https://doepfer.de/a100_man/a100m_e.htm
 HP, HP_PITCH = 8, 5.08
 PANEL_W, PANEL_H = 40.30, 128.50
-PANEL_T, PANEL_THICKNESSES = 1.6, (1.6, 2.0)        # drawn as FR-4; 2.0 aluminium is checked as well
-FIX_D = 3.2
-FIX = {'H1': (7.5, 3.0), 'H2': (32.9, 3.0), 'H3': (7.5, 125.5), 'H4': (32.9, 125.5)}     # 5 pitches of 5.08 apart
+PANEL_T = 2.0               # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_L, FIX_D = 5.7, 3.2     # M3 slots, long side across the panel
+FIX = {'H1': (round(PANEL_W - 3.505, 3), 3.0), 'H2': (3.505, 125.5)}     # top right and bottom left; logo and name use the other two corners
 
 # Both boards share one outline.
 BOARD_W, BOARD_H, BOARD_T = 40.0, 109.8, 1.6
@@ -87,8 +87,8 @@ def document() -> dict:
         'revision': REVISION, 'generated_by': 'hardware/shared/gen/interface.py', 'units': 'mm',
         'frame': 'front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel',
         'status': 'Draft for review. Physical hold: no part has been fitted.',
-        'panel': {'hp': HP, 'width': PANEL_W, 'height': PANEL_H, 'thickness': PANEL_T, 'thicknesses_checked': list(PANEL_THICKNESSES),
-                  'fixing_holes': {k: list(v) for k, v in FIX.items()}, 'fixing_hole_diameter': FIX_D},
+        'panel': {'hp': HP, 'width': PANEL_W, 'height': PANEL_H, 'thickness': PANEL_T, 'material': 'black anodised aluminium, white print',
+                  'fixing_slots': {k: list(v) for k, v in FIX.items()}, 'fixing_slot_size': [FIX_L, FIX_D]},
         'boards': {'outline_x': list(BOARD_X), 'outline_y': list(BOARD_Y), 'thickness': BOARD_T},
         'depth': {'control_front': r(CONTROL_FRONT), 'gap_between_boards': r(GAP), 'core_front': r(CORE_FRONT), 'core_rear': r(CORE_REAR),
                   'power_header_top': r(DEPTH_HEADER), 'mated_cable_top': r(DEPTH_CABLE)},

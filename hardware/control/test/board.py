@@ -14,7 +14,7 @@ import tempfile
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 NAME = 'tzdm-osc-control'
-SOURCES = {'layout.py', 'build.py', 'fp-lib-table', 'sym-lib-table', 'connectors.kicad_sch', 'panel.kicad_sch', f'{NAME}.kicad_pro', f'{NAME}.kicad_sch'}
+SOURCES = {'layout.py', 'panel.py', 'build.py', 'fp-lib-table', 'sym-lib-table', 'connectors.kicad_sch', 'panel.kicad_sch', f'{NAME}.kicad_pro', f'{NAME}.kicad_sch'}
 
 
 def tree(cad: Path) -> set[str]:
