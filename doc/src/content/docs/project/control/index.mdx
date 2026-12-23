@@ -1,35 +1,125 @@
 ---
 title: "Control board and panel"
-description: "The front board: every control and jack, the octave ladder and the connectors to the core board."
+description: "The front board and the 8HP panel: size, layout, panel holes, nets, assembly order, checks and holds."
 sidebar_position: 1
 ---
 
-## Not laid out yet
+The board behind the panel. It carries every control and jack, the octave ladder and the connectors to the core board. **Physical hold:** nothing is ordered, built or measured.
 
-The schematic is done. The board and panel files are open in [issue 3](https://github.com/Takazudo/tzdm-osc/issues/3).
+## Two layers are enough
 
-## 23 parts, all passive
-
-| Parts | |
+| Item | Value |
 | --- | --- |
-| SW1 | OCT, Alps Alpine SRBV160803 |
-| SW2, SW3 | RANGE and SYNC, Dailywell 2MS toggles |
-| RV1 to RV5 | TUNE, FINE, FM, PW, PWM, Bourns PTV09A-4025F-B103, 10 kΩ linear |
-| J1 to J8 | WQP518MA jacks |
-| R1 to R5 | Octave ladder, five 1 kΩ 0.1 % resistors, on the rear |
-| P1, P2 | Pin headers on the rear, 16 and 20 pins, to the core board |
+| Panel | 40.30 × 128.50 mm (8HP), drawn 1.6 mm thick; 2.0 mm aluminium is checked as well |
+| Board | 40.0 × 109.8 mm, 2 layers, 1.6 mm, front face 9.0 mm behind the panel |
+| Parts | 23, all passive: 16 panel parts on the front, 5 resistors and 2 plugs on the rear |
+| Copper | Ground poured on both sides, no supply rail |
+| Fixing | Four M3 holes, Ø3.2 mm, 7.5 and 32.9 mm from the left edge |
 
-The board carries no supply rail and no chip. The input loads and the protection sit on the core board.
+[Layout drawing, front and rear](https://github.com/Takazudo/tzdm-osc/blob/main/hardware/control/cad/drawings/tzdm-osc-control-assembly.svg)
 
-## The panel positions are fixed
+[Parts list](/docs/project/control/bom/)
+
+## The panel has 16 round holes and one slot
 
 Front view, millimetres from the top left corner of the panel.
 
-| Part | X | Y |
+| Part | X | Y | Hole |
+| --- | --- | --- | --- |
+| SW1 OCT | 11.50 | 22.00 | Ø9.6 |
+| Slot for the key of SW1 | 11.50 | 29.60 | 3.8 × 1.6 |
+| RV1 TUNE | 31.75 | 22.00 | Ø6.8 |
+| RV2 FINE, RV3 FM | 7.75, 32.55 | 47.00 | Ø6.8 |
+| SW2 RANGE | 20.15 | 48.40 | Ø5.4 |
+| RV4 PW, RV5 PWM | 7.75, 32.55 | 67.00 | Ø6.8 |
+| SW3 SYNC | 20.15 | 68.40 | Ø5.4 |
+| J1 to J4: 1V/OCT, FM, PWM, SYNC | 5.00, 15.10, 25.20, 35.30 | 97.40 | Ø6.6 |
+| J5 to J8: SIN, TRI, SAW, PUL | 5.00, 15.10, 25.20, 35.30 | 112.20 | Ø6.6 |
+
+The toggle holes are round. The maker draws a 4.95 mm hole with a flat, but that leaves too little room for position errors across a board with 16 panel parts. The three soldered pins stop the toggle from turning.
+
+The panel is mechanical only. Its artwork is on hold, so the bare panel names nothing. The rear of the board names every part.
+
+## The controls stand at different heights
+
+| In front of the panel | 1.6 mm panel | 2.0 mm panel |
 | --- | --- | --- |
-| SW1 OCT | 11.50 | 22.00 |
-| RV1 TUNE | 31.75 | 22.00 |
-| RV2 FINE, SW2 RANGE, RV3 FM | 7.75, 20.15, 32.55 | 47.00, 48.40, 47.00 |
-| RV4 PW, SW3 SYNC, RV5 PWM | 7.75, 20.15, 32.55 | 67.00, 68.40, 67.00 |
-| J1 to J4: 1V/OCT, FM, PWM, SYNC | 5.00, 15.10, 25.20, 35.30 | 97.40 |
-| J5 to J8: SIN, TRI, SAW, PUL | 5.00, 15.10, 25.20, 35.30 | 112.20 |
+| OCT shaft | 11.9 mm | 11.5 mm |
+| Pot shafts | 14.4 mm | 14.0 mm |
+| Toggle levers | 13.0 mm | 12.6 mm |
+| Jack threads | 3.9 mm | 3.5 mm |
+| Thread left after the nut: jack, OCT, toggle | 1.8, 1.4, 1.6 mm | 1.4, 1.0, 1.2 mm |
+
+Washers and nuts of the jacks and toggles are trial sizes.
+
+## Clockwise is up, one octave per step
+
+The ladder R1 to R5 divides the 5 V reference into steps of 1 V. Terminals 2 to 7 of the switch follow each other clockwise in the maker's diagram, which is drawn from the shaft side.
+
+| Position, clockwise | Terminal | Level | Octave |
+| --- | --- | --- | --- |
+| 1 | 2 | 0 V | −2 |
+| 2 | 3 | 1 V | −1 |
+| 3 | 4 | 2 V | 0 |
+| 4 | 5 | 3 V | +1 |
+| 5 | 6 | 4 V | +2 |
+| 6 | 7 | 5 V | +3 |
+
+## Every signal goes to one connector
+
+| Net | Pins on this board | Connector |
+| --- | --- | --- |
+| `REF5` | SW1.7, R5.1, RV1.3, RV2.3, RV4.3, SW2.3 | P1.1 |
+| `REF_RTN` | SW1.2, R1.2, RV1.1, RV2.1, RV4.1 | P1.2, P1.9 |
+| `OCT_SEL` | SW1.1, SW1.10 | P1.4 |
+| `/panel/TAP1` to `/panel/TAP4` | SW1.3 to SW1.6, between the ladder resistors | none |
+| `TUNE_W`, `FINE_W` | RV1.2, RV2.2 | P1.5, P1.8 |
+| `FM_BUF`, `FM_W` | RV3.3, RV3.2 | P1.11, P1.13 |
+| `RANGE_CTL` | SW2.2 | P1.15 |
+| `PITCH_IN`, `FM_IN`, `PWM_IN`, `SYNC_IN` | J1.T, J2.T, J3.T, J4.T | P2.1, P2.4, P2.5, P2.10 |
+| `PW_W`, `PWM_BUF`, `PWM_W` | RV4.2, RV5.3, RV5.2 | P2.6, P2.7, P2.8 |
+| `SYNC_GATE`, `SOFT_DRV`, `HARD_DRV` | SW3.2, SW3.3, SW3.1 | P2.11, P2.12, P2.13 |
+| `SIN`, `TRI`, `SAW`, `PUL` | J5.T, J6.T, J7.T, J8.T | P2.15, P2.16, P2.19, P2.20 |
+| `GND` | All sleeves, TN of J1 to J4, RV3.1, RV5.1, all mounting tabs | The other 13 pins |
+| none | TN of J5 to J8, SW1.8, SW1.9, SW2.1 | |
+
+The ground of the reference, `REF_RTN`, stays apart from `GND` here. The core board joins them once.
+
+## Solder the plugs before the panel goes on
+
+1. Fit R1 to R5 on the rear.
+2. Fit P1 and P2 on the rear and solder them from the **front**. The panel covers these joints later.
+3. Put the panel parts into the board without solder. Put a 1.5 mm shim around the bushing of SW1. It must leave the key free.
+4. Fit the panel and tighten the nuts. The pots have no nut, so hold them flat on the board.
+5. Solder the panel parts from the rear.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 27 nets is one separate piece, and every open pin is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Frozen interface | Outlines, all part positions, connector pins, spacers and fixing holes match revision i1 |
+| Collisions | None on the board, against the spacers or against the trial placement of the core board |
+| Jack to jack | 1.10 mm between bodies, 0.60 mm left after tolerances |
+| Toggle bushing in its hole | 0.285 mm on each side, 0.010 mm left after tolerances |
+| OCT thread left with a 2.0 mm panel | 0.05 mm above the trial minimum after tolerances |
+| Ladder resistors to a hand-soldered pin | 0.97 mm or more |
+| Pitch, octave, TUNE and FINE tracks | 8.6 mm or more from the saw, pulse and sync tracks |
+| Knobs, trial sizes 12 mm and 16 mm at OCT | 6.2 mm or more between knobs, 5.1 mm to a tilted toggle lever |
+| Ø8 mm plugs | 2.1 mm apart |
+| Ø10 mm plugs, reported only | 0.1 mm apart |
+
+The checks also reject 36 deliberate faults, such as two exchanged octave positions, a missing reference return or a key slot on the wrong side.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Shim and key slot of the octave switch | Try one switch in a panel |
+| Which lever position closes which toggle contact. The rear marks `LFO`, `HARD` and `SOFT` name the contacts, not the lever positions | Check one toggle of each type with a meter |
+| Thick plugs: 10 mm barrels almost touch | Measure the cables in use |
+| Nut, washer, knob, plug and screw head sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
