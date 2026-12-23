@@ -133,13 +133,15 @@ def pitch_error() -> dict:
 
 def model() -> Path:
     zipped = CACHE / 'SBOMA34.zip'
-    if not zipped.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
+    if zipped.exists():
+        data = zipped.read_bytes()
+    else:
         request = urllib.request.Request(MODEL['url'], headers={'User-Agent': 'Mozilla/5.0'})
-        zipped.write_bytes(urllib.request.urlopen(request, timeout=60).read())
-    data = zipped.read_bytes()
+        data = urllib.request.urlopen(request, timeout=60).read()
     if sha(data) != MODEL['zip_sha256']:
         raise SystemExit('NOT RUN: the TI model archive differs from the recorded hash; review the new revision')
+    CACHE.mkdir(parents=True, exist_ok=True)
+    zipped.write_bytes(data)
     text = zipfile.ZipFile(io.BytesIO(data)).read(MODEL['file'])
     if sha(text) != MODEL['file_sha256']:
         raise SystemExit('NOT RUN: the TI model file differs from the recorded hash')

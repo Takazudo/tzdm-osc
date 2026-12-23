@@ -8,23 +8,32 @@ sidebar_position: 1
 
 ```mermaid
 flowchart LR
-  V((1V/OCT)) --> B1["Follower"] --> R1["100 kΩ + match trimmer"] --> S["U1 pin 15"]
-  O["OCT switch, 0 to 5 V"] --> B2["Follower"] --> R2["100 kΩ + 390 Ω"] --> S
+  V((1V/OCT)) --> B1["Follower, 100 kΩ"] --> S["U1 pin 15"]
+  O["OCT, 0 to 5 V"] --> B2["Follower, 100 kΩ"] --> S
   T["TUNE"] --> R3["124 kΩ"] --> S
   F["FINE"] --> R4["2.49 MΩ"] --> S
-  M((FM)) --> A["Buffer, attenuverter"] --> R5["200 kΩ"] --> S
-  X["Fixed bias and trimmer"] --> S
-  S --> U1["AS3340AD"]
-  U1 --> TRI["Triangle ×2.59 − offset"] --> OT((TRI))
-  U1 --> SAW["Saw ×1.30 − offset"] --> OS((SAW))
-  U1 --> PC["Comparator, pulse amplifier"] --> OP((PUL))
-  TRI --> SH["Sine shaper"] --> OI((SIN))
-  P((PWM)) --> PA["Buffer, attenuverter"] --> PS["Sum, limited to 0 V and VCC/3"] --> U1
-  Y((SYNC)) --> C["Comparator"] --> SW["SOFT / OFF / HARD"] --> U1
-  RG["RANGE"] --> TM["Switch adds 100 nF"] --> U1
+  M((FM)) --> A["Attenuverter, 200 kΩ"] --> S
+  X["Fixed bias"] --> R5["Trimmer"] --> S
 ```
 
 The chip doubles its frequency for every 10 µA. The [circuit review](/docs/architecture/circuit-review/) has the values.
+
+## The chip makes three waves, and the triangle makes the sine
+
+```mermaid
+flowchart LR
+  P((PWM)) --> PS["PW + PWM"] --> U1["AS3340AD"]
+  Y((SYNC)) --> C["Comparator, toggle"] --> U1
+  RG["RANGE"] --> TM["Adds 100 nF"] --> U1
+  U1 --> TRI["Triangle amplifier"] --> OT((TRI))
+  U1 --> SAW["Saw amplifier"] --> OS((SAW))
+  U1 --> PC["Pulse comparator"] --> OP((PUL))
+```
+
+```mermaid
+flowchart LR
+  TRI["Triangle amplifier"] --> SH["Transistor pair"] --> DA["Difference amplifier"] --> OI((SIN))
+```
 
 ## Nothing that sets the frequency directly crosses a connector
 

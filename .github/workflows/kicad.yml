@@ -16,7 +16,10 @@ jobs:
       - name: Install pinned KiCad and Python packages
         run: |
           cd "$RUNNER_TEMP"
-          curl --retry 3 -fsSL https://ppa.launchpadcontent.net/kicad/kicad-10.0-releases/ubuntu/pool/main/k/kicad/kicad_10.0.9~ubuntu24.04.1_amd64.deb -o kicad.deb
+          # The PPA pool drops superseded versions; Launchpad's archive page keeps them longer. The hash decides.
+          file=kicad_10.0.9~ubuntu24.04.1_amd64.deb
+          curl --retry 3 -fsSL https://ppa.launchpadcontent.net/kicad/kicad-10.0-releases/ubuntu/pool/main/k/kicad/$file -o kicad.deb ||
+            curl --retry 3 -fsSL https://launchpad.net/~kicad/+archive/ubuntu/kicad-10.0-releases/+files/$file -o kicad.deb
           echo '7cc9ee35db38fdb92b33e02fa856b51450031520dd5a7c5efddb49aad2a09a8b  kicad.deb' | sha256sum -c -
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y ./kicad.deb

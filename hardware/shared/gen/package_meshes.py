@@ -41,12 +41,15 @@ def sha(data: bytes) -> str:
 
 def fetch(path: str, want: str) -> Path:
     target = CACHE / path
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        data = target.read_bytes()
+    else:
         request = urllib.request.Request(URL.format(tag=TAG, path=path), headers={'User-Agent': 'Mozilla/5.0'})
-        target.write_bytes(urllib.request.urlopen(request, timeout=60).read())
-    if (got := sha(target.read_bytes())) != want:
+        data = urllib.request.urlopen(request, timeout=60).read()
+    if (got := sha(data)) != want:
         raise SystemExit(f'{path}: sha256 {got} differs from the pinned {want}')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
     return target
 
 

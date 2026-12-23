@@ -26,10 +26,12 @@ def read(path):
 
 
 def board_refs(text):
-    """{reference: MPN} of the footprints on a board file."""
+    """{reference: MPN} of the footprints on a board file. Bare holes (H, M) are not parts."""
     out = {}
     for block in re.split(r'\n\t\(footprint ', text)[1:]:
         fields = dict(re.findall(r'\(property "(Reference|MPN)" "([^"]*)"', block))
+        if fields.get('Reference', '')[:1] in ('H', 'M'):
+            continue
         if fields.get('Reference') in out:
             raise ValueError(f'{fields["Reference"]} is on the board twice')
         out[fields.get('Reference')] = fields.get('MPN')
