@@ -42,7 +42,7 @@ SOURCES = {
                                  '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
     'src-srbv160803-catalogue': ('Alps Alpine SRBV Series catalogue, Update 2510, page 4: Drawing No.7 and mounting holes',
                                  '4389058192ce8e89188d5c1c0f23de85945916542cd477ba04f3c75ac9f69ec8'),
-    'src-toggle-2ms3t1b1m2qes-dw2': ('Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting',
+    'src-toggle-2ms3t1b1m2qes-dw2': ('Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting; second sheet HARDWARE rev B',
                      '1fa575eb2679dd10fffd94c1bb3dbaf8ecff15b528c2a971e2caf32effa73448'),
     'src-pz254v-12-16p-xfcn-drawing': ('XFCN drawing PZ254V-12-XX rev A1 (LCSC mirror copy, which prints 6.0 for the pins; the copy of XFCN prints 6.1): SHEET 1/1',
                                   '8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01'),
@@ -89,7 +89,8 @@ PARAMS = {
         'body_depth': (8.64, D, 'side view, 8.64'), 'bushing_d': (4.83, D, 'side view, 10-48 UNS-2A, 0.190 inch major diameter'),
         'bushing_h': (5.59, D, 'side view, 5.59'), 'lever_h': (9.40, D, 'side view, 9.40'), 'lever_d': (2.54, D, 'side view, 2.54'),
         'terminal_len': (3.30, D, 'side view, 3.30'), 'tolerance': (0.25, D, 'title block, 0.00 mm +/-0.25'),
-        'washer_h': (0.4, T, 'UNSOURCED, project trial'), 'nut_d': (7.4, T, 'UNSOURCED, project trial'), 'nut_h': (1.6, T, 'UNSOURCED, project trial'),
+        'washer_d': (7.87, D, 'sheet HARDWARE, locking washer MNU-2M03, dia 7.87'), 'washer_h': (0.46, D, 'sheet HARDWARE, MNU-2M03, 0.46 thick'),
+        'nut_d': (8.00, D, 'sheet HARDWARE, nut MNU-2M01 10-48, 7.00 across flats, 8.00 across corners'), 'nut_h': (1.19, D, 'sheet HARDWARE, MNU-2M01, 1.19 thick'),
     },
     'plug': {
         'end': (1.27, D, 'table, B is one pitch longer than the pin span'), 'width': (5.0, D, 'top view, 5.0'), 'insulator': (2.5, D, 'front view, insulator 2.50'),
