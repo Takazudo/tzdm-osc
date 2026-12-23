@@ -1,0 +1,29 @@
+---
+title: "Decisions"
+description: "Accepted choices for the oscillator and their reasons."
+sidebar_position: 1
+---
+
+These are choices of the plan and design work. The owner has not confirmed them one by one.
+
+| Decision | Reason |
+| --- | --- |
+| 3U only, 8HP | The big octave switch and 16 panel parts need the area. 6HP leaves no room for the board connectors |
+| Two boards | The controls fill the front board from top to bottom |
+| No supply on the control board | Its parts are passive, so a slip at the panel cannot reach a rail |
+| Input protection on the core board | It needs the rails, which stay there |
+| Trimmers on the rear of the core board | Calibration is possible with the module assembled |
+| AS3340AD, not AS3340D | Same pins; the maker states better stability against the supplies |
+| Fixed −5 V regulator for the chip | The data sheet recommends an external −5 V, and the pin must never pass −6 V |
+| MC79L05ACDR | Same function as the planned LM79L05ACMX, which is obsolete |
+| Octave switch selects a voltage, not a resistor | Its contacts then carry no pitch current |
+| 22 MΩ to ground behind the octave switch | It holds the last octave for a moment while the contacts are open, so the pitch does not jump. 10 MΩ would load the ladder more |
+| Match trimmer for the octave switch | Without it a step can be 4.8 mV off, more than the 2 mV limit |
+| LFO by a second timing capacitor | A current subtracted at pin 15 would go below zero |
+| Output offset from VCC | The outputs stay centred when the supply changes |
+| Pulse through a comparator | A defined level; the chip's own pulse level varies |
+| Shrouded power header | 8HP has room, and it blocks a shifted cable |
+| No LEDs, no sub output, no linear FM | Not in the plan |
+| 1U version left out | About 30HP by calculation |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |

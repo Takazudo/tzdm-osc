@@ -1,0 +1,60 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files, calculations and simulations. There are no bench measurements and no fit results.
+
+## All ten circuit gates pass
+
+`python3 hardware/shared/sim/run.py` combines the equations of the chip's data sheet with ngspice 42:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Pulse width over the PW travel, and pin 5 under full modulation | 3 to 6 %, 45 to 55 %, 90 to 97 %; pin 5 from -0.5 V to VCC/3 + 0.5 V | 3.6 / 48.5 / 94.0 %; pin 5 -0.251 to 4.132 V |
+| Pitch voltage path, worst octave step after calibration | 2 mV or less | 1.87 mV = 2.24 cents |
+| Control range, nothing patched, VCO | 3.8 Hz to 2.2 kHz within 10 % | 3.77 Hz to 2269 Hz, centre 65.41 Hz |
+| Control range, nothing patched, LFO | about 100 times lower | 0.0373 Hz to 22.5 Hz, 101 times lower |
+| Smallest current into pin 15, nothing patched | above 0 | 14.4 µA |
+| Output levels into 100 k, VCC 11.0 to 12.3 V | +/-5 V within 10 %, centred within 100 mV | -4.60 / +4.66 V at worst, centre within 33 mV |
+| Sine distortion | 3 % or less | 2.08 % at worst, 1.52 % nominal |
+| Phase margin of every amplifier, 1 nF on every output jack | 45 degrees or more | 63.9 degrees |
+| One output shorted to GND, VCC 12.3 V | 1 k below 0.25 W | 0.029 W, 5.4 mA |
+| +/-12 V into any input with the module off | clamp 160 mA; op amp inputs 10 mA or less | 2.47 mA from the source |
+
+What the numbers do not cover:
+
+- **No maker model of the AS3340 exists.** Frequencies come from its data sheet equations, and its waveforms are ideal sources at the typical levels.
+- The op amp model is typical. The diodes are fits to their data sheets, and the transistor pair is generic.
+- The equations use 25 °C, the simulator its default of 27 °C. Noise is not simulated.
+
+TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
+
+## Both schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding on either schematic |
+| Netlist | Pin map of every part, the five avoided faults, supply and header pins, the order of the octave taps, and equal connector pins on both boards |
+| Board tools | Trial boards: parity, stable output, parts on the right side, conflicts reported |
+
+Deliberately broken copies, such as a return to ground instead of pin 3, swapped octave taps or a crossed connector pin, must be rejected.
+
+`bash verification/validate.sh` needs no KiCad. It checks the simulation record, the frozen interface, the [trial placement](/docs/project/assembly/), component evidence, generated pages, links and what the site publishes.
+
+## Boards, panel and assembly: not checked yet
+
+They are not laid out. Design rules, copper, fit and the check of the assembled files follow with the layouts.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| V/oct tracking, temperature drift, sync, start-up, noise | No model covers them and no board exists |
+| Output levels with the spread of a real chip | No board exists |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Fit of switches, pots, connectors, spacers, panel and cable | No board exists |

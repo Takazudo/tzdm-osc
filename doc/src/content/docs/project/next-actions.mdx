@@ -1,0 +1,43 @@
+---
+title: "Next actions"
+description: "What is done, what is open, and what holds a prototype order."
+sidebar_position: 5
+---
+
+## The shared design is done; both boards are open
+
+| Step | State |
+| --- | --- |
+| Circuit, simulation, parts evidence, frozen interface | Done |
+| [Control board and panel](https://github.com/Takazudo/tzdm-osc/issues/3) | Open |
+| [Core board](https://github.com/Takazudo/tzdm-osc/issues/4) | Open |
+| [Assembly check, 3D view, build guide](https://github.com/Takazudo/tzdm-osc/issues/5) | Open |
+
+The [build epic](https://github.com/Takazudo/tzdm-osc/issues/1) has the record.
+
+## Try the oscillator core on a breadboard before any order
+
+The original was never built, and no model covers tracking, drift or sync. A DIP version of the chip on a breadboard can settle these points before two boards are paid for.
+
+## Holds before any prototype order
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| The octave switch leaves 1.5 mm to the panel, and its key needs a slot | Choose a shim and try one switch in a panel |
+| Which lever position closes which toggle contact is not proven by the drawing | Check one toggle of each type with a meter |
+| The key side of the power header is assumed | Compare one header with its footprint |
+| Mated height of the board connectors: two copies of the drawing differ by 0.1 mm | Measure one mated pair, then confirm the 11 mm spacers |
+| Nut, washer, knob, plug and screw head sizes without a drawing are trial values | Measure the supplied hardware |
+| WQP518MA and 2MS3T1B1M2QES have no order code, and AS3340AD must be bought elsewhere | Choose suppliers |
+| The data sheets of the fuse and the −5 V regulator were read from distributor copies | Read the originals |
+
+The [stock page](/docs/project/parts-stock/) lists the short lines.
+
+## The documentation site is not live yet
+
+The owner has to do the GitHub and Cloudflare setup first. `circuit/WORKFLOW.md`, section Deployment, lists the settings.
+
+## Later work
+
+- Panel artwork.

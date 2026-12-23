@@ -1,0 +1,122 @@
+---
+title: "Circuit review"
+description: "Worked values of the pitch path, ranges, pulse width, outputs and supply, the chip limits, and the faults of the original draft."
+sidebar_position: 2
+---
+
+All values here are calculated or simulated. The equations of the chip come from its data sheet (AS3340, 2020 v7). VCC inside the module is taken as 11.65 V: 12 V less the diode and the fuse.
+
+## The centre lands on C2, and the current never reaches zero
+
+One octave is 10 µA, because 1 V drives 100 kΩ. Without any base voltage the chip runs at
+
+F = 3 ÷ (2 × R206 × C205) = 3 ÷ (2 × 1.2 MΩ × 1 nF) = 1250 Hz
+
+VCC cancels, because R206 and the chip share it. That point needs 22 × 25.7 mV ÷ 5.76 kΩ = 98.1 µA at pin 15. C2 is 4.256 octaves lower, so the pin needs 98.1 − 42.6 = 55.6 µA.
+
+| Current into pin 15 | Lowest | Centre | Highest |
+| --- | --- | --- | --- |
+| OCT, 0 to 5 V through 100 kΩ | 0 | 20.0 µA | 50.0 µA |
+| TUNE, 0 to 5 V through 124 kΩ | 0 | 20.2 µA | 40.3 µA |
+| FINE, 0 to 5 V through 2.49 MΩ | 0 | 1.0 µA | 2.0 µA |
+| Fixed bias R110 and R111, set by RV102 | 14.4 µA | 14.4 µA | 14.4 µA |
+| **Total** | **14.4 µA** | **55.6 µA** | **106.7 µA** |
+| Frequency, VCO | 3.77 Hz | 65.41 Hz | 2269 Hz |
+| Frequency, LFO | 0.037 Hz | 0.65 Hz | 22.5 Hz |
+
+The pin accepts only current that flows in, so the total must stay above zero. With nothing patched, 14.4 µA is the smallest value. A negative CV or FM voltage can still take the current to zero: the oscillator then stays near its lowest frequency.
+
+- **FM:** ±5 V through 200 kΩ is ±25 µA, ±2.5 octaves.
+- **RV102** moves the base frequency from −0.44 to +0.56 octaves.
+- **RV202 and R203** give 1.5 to 2.0 kΩ from pin 14 to ground. The nominal scale needs 17.8 mV ÷ 10 µA = 1.78 kΩ.
+
+## An octave step is off by 2.2 cents at worst
+
+| Cause, all tolerances at their worst corner | Error of one octave step |
+| --- | --- |
+| Mismatch of the five 0.1 % ladder resistors | 1.75 mV |
+| Setting of the match trimmer RV101 | 0.10 mV |
+| Two followers | 0.02 mV |
+| **Total** | **1.87 mV = 2.24 cents** |
+| The same without RV101 | 4.77 mV |
+
+RV101 sets the 1V/OCT path equal to the OCT path. It covers 0.36 %, and the tolerances need 0.30 %. This budget leaves out the tracking of the chip itself, which only a bench can show.
+
+## LFO adds a second capacitor
+
+U4 connects C206, 100 nF, across the 1 nF C205. That slows the oscillator 101 times. The switch sits at the ground end, where its resistance of up to 210 Ω and its leakage matter least. In the VCO range its open contact adds a few picofarads, which the calibration of RV102 takes up.
+
+## Pulse width covers 3.6 to 94 %
+
+Pin 5 compares its voltage with the triangle, 0 to VCC/3 = 3.88 V. U7 adds PW through 100 kΩ, PWM through 200 kΩ and a small fixed part through 2.49 MΩ, with a gain of 1.08.
+
+| PW | Pin 5 | Pulse width |
+| --- | --- | --- |
+| Fully left | 0.14 V | 3.6 % |
+| Centre | 1.88 V | 48.5 % |
+| Fully right | 3.65 V | 94.0 % |
+
+D302 limits pin 5 to about −0.25 V and +4.13 V under full modulation.
+
+## Outputs are ±5 V and follow the supply evenly
+
+The chip's levels follow VCC, so the offset also comes from VCC and the centre stays at 0 V.
+
+| Output | At the chip | Amplifier | At 11.65 V |
+| --- | --- | --- | --- |
+| TRI | 0 to VCC/3 | × 2.59, minus 0.431 VCC | −4.97 to +4.97 V |
+| SAW | 0 to 2/3 VCC | × 0.909, × 1.43, minus 0.431 VCC | −4.97 to +5.03 V |
+| PUL | Comparator | 0 or 0.60 VCC, × 1.43, minus 0.431 VCC | −4.87 to +4.94 V |
+| SIN | From TRI, 0.18 V peak into the transistor pair | Collector difference across 10 kΩ, set by RV402 | −4.96 to +5.04 V |
+
+- From 11.0 to 12.3 V all outputs stay inside ±5 V ± 10 %.
+- The level spread of the chip comes on top. Its data sheet allows the saw top to vary by 6 %, which moves the saw centre by up to 0.3 V. This is a bench item.
+- Sine distortion is 1.5 % nominal and 2.1 % at worst, with a generic transistor model.
+
+## Each rail needs less than 45 mA
+
+Data sheet maxima where they exist, in mA.
+
+| Load | +12 V | −12 V |
+| --- | --- | --- |
+| U6, U7, U8: 12 amplifiers × 1.5 | 18.0 | 18.0 |
+| U1: positive table maximum at 15 V; negative 8, the design current of its data sheet | 6.5 | 8.0 |
+| U3 bias | none | 6.0 |
+| U2, its ladder, pots and bias | 4.5 | none |
+| U5 with two 4.7 kΩ pull-ups | 5.8 | none |
+| Offsets, VCC/3, sine, symmetry trimmer | 3.5 | 1.5 |
+| **Total** | **38.3** | **33.5** |
+
+The fuses hold 160 mA at 20 °C and 120 mA at 50 °C. Four shorted outputs add about 22 mA. At 40 mA a fuse with its highest resistance, 4.5 Ω, drops 0.18 V, and the diode about 0.3 V. A bus at 11.4 V then leaves 10.9 V: still above the 10 V the chip needs, with outputs near ±4.6 V.
+
+The −5 V regulator carries about 14 mA at up to 7.9 V, 0.11 W or 11 °C above its surroundings.
+
+## Pin limits of the chip hold
+
+| Limit | Here |
+| --- | --- |
+| Pin 3 to ground: never below −6 V | −4.75 to −5.25 V from U3 |
+| VCC to pin 3: 24 V | 17.9 V at most, 12.6 V bus |
+| VCC to ground: 18 V | 12.6 V at most |
+| Pins 13 and 15: ±6 V | Both stay near 0 V; every path from a supply or an amplifier goes through 100 kΩ or more |
+
+Check the −5 V before U1 is soldered: the module cannot protect the chip if U3 fails.
+
+## Five faults of the original draft are not copied
+
+The original schematic differs from the data sheet, pages 2 and 5. A netlist rule and a failing test cover each point.
+
+| Original | Here |
+| --- | --- |
+| RZ and RT return to ground | Both return to pin 3, the negative supply |
+| Wiper of the high-frequency trimmer goes to pin 13 | Through 1 MΩ to pin 15 |
+| No 470 Ω + 10 nF at pin 15 | R205 and C203 |
+| 100 nF at pin 14, which slows FM | Only the scale resistor |
+| The LFO range pulls more current out of pin 15 than flows in | The range switches the capacitor |
+
+## Other differences from the original
+
+- The −5 V comes from a fixed regulator, not from an op amp.
+- Every pitch term comes from one 5 V reference; there is no negative reference in the pitch path.
+- One channel needs 166 parts on two boards. The original has 234 per channel plus 30 shared.
+- It adds a trimmer that matches the octave switch to the 1V/OCT input.

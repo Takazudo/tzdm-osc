@@ -1,0 +1,37 @@
+---
+title: "How to use it"
+description: "Patching, sync, the LFO range, and what not to connect."
+sidebar_position: 2
+---
+
+Nobody has built this module yet. This page describes the intended behaviour.
+
+## Set the octave with the switch, then tune
+
+1. Patch pitch CV into 1V/OCT. An open input is 0 V.
+2. Choose the octave with OCT. The third position, counted clockwise, is octave 0.
+3. Tune with TUNE and FINE.
+
+The pitch terms add up: 1V/OCT, OCT, TUNE, FINE and FM.
+
+## FM and PWM depth is zero in the middle
+
+FM and PWM turn both ways. The middle switches the input off, right adds it and left adds it inverted. With nothing patched, they do nothing.
+
+## SYNC takes a saw or pulse from another oscillator
+
+A rising edge through about 1.8 V triggers it, and the input re-arms below about 0.7 V. The toggle chooses how the oscillator reacts:
+
+- **Hard** restarts the wave.
+- **Soft** only pulls it over when both pitches are close to a whole ratio.
+- **Off** ignores the input.
+
+How well each mode locks is not known. No model of the chip covers sync, so the coupling parts are bench values.
+
+## Never connect an external source to an output
+
+The outputs may be shorted to ground. A supply rail on an output can put more than 0.25 W into its series resistor.
+
+## Fit the power cable with the power off
+
+The red stripe goes to **−12 V**: pins 1 and 2, at the bottom of the installed module. The header has a shroud with a key slot, and a diode in each rail blocks a reversed cable.

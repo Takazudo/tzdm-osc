@@ -1,0 +1,44 @@
+---
+title: "Oscillator"
+description: "Eurorack 3U oscillator, 8HP, with an octave switch, FM, pulse width, sync and four outputs. Digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) voltage-controlled oscillator around the AS3340AD chip. It is one of the large oscillators of the paused [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field) instrument, rebuilt as a separate module.
+
+**Work in progress on physical hold.** The circuit, its simulation and the shared interface of the two boards are done. The boards are not laid out yet. Nothing is ordered, built or measured, and no oscillator of this design has ever been built.
+
+## Eight controls, four inputs, four outputs
+
+| Control | Part | Function |
+| --- | --- | --- |
+| OCT | 6-position switch | −2, −1, 0, +1, +2, +3 octaves |
+| TUNE | Pot | About ±2 octaves |
+| FINE | Pot | About ±120 cents |
+| FM | Pot | Depth of the FM input, negative to positive, up to ±2.5 octaves at ±5 V |
+| PW | Pot | Pulse width, about 4 to 94 % |
+| PWM | Pot | Depth of the PWM input, negative to positive |
+| RANGE | Toggle, 2 positions | VCO, or LFO about 100 times slower |
+| SYNC | Toggle, 3 positions | Soft, off, hard |
+
+| Jacks | |
+| --- | --- |
+| Inputs | 1V/OCT, FM, PWM, SYNC |
+| Outputs, ±5 V nominal | SIN, TRI, SAW, PUL |
+
+With every control centred and nothing patched, the oscillator should run at C2, 65.41 Hz. The controls alone cover 3.8 Hz to 2.3 kHz as a VCO and 0.04 Hz to 22 Hz as an LFO. These figures come from the equations of the chip's data sheet.
+
+## Two boards sit behind one 8HP panel
+
+| | |
+| --- | --- |
+| Panel | 40.30 × 128.50 mm, 8HP |
+| [Control board](/docs/project/control/) | Directly behind the panel: all controls and jacks |
+| [Core board](/docs/project/core/) | Behind it: oscillator, shaping, power, seven trimmers on its rear |
+| [Assembly](/docs/project/assembly/) | 11 mm between the boards, two connectors, four spacers |
+| Depth behind the panel | 32.1 mm to the power header, about 41 mm with a cable |
+| Power | 10-pin Eurorack header with shroud, ±12 V, less than 45 mA per rail (calculated) |
+
+The controls fill the whole height of the panel, so the circuit needs a second board. At 6HP the controls leave no room for the connectors between the boards; at 8HP they fit ([width study](https://github.com/Takazudo/tzdm-osc/blob/main/hardware/assembly/width-study.md)).
+
+Read [next actions](/docs/project/next-actions/) for what is open.

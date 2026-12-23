@@ -1,0 +1,86 @@
+---
+title: "Architecture"
+description: "Signal flow, connectors, nets, grounds and power of the oscillator."
+sidebar_position: 1
+---
+
+## Every pitch control becomes a current into one pin
+
+```mermaid
+flowchart LR
+  V((1V/OCT)) --> B1["Follower"] --> R1["100 kΩ + match trimmer"] --> S["U1 pin 15"]
+  O["OCT switch, 0 to 5 V"] --> B2["Follower"] --> R2["100 kΩ + 390 Ω"] --> S
+  T["TUNE"] --> R3["124 kΩ"] --> S
+  F["FINE"] --> R4["2.49 MΩ"] --> S
+  M((FM)) --> A["Buffer, attenuverter"] --> R5["200 kΩ"] --> S
+  X["Fixed bias and trimmer"] --> S
+  S --> U1["AS3340AD"]
+  U1 --> TRI["Triangle ×2.59 − offset"] --> OT((TRI))
+  U1 --> SAW["Saw ×1.30 − offset"] --> OS((SAW))
+  U1 --> PC["Comparator, pulse amplifier"] --> OP((PUL))
+  TRI --> SH["Sine shaper"] --> OI((SIN))
+  P((PWM)) --> PA["Buffer, attenuverter"] --> PS["Sum, limited to 0 V and VCC/3"] --> U1
+  Y((SYNC)) --> C["Comparator"] --> SW["SOFT / OFF / HARD"] --> U1
+  RG["RANGE"] --> TM["Switch adds 100 nF"] --> U1
+```
+
+The chip doubles its frequency for every 10 µA. The [circuit review](/docs/architecture/circuit-review/) has the values.
+
+## Nothing that sets the frequency directly crosses a connector
+
+The timing capacitor, the summing node at pin 15, the scale pins and the linear reference stay on the core board. A netlist rule rejects a connector pin on any of them. The panel controls send voltages, which the core board filters or buffers.
+
+`P1` and `P2` have the same pins on both boards.
+
+| P1 | Net | P1 | Net |
+| --- | --- | --- | --- |
+| 1 | REF5 | 2 | REF_RTN |
+| 3 | GND | 4 | OCT_SEL |
+| 5 | TUNE_W | 6 | GND |
+| 7 | GND | 8 | FINE_W |
+| 9 | REF_RTN | 10 | GND |
+| 11 | FM_BUF | 12 | GND |
+| 13 | FM_W | 14 | GND |
+| 15 | RANGE_CTL | 16 | GND |
+
+| P2 | Net | P2 | Net |
+| --- | --- | --- | --- |
+| 1 | PITCH_IN | 2 | GND |
+| 3 | GND | 4 | FM_IN |
+| 5 | PWM_IN | 6 | PW_W |
+| 7 | PWM_BUF | 8 | PWM_W |
+| 9 | GND | 10 | SYNC_IN |
+| 11 | SYNC_GATE | 12 | SOFT_DRV |
+| 13 | HARD_DRV | 14 | GND |
+| 15 | SIN | 16 | TRI |
+| 17 | GND | 18 | GND |
+| 19 | SAW | 20 | PUL |
+
+## Main nets of the core board
+
+| Net | Connected pins | Note |
+| --- | --- | --- |
+| `SUM` | U1.15, R107.2, R108.2, R109.2, R110.2, R111.2, R116.2, R204.2, R205.1, RV101.1, RV101.2 | Pitch currents meet here, close to 0 V |
+| `SCALE` | U1.14, R203.1 | Only the scale resistor, no capacitor |
+| `TIMING` | U1.11, C205.1, C206.1 | 1 nF always; 100 nF only while U4 closes its other end |
+| `LIN_REF` | U1.13, R206.2, R207.1 | Reference current from the same VCC as U1.16 |
+| `VEE5` | U3.1, U1.3, C4.2, C202.1, R202.2, RV201.1, RV201.2 | −5 V for the chip only |
+| `PW_PIN` | U1.5, R310.2, D302.3 | Pulse width, limited between ground and VCC/3 |
+| `REF5` | U2.6, R1.1, R110.1, R217.1, R307.1, RV102.3, P1.1 | 5 V for all controls |
+| `REF_RTN` | U2.4, R2.1, C5 to C7, C101 to C103, R105.2, RV102.1, P1.2, P1.9 | Return of the reference and the pots |
+
+## The reference has its own return
+
+`REF_RTN` meets `GND` at one place, R2 beside the reference. The current of the octave ladder and the pots, about 2.5 mA, therefore does not shift the ground of the pitch path.
+
+## Power entry
+
+```mermaid
+flowchart LR
+  P9["P3 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P3 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> REF["REF5050: 5 V"]
+  VEE --> REG["MC79L05: −5 V"] --> U1["U1 pin 3 only"]
+```
+
+No +5 V supply from the bus is used. The diodes block a reversed cable, and the resettable fuses act on faults behind them.

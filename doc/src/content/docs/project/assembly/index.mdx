@@ -1,0 +1,35 @@
+---
+title: "Assembly"
+description: "How the panel and both boards stack: spacing, connectors, spacers and depth."
+sidebar_position: 1
+---
+
+## The trial placement fits; the real boards are not checked yet
+
+`python3 hardware/assembly/trial.py --mutate` places every part of both boards with its drawing size and finds no collision. The core board uses a packed trial placement, not a real layout. Its rear parts fill 32 % of the board. The check of the real board files is open in [issue 5](https://github.com/Takazudo/tzdm-osc/issues/5).
+
+## The stack is 41 mm deep with a power cable
+
+Millimetres behind the rear face of the panel.
+
+| Level | Z |
+| --- | --- |
+| Control board, front face | 9.0 |
+| Control board, rear face | 10.6 |
+| Core board, front face | 21.6 |
+| Core board, rear face | 23.2 |
+| Power header, top | 32.1 |
+| Mated power cable, estimated | 41.3 |
+
+Four M3 spacers, 11 mm long, hold the boards together at (4.9, 36.3), (35.4, 36.3), (4.9, 86.2) and (35.4, 86.2). The connectors P1 and P2 must not carry the load alone.
+
+## The octave switch needs a shim and a slot in the panel
+
+| Part | Finding from the drawings |
+| --- | --- |
+| Octave switch | Its body is 7.5 mm deep, so 1.5 mm stay open to the panel. Fill the gap with a shim or washers, or the nut pulls on the solder joints. Its locating key reaches 0.9 mm into the panel and needs a slot |
+| Toggles | Body 8.64 mm, 0.36 mm of air to the panel |
+| Pots | Body 8.0 mm, 1.0 mm of air. They have no bushing and hang on the board alone |
+| Jacks | They sit on the panel and set the 9.0 mm spacing |
+
+With a 1.6 mm panel the parts stand 11.9 mm (OCT), 14.4 mm (pots), 13.0 mm (toggles) and 3.9 mm (jack thread) in front of it.
