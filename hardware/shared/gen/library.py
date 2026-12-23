@@ -6,7 +6,7 @@
 
 Symbols and footprints are copies from tzdm-ao and zudo-osc-hole-field with the library name changed: pads and drills are
 untouched. Connector footprints, their symbols, the fuse and the -5 V regulator symbol are drawn here from the drawings that the
-owner bundles cite. The jack model comes from model_geometry.py and four package meshes from package_meshes.py.
+owner bundles cite. The models of the panel parts and connectors come from model_geometry.py and four package meshes from package_meshes.py.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import package_meshes  # noqa: E402
+import model_geometry  # noqa: E402
 import spec  # noqa: E402
 from core import block  # noqa: E402
 
@@ -33,7 +34,6 @@ SYMBOL_FILE = {'ao': 'hardware/shared/lib/tzdm-ao.kicad_sym', 'osc': 'symbols/zu
 FOLDER = {'ao': 'hardware/shared/lib/tzdm-ao', 'osc': 'footprints/kicad/zudo-osc-hole-field'}
 MESH_FOLDER = 'hardware/shared/models/kicad-packages'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-WRL = f'{spec.LIB}.3dshapes/{spec.JACK_FP}.wrl'
 MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license/'
 
 # symbol here: (repository, name there)
@@ -42,10 +42,10 @@ COPIED = {**{n: ('ao', n) for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'RE
           'PTV09A': ('ao', 'PTV09A-4025F-B103'), 'SRBV160803': ('osc', 'SRBV160803'), 'Toggle_SPDT': ('osc', '2MS3T1B1M2QES'),
           'TC33X': ('osc', 'TC33X-2-102E'), 'AS3340AD': ('osc', 'AS3340D'), 'TMUX6112PWR': ('osc', 'TMUX6112PWR'),
           'BCM847BS': ('osc', 'BCM847BS_115'), 'BAT54S': ('osc', 'BAT54S_215')}
-OWN_FP = (*spec.PLUG_FP.values(), *spec.SOCKET_FP.values(), spec.POWER_FP)
+OWN_FP = (*spec.PLUG_FP.values(), *spec.SOCKET_FP.values(), spec.POWER_FP, spec.HOLE_FP)
 OSC_FP = (spec.SWITCH_FP, spec.TOGGLE_FP, spec.TRIM_FP, 'SOIC-16_3.9x9.9mm_P1.27mm', 'SOIC-8_3.9x4.9mm_P1.27mm', 'SOT-363_SC-70-6',
           'TSSOP-16_4.4x5mm_P0.65mm')
-FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
+FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()} | {spec.HOLE_FP})
 AO_MESHES = ('C_0603_1608Metric', 'C_1206_3216Metric', 'R_0603_1608Metric', 'R_1206_3216Metric', 'D_SMA', 'SOT-23', 'MSOP-8_3x3mm_P0.65mm',
              'TSSOP-8_4.4x3mm_P0.65mm', 'TSSOP-14_4.4x5mm_P0.65mm')
 
@@ -115,6 +115,25 @@ def _footprint(name: str, description: str, pads: dict[str, tuple[float, float]]
     return '\n'.join([*lines, '  (embedded_fonts no)', ')']) + '\n'
 
 
+def _spacer_hole() -> str:
+    """Unplated clearance hole. The courtyard keeps parts away from the spacer and the screw head, which have trial sizes."""
+    return f"""(footprint "{spec.HOLE_FP}"
+  (version 20260206)
+  (generator "tzdm_osc_library")
+  (generator_version "10.0")
+  (layer "F.Cu")
+  (descr "M3 clearance hole for a board spacer, 7.0 keep-out")
+  (property "Reference" "REF**" (at 0 -4.5 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "M3" (at 0 4.5 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (attr exclude_from_pos_files exclude_from_bom board_only)
+  (fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd"))
+  (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask"))
+  (embedded_fonts no)
+)
+"""
+
+
 def own_footprints() -> dict[str, bytes]:
     """Rows run along X. On the front, pin 1 is the left pin of the upper row and pin 2 is below it.
 
@@ -132,16 +151,21 @@ def own_footprints() -> dict[str, bytes]:
     # XUNPU box header: pins as KiCad's 2x05 vertical headers, pin 1 at the origin, rows down; the key slot is on the odd side.
     pads = {str(2 * r + c + 1): (2.54 * c, 2.54 * r) for r in range(5) for c in (0, 1)}
     out[spec.POWER_FP] = _footprint(spec.POWER_FP, 'XUNPU IDC2.54-01-NPZS, 10 pins, shrouded, 20.3 x 8.9 body', pads, (1.27 - 4.45, 5.08 - 10.15, 1.27 + 4.45, 5.08 + 10.15))
-    return {k: v.encode() for k, v in out.items()}
+    out[spec.HOLE_FP] = _spacer_hole()
+    out = {k: v.encode() for k, v in out.items()}
+    return {k: v.rstrip()[:-1].rstrip() + model_line(shape_file(k)) if k in model_geometry.KIND else v for k, v in out.items()}
 
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def wrl() -> bytes:
-    import model_geometry
-    return model_geometry.wrl().encode()
+def shape_file(fp: str) -> str:
+    return f'{spec.LIB}.3dshapes/{fp}.wrl'
+
+
+def model_line(name: str) -> bytes:
+    return (f'\n  (model "${{KIPRJMOD}}/../../shared/lib/{name}" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n').encode()
 
 
 MODEL = re.compile(rb'\n\s*\(model "([^"]*)".*(?=\n\s*\)\s*$)', re.S)
@@ -165,7 +189,7 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
                 + '\n  '.join(symbols + own_symbols()) + '\n)\n').encode()
     origin[SYM] = {'from': 'symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py',
                    'source_sha256': {SYMBOL_FILE[r]: sha(texts[r].encode()) for r in SOURCES}}
-    own = own_footprints()
+    own, own_models = own_footprints(), set(model_geometry.KIND)
     for fp in FOOTPRINTS:
         key = f'{spec.LIB}.pretty/{fp}.kicad_mod'
         if fp in own:
@@ -178,19 +202,20 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
         if found := MODEL.search(raw):
             model = f'{FOLDER[repo]}.3dshapes/{Path(found[1].decode()).name}'
             text = MODEL.sub(b'', text)
-            if model in models[repo]:
-                here = f'{spec.LIB}.3dshapes/{Path(model).name}'
-                body = f'\n  (model "${{KIPRJMOD}}/../../shared/lib/{here}" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n'
-                text = text.rstrip()[:-1].rstrip() + body.encode()
-                change = 'library name and model path'
-                if fp != spec.JACK_FP:
+            if fp in own_models or model in models[repo]:
+                here = shape_file(fp) if fp in own_models else f'{spec.LIB}.3dshapes/{Path(model).name}'
+                text = text.rstrip()[:-1].rstrip() + model_line(here)
+                change = 'library name and model'
+                if fp not in own_models:
                     out[here] = show(repo, model)
                     origin[here] = {'repository': repo, 'from': model, 'source_sha256': sha(out[here]), 'change': 'none'}
             else:
                 change = 'library name; model reference removed'
         out[key] = text
         origin[key] = {'repository': repo, 'from': path, 'source_sha256': sha(raw), 'change': change}
-    out[WRL], origin[WRL] = wrl(), {'generated_by': 'hardware/shared/gen/model_geometry.py'}
+    for fp in sorted(own_models):
+        out[shape_file(fp)] = model_geometry.wrl(fp).encode()
+        origin[shape_file(fp)] = {'generated_by': 'hardware/shared/gen/model_geometry.py'}
     ao_meshes = json.loads(show('ao', f'{MESH_FOLDER}/manifest.json'))['packages']
     for fp in AO_MESHES:
         key, m = f'packages/{fp}.glb', ao_meshes[fp]
@@ -214,8 +239,8 @@ def check() -> list[str]:
     problems = [f'{k}: differs from the receipt' for k, v in receipt['files'].items() if sha((LIBDIR / k).read_bytes()) != v['sha256']]
     present = {str(p.relative_to(LIBDIR)) for p in LIBDIR.rglob('*') if p.is_file()}
     problems += [f'{k}: not in the receipt' for k in sorted(present - set(receipt['files']) - {RECEIPT})]
-    if (LIBDIR / WRL).read_bytes() != wrl():
-        problems.append(f'{WRL}: differs from model_geometry.py')
+    problems += [f'{shape_file(fp)}: differs from model_geometry.py' for fp in model_geometry.KIND
+                 if (LIBDIR / shape_file(fp)).read_bytes() != model_geometry.wrl(fp).encode()]
     problems += [f'{n}: differs from library.py' for n, data in own_footprints().items() if (LIBDIR / f'{spec.LIB}.pretty/{n}.kicad_mod').read_bytes() != data]
     return problems
 
@@ -229,6 +254,9 @@ def main() -> int:
     paths = {'ao': a.ao, 'osc': a.osc}
     if not a.check and not all(paths.values()):
         ap.error('--ao PATH and --osc PATH are required to rebuild')
+    if not a.check:                 # the connector shapes read their footprints
+        for k, v in own_footprints().items():
+            (LIBDIR / f'{spec.LIB}.pretty/{k}.kicad_mod').write_bytes(v)
     files = build(paths) if all(paths.values()) else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]

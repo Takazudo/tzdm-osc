@@ -19,7 +19,13 @@ JACK_FP, POT_FP, SWITCH_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'SRBV
 TOGGLE_FP, TRIM_FP = 'Toggle_Dailywell_2MS_T1B1M2', 'Potentiometer_Bourns_TC33X_Vertical'
 POWER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 PLUG_FP = {8: 'PinHeader_2x08_P2.54mm_RearMate', 10: 'PinHeader_2x10_P2.54mm_RearMate'}
+HOLE_FP = 'SpacerHole_M3_D3.2mm'
 SOCKET_FP = {8: 'PinSocket_2x08_P2.54mm_H8.5mm', 10: 'PinSocket_2x10_P2.54mm_H8.5mm'}
+
+
+# Parts that stand on the front of their board. Everything else stands on the rear.
+FRONT_FP = {JACK_FP, POT_FP, SWITCH_FP, TOGGLE_FP, *SOCKET_FP.values()}
+THROUGH_FP = FRONT_FP | {POWER_FP, *PLUG_FP.values()}
 
 
 def _r(value, mpn, lcsc, fp=R0603):

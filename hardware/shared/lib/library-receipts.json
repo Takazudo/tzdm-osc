@@ -183,30 +183,41 @@
       "source_sha256": "dac91472f7dfe969cd28ec89ebcbf62a62f4f176fdc5e68d133a20b247915a2c",
       "change": "none"
     },
+    "tzdm-osc.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": {
+      "sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
     "tzdm-osc.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "3175bc64aadd7ba5edb0d4dccf5c01e939f84abcef75c90c3e545caf4c93cfde",
+      "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-osc.3dshapes/PTV09A-4020F.wrl": {
-      "sha256": "24a986336911e221acec40227a58a2df02e364e367cc5bcc049ae6542db447df",
-      "repository": "ao",
-      "from": "hardware/shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl",
-      "source_sha256": "24a986336911e221acec40227a58a2df02e364e367cc5bcc049ae6542db447df",
-      "change": "none"
+      "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-osc.3dshapes/PinHeader_2x08_P2.54mm_RearMate.wrl": {
+      "sha256": "33b3f0600b891893fb166805d09955b90276152641964086cad4381490063170",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-osc.3dshapes/PinHeader_2x10_P2.54mm_RearMate.wrl": {
+      "sha256": "bb3b2894f01cbed595dd52fa2e75960f34a5beaec7ec209a6c29d6a01a10a1d5",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-osc.3dshapes/PinSocket_2x08_P2.54mm_H8.5mm.wrl": {
+      "sha256": "b0091c162322512bfeb612514d4c04656549ecc47f76291079c55e9e6af63425",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-osc.3dshapes/PinSocket_2x10_P2.54mm_H8.5mm.wrl": {
+      "sha256": "697edb2e07af021e6d5702ac4d4c088c835951b44fa3b33733fa8803ba179bd7",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-osc.3dshapes/SRBV160803.wrl": {
-      "sha256": "f8ecd991fa90bef7f09e714b897056e615fb35886e96ece57dd462cbd5dc2250",
-      "repository": "osc",
-      "from": "footprints/kicad/zudo-osc-hole-field.3dshapes/SRBV160803.wrl",
-      "source_sha256": "f8ecd991fa90bef7f09e714b897056e615fb35886e96ece57dd462cbd5dc2250",
-      "change": "none"
+      "sha256": "66009a519dfa029b29a81c2913a3a50105489503978ef1a8a36ad3dd333ba2e7",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-osc.3dshapes/Toggle_Dailywell_2MS_T1B1M2.wrl": {
-      "sha256": "b402986b45a069ada712d104e5eb36eb0611aca6941a3c2ad6f44624d5389fd6",
-      "repository": "osc",
-      "from": "footprints/kicad/zudo-osc-hole-field.3dshapes/Toggle_Dailywell_2MS_T1B1M2.wrl",
-      "source_sha256": "b402986b45a069ada712d104e5eb36eb0611aca6941a3c2ad6f44624d5389fd6",
-      "change": "none"
+      "sha256": "5a2c16832da750e41618701cce50710a8d07fc29e2f2c7cb275ec8c7c4e2c40e",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-osc.kicad_sym": {
       "sha256": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
@@ -238,7 +249,7 @@
       "change": "library name; model reference removed"
     },
     "tzdm-osc.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": {
-      "sha256": "cc2f520505aaa3abbeeca7bc018b8ca0b3da2a11a8889288644fad558d1b2535",
+      "sha256": "31e89293955a79d2f8daed87bd4b6e3bc1f880f8b85807124df7347990efe405",
       "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
@@ -246,7 +257,7 @@
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
       "source_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/MSOP-8_3x3mm_P0.65mm.kicad_mod": {
       "sha256": "035f1baf159be8722ae2ba3d53a7536502ea83c0546cd388962019b4fc21ff3a",
@@ -260,22 +271,22 @@
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
       "source_sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/PinHeader_2x08_P2.54mm_RearMate.kicad_mod": {
-      "sha256": "ca419f98ee38c6fe4b6463ead8483884f4d8268ef87505078f475dd2a59642db",
+      "sha256": "7afd09534eb00a57a89c0954cb89608e5263c1cb1faa490a99f60e1168cd73e0",
       "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/PinHeader_2x10_P2.54mm_RearMate.kicad_mod": {
-      "sha256": "fd34c108cb06056c69dd33ff7b8cb02ac8e540f5069322d1c8da823d2458926a",
+      "sha256": "dd321fda83fc1c270b87909b2df0f34f262259fd426dba4bd9aafe210f05582c",
       "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/PinSocket_2x08_P2.54mm_H8.5mm.kicad_mod": {
-      "sha256": "42c5f237a9c99469cf37e4744ab32d7f5cb454c4ba4dc16c24b9e23b919dae6c",
+      "sha256": "7ed5707072ac88d93e517c87906687fff5c24463dc372b799c8b37aae335a690",
       "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/PinSocket_2x10_P2.54mm_H8.5mm.kicad_mod": {
-      "sha256": "d0c0e09785b2d6a0ef0cef6e965576b62581ea2fea64d77e11d06fe052ca3723",
+      "sha256": "9235c8e05be5b8141144ea9005cda6e6b7f5619111cde0edb596a84056ab23b1",
       "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/Potentiometer_Bourns_TC33X_Vertical.kicad_mod": {
@@ -304,49 +315,53 @@
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
       "source_sha256": "ea0cf63ab646928b0d2d8674e20fb6b010be3ffbc01d658bcd965a9f0aefb90b",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod": {
       "sha256": "ffa03cbba4deb8991e32331720eee5bdc0f02560918685ffc8e2779e59ba7cf7",
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
       "source_sha256": "60fc4a5e63729c51bd1ddbc3dc6865f25ca972aea6ed7607bcd848a60925c9bf",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/SOT-23.kicad_mod": {
       "sha256": "5c50dcd28e0b0edb897c0a51c52baebad94478e8aba827bf6e32d2df11aa2148",
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.pretty/SOT-23.kicad_mod",
       "source_sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/SOT-363_SC-70-6.kicad_mod": {
       "sha256": "69b1864f2a90d78a91757eada5d954be487ef2b54abf4aeac84d18952dd716c5",
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/SOT-363_SC-70-6.kicad_mod",
       "source_sha256": "6e4172f551a82e2c65842d333ba2dfef8c5bb208b71b844b797cb13d3aa56edc",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/SRBV160803.kicad_mod": {
       "sha256": "a0caf25cbe0f43580d7ea2be1c6b3ca8f369275ed972ef6b51a90eaeb72384ff",
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/SRBV160803.kicad_mod",
       "source_sha256": "f8206a956661f5ff94ab9779e59dab9553c2df72df49aaa4a2dfa64c82a6d81b",
-      "change": "library name and model path"
+      "change": "library name and model"
+    },
+    "tzdm-osc.pretty/SpacerHole_M3_D3.2mm.kicad_mod": {
+      "sha256": "59b9af805298b9875b2d2afd246b15bf29fedcdfd823529adc9730d2d70b31f7",
+      "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-osc.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {
       "sha256": "fac055d85650e936cf2cd8de292ad5da7e240d2bed9b15006e7e13d040f13944",
       "repository": "ao",
       "from": "hardware/shared/lib/tzdm-ao.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
       "source_sha256": "28bddaf7c222cdb555c65a39eb7fdb3f718be362db7ebea379dbd844aa71dc61",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod": {
       "sha256": "f3129d4b0ede085282cdfc6f9df61db5483b35626ef6d85ccb218ee8f2873ece",
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
       "source_sha256": "33e27f56639b5b3bab24ea33e8b2c5723ca362a6e165f6f019bf98879ed545cd",
-      "change": "library name and model path"
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod": {
       "sha256": "032e7054e68c287eebe73c4f7e4f6a88703581f8dfa49948cd9ba268cc4e0d5f",
@@ -360,7 +375,7 @@
       "repository": "osc",
       "from": "footprints/kicad/zudo-osc-hole-field.pretty/Toggle_Dailywell_2MS_T1B1M2.kicad_mod",
       "source_sha256": "11240c0c14b6378dc93f54d9146097b1b62384b0b9cab4b145dc1367be89daf4",
-      "change": "library name and model path"
+      "change": "library name and model"
     }
   }
 }

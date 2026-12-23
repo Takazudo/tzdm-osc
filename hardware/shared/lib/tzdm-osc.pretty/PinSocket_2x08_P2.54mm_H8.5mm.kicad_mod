@@ -37,4 +37,5 @@
   (pad "15" thru_hole circle (at 17.78 0) (size 1.7 1.7) (drill 1.02) (layers "*.Cu" "*.Mask"))
   (pad "16" thru_hole circle (at 17.78 2.54) (size 1.7 1.7) (drill 1.02) (layers "*.Cu" "*.Mask"))
   (embedded_fonts no)
+  (model "${KIPRJMOD}/../../shared/lib/tzdm-osc.3dshapes/PinSocket_2x08_P2.54mm_H8.5mm.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
