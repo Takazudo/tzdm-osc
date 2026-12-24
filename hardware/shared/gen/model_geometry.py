@@ -97,7 +97,7 @@ PARAMS = {
         'terminal_len': (3.5, D, 'side view, 3.5 behind the board mounting face'),
         'washer_d': (14.0, D, 'hardware table of the retained record, washer 14 x 9.1 x 0.5'), 'washer_h': (0.5, D, 'as above'),
         'nut_d': (12.7, D, 'hardware table of the retained record, nut 11 across flats, 12.7 across corners'), 'nut_h': (2.0, D, 'as above'),
-        'knob_d': (15.0, T, 'Thonk product page of the large Bastl knob with a line and D shaft, 15 x 12.5'), 'knob_h': (12.5, T, 'as above'),
+        'knob_d': (15.0, T, 'Jtung QL15125ZW, seller table: diameter 15, height 12.5; chosen by the owner, https://www.alibaba.com/product-detail/OD-15mm-Solid-Aluminum-Guitar-Knob_1601574732842.html'), 'knob_h': (12.5, T, 'as above'),
     },
     'toggle': {
         'body_l': (8.13, D, 'front view, 8.13 along the terminal row'), 'body_w': (5.08, D, 'front view, 5.08'),

@@ -11,7 +11,7 @@
         "hardware/control/cad/tzdm-osc-control.kicad_pcb": "a3e4ff6a34576918d62a8cb8a970458e28941b2a81f3a04baf708f63d8807464",
         "hardware/control/cad/tzdm-osc-control-panel.kicad_pcb": "074215d24695a52eabf528f546c2105d1430e5547c1d75811f62ef9f6a30be75",
         "hardware/core/cad/tzdm-osc-core.kicad_pcb": "30c3b747017c7ced93c93019a5b5bd4351d69c6cfda24c4afa303a258973f37b",
-        "hardware/shared/gen/model_geometry.py": "878808bacec18c7ed1c7a4580b39c641066a72e81b17f53ce453a555302d9a95",
+        "hardware/shared/gen/model_geometry.py": "d513791972465494309f1867a00e2b7b2f38900958be9c869f5e822bd4fb093a",
         "hardware/shared/gen/interface.py": "55811e80a30362f6a2dd47262f5aa82510e303f304334b4cd657a8e30b696099"
       }
     }
