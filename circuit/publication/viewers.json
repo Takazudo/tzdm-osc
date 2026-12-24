@@ -5,8 +5,8 @@
   "variants": [
     {
       "id": "tzdm-osc-assembly",
-      "sha256": "3676de8e6b8113b5064872f3ea308ee811f4695e9a4122d10fea6d2c8c23137f",
-      "bytes": 6169424,
+      "sha256": "96adfc90fefbb0d9ecea9c0e8e3ca080ec27b788564c09fa66adb8051bd460bf",
+      "bytes": 6168944,
       "sources": {
         "hardware/control/cad/tzdm-osc-control.kicad_pcb": "a3e4ff6a34576918d62a8cb8a970458e28941b2a81f3a04baf708f63d8807464",
         "hardware/control/cad/tzdm-osc-control-panel.kicad_pcb": "a5d6371e1fa3dbc134c87d76b661178cd9e0fd9e17819c25024cba081e2fcf09",
