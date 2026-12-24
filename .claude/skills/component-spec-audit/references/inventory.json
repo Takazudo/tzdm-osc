@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 63,
-    "fitted_lines": 63,
+    "orderable_lines": 64,
+    "fitted_lines": 64,
     "dnp_or_hand_fit_lines": 0,
     "fitted_placements": 166,
     "dnp_placements": 0
@@ -65,16 +65,16 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
+      "line_id": "line-ptv09a-4225f-b103",
+      "mpn": "PTV09A-4225F-B103",
       "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "lcsc": "C5440403",
+      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft, centre click (THT)",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "owner_skill": "component-bourns-ptv09a-4225f-b103",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "10 k linear panel potentiometer",
+      "function": "10 k linear panel potentiometer with a centre click",
       "placements": [
         {
           "board": "tzdm-osc-control",
@@ -85,7 +85,7 @@
     },
     {
       "line_id": "line-rv09af-40-25k-b10k",
-      "mpn": "RV09AF-40-25K-B10K",
+      "mpn": "RV09AF-40-25K-B10K-0085",
       "manufacturer": "Alpha",
       "lcsc": "",
       "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
@@ -97,17 +97,31 @@
       "placements": [
         {
           "board": "tzdm-osc-control",
+          "refdes": "RV4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rv09af-40-25k-b10k-0c99",
+      "mpn": "RV09AF-40-25K-B10K-0C99",
+      "manufacturer": "Alpha",
+      "lcsc": "",
+      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line, centre click (THT)",
+      "dnp": false,
+      "owner_skill": "component-alpha-rv09af-40-25k-b10k-0c99",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "small 10 k linear panel potentiometer with a centre click without a knob",
+      "placements": [
+        {
+          "board": "tzdm-osc-control",
           "refdes": "RV2",
           "dnp": false
         },
         {
           "board": "tzdm-osc-control",
           "refdes": "RV3",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-osc-control",
-          "refdes": "RV4",
           "dnp": false
         },
         {
