@@ -40,6 +40,8 @@ SOURCES = {
                              '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
     'src-ptv09a-4025f-b103-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
                                  '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
+    'src-rv09af-40-25k-b10k-ds': ('Alpha specification SP26030017 of 2026-03-03, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail',
+                                   '1b92abff3966e1eca59b74ca88a38f006287801496b7870d0437843666a529b3'),
     'src-srbv160803-catalogue': ('Alps Alpine SRBV Series catalogue, Update 2510, page 4: Drawing No.7 and mounting holes',
                                  '4389058192ce8e89188d5c1c0f23de85945916542cd477ba04f3c75ac9f69ec8'),
     'src-toggle-2ms3t1b1m2qes-dw2': ('Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting; second sheet HARDWARE rev B',
@@ -73,6 +75,17 @@ PARAMS = {
         'terminal_len': (3.8, D, 'side view, 3.8 behind the seating face (tab tip; the terminals scale shorter)'),
         'knob_d': (12.0, T, 'UNSOURCED, project trial'),
     },
+    'small': {
+        'body_w': (9.8, D, 'terminal view, 9.8 body width'), 'axis_to_top': (5.5, D, 'terminal view, 5.5 shaft axis to body top'),
+        'axis_to_bottom': (5.5, S, 'terminal view line work, 5.5 below the axis'), 'housing_depth': (6.8, D, 'side view, 6.8 from the seating face to the housing front'),
+        'rivet_h': (0.8, D, 'side view, 0.8 rivets ahead of the housing front'),
+        'block_w': (9.0, S, 'terminal view line work, width of the terminal block'), 'block_out': (6.4, S, 'terminal view line work, shaft axis to the outer face of the terminal block'),
+        'block_from': (2.5, S, 'side view line work, height of the terminal block above the seating face'), 'block_to': (6.3, S, 'side view line work, upper end of the terminal block'),
+        'collar_d': (7.0, D, 'top view, dia 7.0'), 'collar_h': (8.2, D, 'side view, 8.2 from the seating face to the front of the collar'),
+        'shaft_d': (6.0, D, 'side view, dia 6.0 +0/-0.1'), 'shaft_l': (25.0, D, 'side view, L = 25 +/-0.5 from the seating face'),
+        'terminal_len': (3.5, D, 'side view, 3.5 behind the seating face; the mounting tabs reach 3.8'),
+        'knob_d': (6.0, D, 'the knurled shaft itself, no knob'),
+    },
     'octave': {
         'body_w': (16.2, D, 'view A, 16.2'), 'support_w': (18.2, D, 'side view, 18.2 over the support legs'), 'axis_to_top': (10.5, D, 'view A, 10.5'),
         'axis_to_bottom': (8.0, D, 'view A, 8'), 'body_depth': (7.5, D, 'side view, 7.5 from the board to the body front'),
@@ -82,7 +95,7 @@ PARAMS = {
         'terminal_len': (3.5, D, 'side view, 3.5 behind the board mounting face'),
         'washer_d': (14.0, D, 'hardware table of the retained record, washer 14 x 9.1 x 0.5'), 'washer_h': (0.5, D, 'as above'),
         'nut_d': (12.7, D, 'hardware table of the retained record, nut 11 across flats, 12.7 across corners'), 'nut_h': (2.0, D, 'as above'),
-        'knob_d': (16.0, T, 'UNSOURCED, project trial'),
+        'knob_d': (15.0, T, 'Thonk product page of the large Bastl knob with a line and D shaft, 15 x 12.5'), 'knob_h': (12.5, T, 'as above'),
     },
     'toggle': {
         'body_l': (8.13, D, 'front view, 8.13 along the terminal row'), 'body_w': (5.08, D, 'front view, 5.08'),
@@ -115,7 +128,7 @@ PARAMS = {
     },
 }
 P = {model: {k: v[0] for k, v in values.items()} for model, values in PARAMS.items()}
-KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.SWITCH_FP: 'octave', spec.TOGGLE_FP: 'toggle', spec.POWER_FP: 'power',
+KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.SMALL_FP: 'small', spec.SWITCH_FP: 'octave', spec.TOGGLE_FP: 'toggle', spec.POWER_FP: 'power',
         **{fp: 'plug' for fp in spec.PLUG_FP.values()}, **{fp: 'socket' for fp in spec.SOCKET_FP.values()}}
 # asset, record, maker, MPN, sources, open physical checks
 MODELS = {
@@ -123,6 +136,8 @@ MODELS = {
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
     'pot': ('geom-ptv09a-4025f-b103', 'rec-ptv09a-4025f-b103', 'Bourns', 'PTV09A-4025F-B103', ['src-ptv09a-4025f-b103-ds'],
             ['front plate extent', 'knob fit on the 25 mm shaft']),
+    'small': ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-b10k', 'Alpha', 'RV09AF-40-25K-B10K', ['src-rv09af-40-25k-b10k-ds'],
+              ['fit of one real part in the drilled holes', 'shaft wobble in the panel hole']),
     'octave': ('geom-srbv160803', 'rec-srbv160803', 'Alps Alpine', 'SRBV160803', ['src-srbv160803-catalogue'],
                ['shim between the body front and the panel', 'locating key in its panel slot', 'nut on the panel']),
     'toggle': ('geom-2ms-t1b1m2', 'rec-toggle-2ms1t1b1m2qes-5', 'Dailywell', '2MS1T1B1M2QES-5 and 2MS3T1B1M2QES', ['src-toggle-2ms3t1b1m2qes-dw2'],
@@ -199,6 +214,14 @@ def _pot(p, fp):
             _f('shaft', _round(p['shaft_d']), front, p['shaft_l'])]
 
 
+def _small(p, fp):
+    w, d, block = p['body_w'] / 2, p['housing_depth'], p['block_w'] / 2
+    housing = ('rect', -w, -p['axis_to_top'], w, p['axis_to_bottom'])
+    return [_f('body', housing, 0, d), _f('rivets', housing, d, d + p['rivet_h']),
+            _f('block', ('rect', -block, p['axis_to_bottom'], block, p['block_out']), p['block_from'], p['block_to']),
+            _f('collar', _round(p['collar_d']), d, p['collar_h']), _f('shaft', _round(p['shaft_d']), p['collar_h'], p['shaft_l'])]
+
+
 def _octave(p, fp):
     w, d, bottom = p['body_w'] / 2, p['body_depth'], p['axis_to_bottom']
     k = p['key_w'] / 2
@@ -236,7 +259,7 @@ def _power(p, fp):
             _f('cable-bend', cable, floor + p['socket_h'], floor + p['socket_h'] + p['bend'], 'envelope', 'harness')]
 
 
-SHAPES = {'jack': _jack, 'pot': _pot, 'octave': _octave, 'toggle': _toggle, 'plug': _plug, 'socket': _socket, 'power': _power}
+SHAPES = {'jack': _jack, 'pot': _pot, 'small': _small, 'octave': _octave, 'toggle': _toggle, 'plug': _plug, 'socket': _socket, 'power': _power}
 
 
 def features(footprint: str) -> list[dict]:
@@ -258,9 +281,11 @@ def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]
         out = [_f('washer', _round(p.get('washer_d', p['nut_d'])), h, h + p['washer_h'], 'envelope'),
                _f('nut', _round(p['nut_d']), h + p['washer_h'], h + p['washer_h'] + p['nut_h'], 'envelope')]
         h += p['washer_h'] + p['nut_h']
-    if 'knob_d' in p:
+    if kind == 'small':             # the shaft with its white line in the middle position
+        out += [_f('knob', _round(p['knob_d']), h, p['shaft_l'], 'envelope'), _f('mark', ('rect', -0.4, -2.9, 0.4, -0.9), p['shaft_l'], p['shaft_l'] + 0.05, 'envelope')]
+    elif 'knob_d' in p:
         top = p['shaft_l'] + (p['body_depth'] if kind == 'octave' else 0)
-        out.append(_f('knob', _round(p['knob_d']), max(h, front_z + panel_t) + 1.0, top + 1.0, 'envelope'))
+        out.append(_f('knob', _round(p['knob_d']), max(h, front_z + panel_t) + 1.0, max(h, front_z + panel_t) + 1.0 + p['knob_h'] if 'knob_h' in p else top + 1.0, 'envelope'))
     return [dict(f, group='hardware') for f in out]
 
 
@@ -357,7 +382,7 @@ def clearance(a, b) -> float:
 METAL, DARK = (188, 190, 194), (30, 30, 32)
 COLOURS = {'body': (52, 52, 56), 'plate': (120, 122, 126), 'legs': METAL, 'key': METAL, 'collar': METAL, 'thread': METAL, 'shaft': (74, 78, 84),
            'lever': METAL, 'sleeve': METAL, 'spacer': METAL, 'screw': (150, 152, 156), 'washer': (150, 152, 156), 'nut': (150, 152, 156),
-           'knob': (64, 68, 76), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
+           'knob': (64, 68, 76), 'mark': (240, 240, 236), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 
 

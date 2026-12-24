@@ -8,7 +8,7 @@ Each row holds the 16 panel parts by their outline. The boards are 109.8 high an
 | --- | --- | --- | --- | --- | --- | --- |
 | 6HP | 30.00 | 29.7 | 28.5 | 102.0 | -3.2 | fails |
 | 8HP | 40.30 | 40.0 | 38.0 | 75.0 | +23.8 | chosen |
-| 10HP | 50.50 | 50.2 | 47.0 | 61.6 | +37.2 | fits, not needed |
+| 10HP | 50.50 | 50.2 | 44.5 | 61.6 | +37.2 | fits, not needed |
 
 At 6HP the controls leave no room for the connector strips, and nothing for fingers. At 8HP the spare 23.8 go into wider rows and the four spacers. 10HP is not needed: the trial placement of both boards passes at 8HP.
 

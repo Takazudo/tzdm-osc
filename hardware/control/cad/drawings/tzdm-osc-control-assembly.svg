@@ -85,32 +85,32 @@
 <circle cx="35.1" cy="31.65" r="0.85" class="pad mark"/>
 <circle cx="37.6" cy="31.65" r="0.85" class="pad"/>
 <circle cx="40.1" cy="31.65" r="0.85" class="pad"/>
-<rect x="31.1" y="23.25" width="2.4" height="2.8" class="pad"/>
-<rect x="41.7" y="23.25" width="2.4" height="2.8" class="pad"/>
-<rect x="8.6" y="44.15" width="10" height="11" class="body"/>
+<rect x="32" y="23.25" width="2.4" height="2.8" class="pad"/>
+<rect x="40.8" y="23.25" width="2.4" height="2.8" class="pad"/>
+<rect x="8.7" y="44.15" width="9.8" height="11" class="body"/>
 <circle cx="11.1" cy="56.65" r="0.85" class="pad mark"/>
 <circle cx="13.6" cy="56.65" r="0.85" class="pad"/>
 <circle cx="16.1" cy="56.65" r="0.85" class="pad"/>
-<rect x="7.1" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="17.7" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="33.4" y="44.15" width="10" height="11" class="body"/>
+<rect x="7.9" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="16.7" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="33.5" y="44.15" width="9.8" height="11" class="body"/>
 <circle cx="35.9" cy="56.65" r="0.85" class="pad mark"/>
 <circle cx="38.4" cy="56.65" r="0.85" class="pad"/>
 <circle cx="40.9" cy="56.65" r="0.85" class="pad"/>
-<rect x="31.9" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="42.5" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="8.6" y="64.15" width="10" height="11" class="body"/>
+<rect x="32.7" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="41.5" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="8.7" y="64.15" width="9.8" height="11" class="body"/>
 <circle cx="11.1" cy="76.65" r="0.85" class="pad mark"/>
 <circle cx="13.6" cy="76.65" r="0.85" class="pad"/>
 <circle cx="16.1" cy="76.65" r="0.85" class="pad"/>
-<rect x="7.1" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="17.7" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="33.4" y="64.15" width="10" height="11" class="body"/>
+<rect x="7.9" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="16.7" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="33.5" y="64.15" width="9.8" height="11" class="body"/>
 <circle cx="35.9" cy="76.65" r="0.85" class="pad mark"/>
 <circle cx="38.4" cy="76.65" r="0.85" class="pad"/>
 <circle cx="40.9" cy="76.65" r="0.85" class="pad"/>
-<rect x="31.9" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="42.5" y="68.25" width="2.4" height="2.8" class="pad"/>
+<rect x="32.7" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="41.5" y="68.15" width="2.6" height="3" class="pad"/>
 <rect x="9.25" y="14.15" width="16.2" height="18.5" class="body"/>
 <circle cx="17.35" cy="24.65" r="4.5" class="body"/>
 <circle cx="12.35" cy="15.5" r="0.775" class="pad"/>
@@ -242,32 +242,32 @@
 <circle cx="70.9" cy="31.65" r="0.85" class="pad mark"/>
 <circle cx="68.4" cy="31.65" r="0.85" class="pad"/>
 <circle cx="65.9" cy="31.65" r="0.85" class="pad"/>
-<rect x="72.5" y="23.25" width="2.4" height="2.8" class="pad"/>
-<rect x="61.9" y="23.25" width="2.4" height="2.8" class="pad"/>
-<rect x="87.4" y="44.15" width="10" height="11" class="hidden"/>
+<rect x="71.6" y="23.25" width="2.4" height="2.8" class="pad"/>
+<rect x="62.8" y="23.25" width="2.4" height="2.8" class="pad"/>
+<rect x="87.5" y="44.15" width="9.8" height="11" class="hidden"/>
 <circle cx="94.9" cy="56.65" r="0.85" class="pad mark"/>
 <circle cx="92.4" cy="56.65" r="0.85" class="pad"/>
 <circle cx="89.9" cy="56.65" r="0.85" class="pad"/>
-<rect x="96.5" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="85.9" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="62.6" y="44.15" width="10" height="11" class="hidden"/>
+<rect x="95.5" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="86.7" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="62.7" y="44.15" width="9.8" height="11" class="hidden"/>
 <circle cx="70.1" cy="56.65" r="0.85" class="pad mark"/>
 <circle cx="67.6" cy="56.65" r="0.85" class="pad"/>
 <circle cx="65.1" cy="56.65" r="0.85" class="pad"/>
-<rect x="71.7" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="61.1" y="48.25" width="2.4" height="2.8" class="pad"/>
-<rect x="87.4" y="64.15" width="10" height="11" class="hidden"/>
+<rect x="70.7" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="61.9" y="48.15" width="2.6" height="3" class="pad"/>
+<rect x="87.5" y="64.15" width="9.8" height="11" class="hidden"/>
 <circle cx="94.9" cy="76.65" r="0.85" class="pad mark"/>
 <circle cx="92.4" cy="76.65" r="0.85" class="pad"/>
 <circle cx="89.9" cy="76.65" r="0.85" class="pad"/>
-<rect x="96.5" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="85.9" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="62.6" y="64.15" width="10" height="11" class="hidden"/>
+<rect x="95.5" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="86.7" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="62.7" y="64.15" width="9.8" height="11" class="hidden"/>
 <circle cx="70.1" cy="76.65" r="0.85" class="pad mark"/>
 <circle cx="67.6" cy="76.65" r="0.85" class="pad"/>
 <circle cx="65.1" cy="76.65" r="0.85" class="pad"/>
-<rect x="71.7" y="68.25" width="2.4" height="2.8" class="pad"/>
-<rect x="61.1" y="68.25" width="2.4" height="2.8" class="pad"/>
+<rect x="70.7" y="68.15" width="2.6" height="3" class="pad"/>
+<rect x="61.9" y="68.15" width="2.6" height="3" class="pad"/>
 <rect x="80.55" y="14.15" width="16.2" height="18.5" class="hidden"/>
 <circle cx="93.65" cy="15.5" r="0.775" class="pad"/>
 <circle cx="91.15" cy="15.5" r="0.775" class="pad"/>

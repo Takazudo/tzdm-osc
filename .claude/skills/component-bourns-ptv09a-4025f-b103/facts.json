@@ -97,7 +97,7 @@
       "class": "PROJECT_STATE",
       "value": {
         "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5",
-        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart",
+        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 over the outer edges, so centres at 4.4 from the axis",
         "row_offset_mm": 7.0,
         "project": "identical to the fitted tzdm-osc:PTV09A-4020F footprint (shaft length does not change the land)"
       },
@@ -133,7 +133,7 @@
       "record_id": "rec-ptv09a-4025f-b103",
       "source_id": "src-ptv09a-4025f-b103-project",
       "class": "PROJECT_STATE",
-      "value": "TUNE, FINE, FM, PW and PWM controls. Placed on the control board: RV1, RV2, RV3, RV4, RV5.",
+      "value": "RV1 TUNE. Placed as tzdm-osc-control: RV1.",
       "unit": "NONE",
       "conditions": "Design choice. The worked values are on the circuit review page of the docs. No oscillator of this design has been built.",
       "locator": "Section BOARDS: every part of this line",
@@ -147,7 +147,7 @@
       "record_id": "rec-ptv09a-4025f-b103",
       "source_id": "src-ptv09a-4025f-b103-jlcpcb",
       "class": "PROJECT_STATE",
-      "value": "C7262626: 5 per module. No parts are ordered or allocated.",
+      "value": "C7262626: 1 per module. No parts are ordered or allocated.",
       "unit": "NONE",
       "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
       "locator": "Section: procurement of this line; no allocation record exists",

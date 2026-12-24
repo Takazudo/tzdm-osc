@@ -4,7 +4,7 @@
 | --- | --- |
 | `gen/spec.py` | Parts, sheets, nets and connector pins of both boards: the only circuit source |
 | `gen/generate.py` | Writes the schematics and project files of both boards (`--check` compares) |
-| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--ao PATH --osc PATH` rebuilds from checkouts of tzdm-ao and zudo-osc-hole-field) |
+| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--sources DIR` rebuilds from checkouts of tzdm-ao, zudo-osc-hole-field, tzdm-central and tzdm-scopes in one folder) |
 | `gen/verify.py` | ERC and circuit rules for both boards (`--mutate` proves that faults are rejected) |
 | `gen/interface.py` | Writes `interface.json`, the frozen interface of panel, control board and core board (`--check` compares) |
 | `gen/model_geometry.py` | Part shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
@@ -18,7 +18,7 @@ Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimes
 
 ## Do not change the interface from one board
 
-`interface.json` revision i2 fixes the outlines, all 16 panel parts, both connectors with their pins, the spacers and the
+`interface.json` revision i3 fixes the outlines, all 16 panel parts, both connectors with their pins, the spacers and the
 depth. A change needs `gen/interface.py`, a new revision, and `hardware/assembly/trial.py` passing for both boards.
 
 ## Frame and sides

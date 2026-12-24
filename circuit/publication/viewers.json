@@ -5,14 +5,14 @@
   "variants": [
     {
       "id": "tzdm-osc-assembly",
-      "sha256": "5940bd13d772782a212d9b2c591204a20e8d18b3091ce1216eeb2e9e5b212514",
-      "bytes": 6151792,
+      "sha256": "3676de8e6b8113b5064872f3ea308ee811f4695e9a4122d10fea6d2c8c23137f",
+      "bytes": 6169424,
       "sources": {
-        "hardware/control/cad/tzdm-osc-control.kicad_pcb": "910f9b1386d4f9367b5d8e080cb1facc9154b383f5c9bdadb188c789132e5512",
-        "hardware/control/cad/tzdm-osc-control-panel.kicad_pcb": "f21ec45f6a1238f022db418bfdf4391086b6317a7b8541d234d6540160ecdf64",
+        "hardware/control/cad/tzdm-osc-control.kicad_pcb": "d3ee37fa6e7da59e9750f5151c70e8642456140f2df5aa0ea85c294cc1f70d56",
+        "hardware/control/cad/tzdm-osc-control-panel.kicad_pcb": "580f3cf5936add426f3186609df26392e6306ad22cd189e8b5cab99750db7710",
         "hardware/core/cad/tzdm-osc-core.kicad_pcb": "30c3b747017c7ced93c93019a5b5bd4351d69c6cfda24c4afa303a258973f37b",
-        "hardware/shared/gen/model_geometry.py": "391a3e4c4fc4676ac86cc252a7a18e3c52f88a641f96c53dd3e5a1b6b9a8113c",
-        "hardware/shared/gen/interface.py": "7e1e68c982f7f2f9a234f12dfb2110482bedca5ada163f2c237d23faa4d3962e"
+        "hardware/shared/gen/model_geometry.py": "834d95c59b163cecba7d634ab34a211140c3c30daf1e1868e73580c8cf99c05c",
+        "hardware/shared/gen/interface.py": "4977a9259f9cd9f25a8309f322b44e471e180b97ced42e26f1b32e2596203bfc"
       }
     }
   ]

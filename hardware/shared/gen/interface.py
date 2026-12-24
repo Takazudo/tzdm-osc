@@ -20,14 +20,14 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 
 OUT = HERE.parent / 'interface.json'
-REVISION = 'i2'
+REVISION = 'i3'
 
 # Panel: Doepfer A-100 construction details, https://doepfer.de/a100_man/a100m_e.htm
 HP, HP_PITCH = 8, 5.08
 PANEL_W, PANEL_H = 40.30, 128.50
 PANEL_T = 2.0               # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
-FIX_L, FIX_D = 5.7, 3.2     # M3 slots, long side across the panel
-FIX = {'H1': (round(PANEL_W - 3.505, 3), 3.0), 'H2': (3.505, 125.5)}     # top right and bottom left; logo and name use the other two corners
+FIX_L, FIX_D = 10.28, 3.2   # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX = {'H1': (round(PANEL_W - 6.045, 3), 3.0), 'H2': (6.045, 125.5)}     # top right and bottom left; logo and name use the other two corners
 
 # Both boards share one outline.
 BOARD_W, BOARD_H, BOARD_T = 40.0, 109.8, 1.6

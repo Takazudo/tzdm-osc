@@ -16,6 +16,8 @@ REF5, REF_RTN = 'REF5', 'REF_RTN'      # the 5 V reference and its own return, j
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
 JACK_FP, POT_FP, SWITCH_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'SRBV160803'
+SMALL_FP = 'Potentiometer_Alpha_RV09AF-40'                  # the small potentiometer: its knurled shaft is the knob
+POT_FPS = (POT_FP, SMALL_FP)
 TOGGLE_FP, TRIM_FP = 'Toggle_Dailywell_2MS_T1B1M2', 'Potentiometer_Bourns_TC33X_Vertical'
 POWER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 PLUG_FP = {8: 'PinHeader_2x08_P2.54mm_RearMate', 10: 'PinHeader_2x10_P2.54mm_RearMate'}
@@ -24,7 +26,7 @@ SOCKET_FP = {8: 'PinSocket_2x08_P2.54mm_H8.5mm', 10: 'PinSocket_2x10_P2.54mm_H8.
 
 
 # Parts that stand on the front of their board. Everything else stands on the rear.
-FRONT_FP = {JACK_FP, POT_FP, SWITCH_FP, TOGGLE_FP, *SOCKET_FP.values()}
+FRONT_FP = {JACK_FP, *POT_FPS, SWITCH_FP, TOGGLE_FP, *SOCKET_FP.values()}
 THROUGH_FP = FRONT_FP | {POWER_FP, *PLUG_FP.values()}
 
 
@@ -40,6 +42,7 @@ def _trim(value, code, lcsc):
 LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
     'pot': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4025F-B103', 'Bourns', 'C7262626'),
+    'small': ('RV09AF', '10k linear', SMALL_FP, 'RV09AF-40-25K-B10K', 'Alpha', ''),
     'octave': ('SRBV160803', 'SRBV160803', SWITCH_FP, 'SRBV160803', 'Alps Alpine', 'C470374'),
     'toggle2': ('Toggle_SPDT', 'ON-ON', TOGGLE_FP, '2MS1T1B1M2QES-5', 'Dailywell', 'C908280'),
     'toggle3': ('Toggle_SPDT', 'ON-OFF-ON', TOGGLE_FP, '2MS3T1B1M2QES', 'Dailywell', ''),
@@ -167,6 +170,7 @@ INPUTS = ('J1', 'J2', 'J3', 'J4')
 # Potentiometer pins: 1 counter-clockwise end, 2 wiper, 3 clockwise end, 4 and 5 mounting tabs.
 POTS = {'RV1': ('TUNE', REF_RTN, 'TUNE_W', REF5), 'RV2': ('FINE', REF_RTN, 'FINE_W', REF5), 'RV3': ('FM', GND, 'FM_W', 'FM_BUF'),
         'RV4': ('PW', REF_RTN, 'PW_W', REF5), 'RV5': ('PWM', GND, 'PWM_W', 'PWM_BUF')}
+SMALL_POTS = ('RV2', 'RV3', 'RV4', 'RV5')
 TAPS = (REF_RTN, 'TAP1', 'TAP2', 'TAP3', 'TAP4', REF5)      # 0 to 5 V, one volt per octave, 2 V is octave 0
 
 
@@ -180,7 +184,7 @@ def _panel() -> Sheet:
     b.add('toggle2', {'1': None, '2': 'RANGE_CTL', '3': REF5}, 'RANGE, LFO when 2-3 is closed', 'SW2')
     b.add('toggle3', {'1': 'HARD_DRV', '2': 'SYNC_GATE', '3': 'SOFT_DRV'}, 'SYNC, soft / off / hard', 'SW3')
     for ref, (name, low, wiper, high) in POTS.items():
-        b.add('pot', {'1': low, '2': wiper, '3': high, '4': GND, '5': GND}, name, ref)
+        b.add('small' if ref in SMALL_POTS else 'pot', {'1': low, '2': wiper, '3': high, '4': GND, '5': GND}, name, ref)
     for ref, (name, net) in JACKS.items():
         b.add('jack', {'T': net, 'S': GND, 'TN': GND if ref in INPUTS else None}, name, ref)
     return b.sheet('panel', 'Panel controls and jacks')

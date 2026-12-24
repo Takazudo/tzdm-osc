@@ -7,6 +7,14 @@
     "osc": {
       "repository": "https://github.com/Takazudo/zudo-osc-hole-field",
       "commit": "f0d2a768dd39ee04a81b7d758b6b84bf25c6390f"
+    },
+    "central": {
+      "repository": "https://github.com/Takazudo/tzdm-central",
+      "commit": "889b09c55b233bce86bba1597c8affa99267cc2b"
+    },
+    "scopes": {
+      "repository": "https://github.com/Takazudo/tzdm-scopes",
+      "commit": "726d8d6a9d676d1aa53a7fc83476d1d98c22b80e"
     }
   },
   "files": {
@@ -211,6 +219,10 @@
       "sha256": "697edb2e07af021e6d5702ac4d4c088c835951b44fa3b33733fa8803ba179bd7",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
+    "tzdm-osc.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl": {
+      "sha256": "bcc9aeae8af44a732e0eaff7e5eaf954df1c2a91761b482334c458656d1088c5",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
     "tzdm-osc.3dshapes/SRBV160803.wrl": {
       "sha256": "66009a519dfa029b29a81c2913a3a50105489503978ef1a8a36ad3dd333ba2e7",
       "generated_by": "hardware/shared/gen/model_geometry.py"
@@ -220,11 +232,12 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-osc.kicad_sym": {
-      "sha256": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
-      "from": "symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py",
+      "sha256": "0b05f6b205f6fbee57668cff86dfef03226b5ceb30c1bb52c15ae954145c8326",
+      "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
         "hardware/shared/lib/tzdm-ao.kicad_sym": "46b79ca8fd4e133f3da3645b0ea382031167197139a16029744c04c0c6d2fca0",
-        "symbols/zudo-osc-hole-field.kicad_sym": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+        "symbols/zudo-osc-hole-field.kicad_sym": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197",
+        "hardware/shared/lib/tzdm-scopes.kicad_sym": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2"
       }
     },
     "tzdm-osc.pretty/C_0603_1608Metric.kicad_mod": {
@@ -267,10 +280,10 @@
       "change": "library name; model reference removed"
     },
     "tzdm-osc.pretty/PTV09A-4020F.kicad_mod": {
-      "sha256": "50674de18085dba78db9d35450f99fb521e3fe0c113d9f4338761a069675b8f1",
-      "repository": "ao",
-      "from": "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
-      "source_sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90",
+      "sha256": "5399a3bb111bc2e0f76b525d67d7a6f914e5d8051e1f911d6c1838644d591dd3",
+      "repository": "central",
+      "from": "catalog/footprints/PTV09A-4020F.kicad_mod",
+      "source_sha256": "a056e11e1630b8e3bb4778d41ec86c83a779fef904b59e6984ab9fb3a29a78e7",
       "change": "library name and model"
     },
     "tzdm-osc.pretty/PinHeader_2x08_P2.54mm_RearMate.kicad_mod": {
@@ -288,6 +301,13 @@
     "tzdm-osc.pretty/PinSocket_2x10_P2.54mm_H8.5mm.kicad_mod": {
       "sha256": "9235c8e05be5b8141144ea9005cda6e6b7f5619111cde0edb596a84056ab23b1",
       "generated_by": "hardware/shared/gen/library.py"
+    },
+    "tzdm-osc.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": {
+      "sha256": "2aab6b33936cee9656ce2a5aa1cbf6a63c018745a900c3042bd9befa7f60db0d",
+      "repository": "scopes",
+      "from": "hardware/shared/lib/tzdm-scopes.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod",
+      "source_sha256": "17e89c0b754e4005d2646518f010be8e9b5716042525d7c0817bce1216d5d9ef",
+      "change": "library name and model"
     },
     "tzdm-osc.pretty/Potentiometer_Bourns_TC33X_Vertical.kicad_mod": {
       "sha256": "f21f7dc38797a77839ca9a8af5f79774ea724cb1996e8e8ac8d0007831e3d851",

@@ -29,7 +29,7 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: knob_d.",
+    "reason": "Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. Not printed on a drawing: knob_d, knob_h.",
     "evidence": [
       "Alps Alpine SRBV Series catalogue, Update 2510, page 4: Drawing No.7 and mounting holes"
     ]
@@ -129,9 +129,14 @@
         "locator": "as above"
       },
       "knob_d": {
-        "value": 16.0,
+        "value": 15.0,
         "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "locator": "Thonk product page of the large Bastl knob with a line and D shaft, 15 x 12.5"
+      },
+      "knob_h": {
+        "value": 12.5,
+        "status": "trial",
+        "locator": "as above"
       }
     },
     "output_sha256": {
