@@ -6,7 +6,7 @@
       "record_id": "rec-rv09af-40-25k-b10k",
       "aliases": {
         "mpn": [
-          "RV09AF-40-25K-B10K"
+          "RV09AF-40-25K-B10K-0085"
         ],
         "lcsc": [],
         "manufacturer": [
@@ -17,8 +17,8 @@
         ]
       },
       "positive": [
-        "check RV09AF-40-25K-B10K pinout",
-        "review the small 10 k linear panel potentiometer without a knob RV09AF-40-25K-B10K"
+        "check RV09AF-40-25K-B10K-0085 pinout",
+        "review the small 10 k linear panel potentiometer without a knob RV09AF-40-25K-B10K-0085"
       ],
       "negative": [
         "check unrelated part ZZ9999 pinout"

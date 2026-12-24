@@ -1,5 +1,5 @@
 {
-  "revision": "i3",
+  "revision": "i4",
   "generated_by": "hardware/shared/gen/interface.py",
   "units": "mm",
   "frame": "front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel",
@@ -60,9 +60,9 @@
       "x": 31.75,
       "y": 22.0,
       "rotation": 0,
-      "MPN": "PTV09A-4025F-B103",
+      "MPN": "PTV09A-4225F-B103",
       "Manufacturer": "Bourns",
-      "LCSC": "C7262626",
+      "LCSC": "C5440403",
       "footprint": "PTV09A-4020F"
     },
     "RV2": {
@@ -70,7 +70,7 @@
       "x": 7.75,
       "y": 47.0,
       "rotation": 0,
-      "MPN": "RV09AF-40-25K-B10K",
+      "MPN": "RV09AF-40-25K-B10K-0C99",
       "Manufacturer": "Alpha",
       "LCSC": "",
       "footprint": "Potentiometer_Alpha_RV09AF-40"
@@ -90,7 +90,7 @@
       "x": 32.55,
       "y": 47.0,
       "rotation": 0,
-      "MPN": "RV09AF-40-25K-B10K",
+      "MPN": "RV09AF-40-25K-B10K-0C99",
       "Manufacturer": "Alpha",
       "LCSC": "",
       "footprint": "Potentiometer_Alpha_RV09AF-40"
@@ -100,7 +100,7 @@
       "x": 7.75,
       "y": 67.0,
       "rotation": 0,
-      "MPN": "RV09AF-40-25K-B10K",
+      "MPN": "RV09AF-40-25K-B10K-0085",
       "Manufacturer": "Alpha",
       "LCSC": "",
       "footprint": "Potentiometer_Alpha_RV09AF-40"
@@ -120,7 +120,7 @@
       "x": 32.55,
       "y": 67.0,
       "rotation": 0,
-      "MPN": "RV09AF-40-25K-B10K",
+      "MPN": "RV09AF-40-25K-B10K-0C99",
       "Manufacturer": "Alpha",
       "LCSC": "",
       "footprint": "Potentiometer_Alpha_RV09AF-40"

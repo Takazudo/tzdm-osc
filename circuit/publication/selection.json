@@ -2,8 +2,9 @@
   "schema_version": 1,
   "recordIds": [
     "rec-wqp518ma",
-    "rec-ptv09a-4025f-b103",
+    "rec-ptv09a-4225f-b103",
     "rec-rv09af-40-25k-b10k",
+    "rec-rv09af-40-25k-b10k-0c99",
     "rec-srbv160803",
     "rec-toggle-2ms1t1b1m2qes-5",
     "rec-toggle-2ms3t1b1m2qes",
@@ -135,11 +136,13 @@
     "src-pm254v-12-20-h85-drawing",
     "src-pm254v-12-20-h85-jlcpcb",
     "src-pm254v-12-20-h85-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
+    "src-ptv09a-4225f-b103-ds",
+    "src-ptv09a-4225f-b103-jlcpcb",
+    "src-ptv09a-4225f-b103-project",
     "src-rv09af-40-25k-b10k-ds",
     "src-rv09af-40-25k-b10k-project",
+    "src-rv09af-40-25k-b10k-0c99-ds",
+    "src-rv09af-40-25k-b10k-0c99-project",
     "src-pz254v-12-16p-jlcpcb",
     "src-pz254v-12-16p-project",
     "src-pz254v-12-16p-xfcn-drawing",
@@ -333,11 +336,13 @@
     "src-pm254v-12-20-h85-drawing",
     "src-pm254v-12-20-h85-jlcpcb",
     "src-pm254v-12-20-h85-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
+    "src-ptv09a-4225f-b103-ds",
+    "src-ptv09a-4225f-b103-jlcpcb",
+    "src-ptv09a-4225f-b103-project",
     "src-rv09af-40-25k-b10k-ds",
     "src-rv09af-40-25k-b10k-project",
+    "src-rv09af-40-25k-b10k-0c99-ds",
+    "src-rv09af-40-25k-b10k-0c99-project",
     "src-pz254v-12-16p-jlcpcb",
     "src-pz254v-12-16p-project",
     "src-pz254v-12-16p-xfcn-drawing",
@@ -471,13 +476,18 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-ptv09a-4025f-b103",
-      "sourceId": "src-ptv09a-4025f-b103-ds",
+      "recordId": "rec-ptv09a-4225f-b103",
+      "sourceId": "src-ptv09a-4225f-b103-ds",
       "documentKind": "datasheet"
     },
     {
       "recordId": "rec-rv09af-40-25k-b10k",
       "sourceId": "src-rv09af-40-25k-b10k-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rv09af-40-25k-b10k-0c99",
+      "sourceId": "src-rv09af-40-25k-b10k-0c99-ds",
       "documentKind": "datasheet"
     },
     {
@@ -783,8 +793,8 @@
   ],
   "documentExceptions": [],
   "expect": {
-    "records": 63,
-    "sources": 200,
+    "records": 64,
+    "sources": 202,
     "integrationRules": 0,
     "packages": 0
   }

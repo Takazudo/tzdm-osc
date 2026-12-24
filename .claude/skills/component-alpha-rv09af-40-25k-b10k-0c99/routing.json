@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rv09af-40-25k-b10k-0c99",
+      "record_id": "rec-rv09af-40-25k-b10k-0c99",
+      "aliases": {
+        "mpn": [
+          "RV09AF-40-25K-B10K-0C99"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Alpha"
+        ],
+        "function": [
+          "small 10 k linear panel potentiometer with a centre click without a knob"
+        ]
+      },
+      "positive": [
+        "check RV09AF-40-25K-B10K-0C99 pinout",
+        "review the small 10 k linear panel potentiometer with a centre click, without a knob RV09AF-40-25K-B10K-0C99"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}
