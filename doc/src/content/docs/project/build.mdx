@@ -19,9 +19,9 @@ A wrong −5 V supply can destroy U1, and the module cannot protect it. So check
 
 ## 1. Core board: test the supplies with U1 missing
 
-The assembly house can place the surface-mount parts on the rear, except U1.
+JLCPCB is to solder everything on this board except U1.
 
-1. Check the key slot of P3 against the marks `PIN 1 -12 V` and `RED STRIPE`. Then fit P3 on the rear and solder it from the front.
+1. Check the key slot of P3 against the marks `PIN 1 -12 V` and `RED STRIPE`.
 2. Measure from `VCC`, `VEE`, `-5V` and `+5V` to `GND` with a meter. None may be a short circuit.
 3. Connect a bench supply to P3, with ±12 V and a limit of 60 mA per rail. Leave the control board off.
 4. Measure the probe pads:
@@ -45,15 +45,14 @@ Without U1 each rail must take less than 35 mA. A higher current means a fault. 
 
 Without the control board the pitch is far below the audio range, so set a slow time base.
 
-## 3. Control board: spacers and plugs before the panel
+## 3. Control board: spacers before the panel
 
 The panel later covers the screws of the spacers and the joints of the plugs.
 
-1. Solder R1 to R5 on the rear.
-2. Fit the plugs P1 and P2 on the rear and solder them from the front.
-3. Screw the four 11 mm spacers to the rear, with M3 × 6 mm screws from the front.
-4. Push the sockets P1 and P2 onto the plugs. Lay the core board over them, fasten it to the spacers and solder the sockets from its rear. This lines both connectors up. Then take the core board off again.
-5. Follow [the panel steps of the control board](/docs/project/control/#solder-the-plugs-before-the-panel-goes-on) from step 3: panel parts, shim at the octave switch, panel, nuts, then solder.
+1. Look at all joints, those of the plugs on the front first.
+2. Screw the four 11 mm spacers to the rear, with M3 × 6 mm screws from the front.
+3. Push the core board on once, without force. Both connectors must line up and the board must reach the spacers. Then take it off again.
+4. Follow [the panel steps of the control board](/docs/project/control/#the-parts-are-soldered-before-the-panel-goes-on) from step 3: rings, panel, washers and nuts.
 
 ## 4. Stack the boards
 

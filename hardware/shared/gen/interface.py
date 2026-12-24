@@ -20,12 +20,12 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 
 OUT = HERE.parent / 'interface.json'
-REVISION = 'i4'
+REVISION = 'i5'
 
 # Panel: Doepfer A-100 construction details, https://doepfer.de/a100_man/a100m_e.htm
 HP, HP_PITCH = 8, 5.08
 PANEL_W, PANEL_H = 40.30, 128.50
-PANEL_T = 2.0               # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+PANEL_T = 1.5               # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX_L, FIX_D = 10.28, 3.2   # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX = {'H1': (round(PANEL_W - 6.045, 3), 3.0), 'H2': (6.045, 125.5)}     # top right and bottom left; logo and name use the other two corners
 
@@ -34,8 +34,8 @@ BOARD_W, BOARD_H, BOARD_T = 40.0, 109.8, 1.6
 BOARD_X = (round((PANEL_W - BOARD_W) / 2, 3), round((PANEL_W + BOARD_W) / 2, 3))
 BOARD_Y = (round((PANEL_H - BOARD_H) / 2, 3), round((PANEL_H + BOARD_H) / 2, 3))
 
-# Depths behind the panel. The jack body seats the control board; plug insulator plus socket body set the gap.
-CONTROL_FRONT = G.P['jack']['body_depth']
+# Depths behind the panel. The step of the jacks seats the control board; plug insulator plus socket body set the gap.
+CONTROL_FRONT = G.FRONT_Z
 GAP = G.P['socket']['body_depth'] + G.P['plug']['insulator']
 CORE_FRONT = CONTROL_FRONT + BOARD_T + GAP
 CORE_REAR = CORE_FRONT + BOARD_T

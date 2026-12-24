@@ -128,8 +128,8 @@ def check(d: dict) -> tuple[list[str], list[tuple[str, str, str]]]:
     # Depth
     deepest = max(f['z'][1] for f in rear if f['name'] == 'insulator')
     socket = next(f['z'][1] for f in rear if f['name'] == 'idc-socket')
-    need('depth to the power header', deepest, 32.2, False)
-    need('depth to the mated cable socket', socket, 41.4, False)
+    need('depth to the power header', deepest, 33.2, False)
+    need('depth to the mated cable socket', socket, 42.4, False)
     need('depth with the bend of the cable, trial', next(f['z'][1] for f in rear if f['name'] == 'cable-bend'), 55.0, False)
     if I.DEPTH_HEADER != deepest or abs(I.DEPTH_CABLE - socket) > 1e-6:
         issues.append('depth: differs from the interface')

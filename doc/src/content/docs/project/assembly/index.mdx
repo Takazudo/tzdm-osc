@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## Both real boards fit together
 
-The check reads the three committed board files. All 166 parts, the spacers and the mated cable have room, with the 2.0 mm panel. **Nothing has been fitted by hand:** several sizes are trial values.
+The check reads the three committed board files. All 166 parts, the spacers and the mated cable have room, with the 1.5 mm panel. **Nothing has been fitted by hand:** several sizes are trial values.
 
 <iframe src="/viewer/tzdm-osc-assembly/" title="Interactive 3D viewer of the oscillator" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
@@ -22,29 +22,29 @@ The check reads the three committed board files. All 166 parts, the spacers and 
 
 The [list of measured values](https://github.com/Takazudo/tzdm-osc/blob/main/hardware/assembly/fit-report.md) has the limits. The [net of every connector pin](/docs/architecture/#nothing-that-sets-the-frequency-directly-crosses-a-connector) is on the architecture page.
 
-## The stack is 41 mm deep with a power cable
+## The stack is 42 mm deep with a power cable
 
 Millimetres behind the rear face of the panel.
 
 | Level | Z |
 | --- | --- |
-| Control board, front face | 9.0 |
-| Control board, rear face | 10.6 |
-| Core board, front face | 21.6 |
-| Core board, rear face | 23.2 |
-| Power header, top | 32.1 |
-| Mated power cable, estimated | 41.3 |
-| With a trial bend of the cable | 51.3 |
+| Control board, front face | 10.0 |
+| Control board, rear face | 11.6 |
+| Core board, front face | 22.6 |
+| Core board, rear face | 24.2 |
+| Power header, top | 33.1 |
+| Mated power cable, estimated | 42.3 |
+| With a trial bend of the cable | 52.3 |
 
 Four M3 spacers, 11 mm long, hold the boards together at (4.9, 36.3), (35.4, 36.3), (4.9, 86.2) and (35.4, 86.2). The connectors P1 and P2 must not carry the load alone. The screws at the front of the spacers sit under the panel, so fit them first: see the [build order](/docs/project/build/).
 
-## The octave switch needs a shim and a slot in the panel
+## The octave switch and the toggles need a printed ring
 
 | Part | Finding from the drawings |
 | --- | --- |
-| Octave switch | Its body is 7.5 mm deep, so 1.5 mm stay open to the panel. Fill the gap with a shim or washers, or the nut pulls on the solder joints. Its locating key reaches 0.9 mm into the panel and needs a slot |
-| Toggles | Body 8.64 mm, 0.36 mm of air to the panel |
-| Pots | Body 8.0 mm, small pots 8.2 mm: 0.8 mm of air or more. They have no bushing and hang on the board alone |
-| Jacks | They sit on the panel and set the 9.0 mm spacing |
+| Octave switch | Its body is 7.5 mm deep, so 2.5 mm stay open to the panel. Fill the gap with a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints), or the nut pulls on the solder joints. Its locating key ends 0.1 mm behind the panel; the slot gives it room when the switch stands a little high. The key no longer stops the switch from turning, so hold its body while you tighten the nut |
+| Toggles | Body 8.64 mm, 1.36 mm of air to the panel: a printed ring of 1.4 mm |
+| Pots | Body 8.0 mm, small pots 8.2 mm: 1.8 mm of air or more. They have no bushing and hang on the board alone |
+| Jacks | The panel lies on the step in front of their bodies, 9.0 + 1.0 mm above the board, and that sets the 10.0 mm spacing |
 
-The parts stand 11.5 mm (OCT), 14.0 mm (pots), 12.6 mm (toggles) and 3.5 mm (jack thread) in front of it.
+The parts stand 11.0 mm (OCT), 13.5 mm (pots), 12.1 mm (toggles) and 3.0 mm (jack thread) in front of it.

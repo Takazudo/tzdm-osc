@@ -1,5 +1,5 @@
 {
-  "revision": "i4",
+  "revision": "i5",
   "generated_by": "hardware/shared/gen/interface.py",
   "units": "mm",
   "frame": "front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel",
@@ -8,7 +8,7 @@
     "hp": 8,
     "width": 40.3,
     "height": 128.5,
-    "thickness": 2.0,
+    "thickness": 1.5,
     "material": "black anodised aluminium, white print",
     "fixing_slots": {
       "H1": [
@@ -37,12 +37,12 @@
     "thickness": 1.6
   },
   "depth": {
-    "control_front": 9.0,
+    "control_front": 10.0,
     "gap_between_boards": 11.0,
-    "core_front": 21.6,
-    "core_rear": 23.2,
-    "power_header_top": 32.1,
-    "mated_cable_top": 41.3
+    "core_front": 22.6,
+    "core_rear": 24.2,
+    "power_header_top": 33.1,
+    "mated_cable_top": 42.3
   },
   "panel_parts": {
     "SW1": {

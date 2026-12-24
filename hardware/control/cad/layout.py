@@ -19,8 +19,8 @@ REVISION = 'r1'
 POUR_INSET = 0.4
 KEEP_OUT = I.SPACER_KEEP_OUT        # no track or via under a spacer or its screw head
 
-# Panel bores, on the axes of the parts. The board can float by the jack clearance (0.3) until the nuts are tight.
-BORE_D = {'jack': 6.6, 'octave': 9.6, 'toggle': 5.4, 'pot': 6.8, 'small': 7.0}
+# Panel bores, on the axes of the parts. The board can float by the jack clearance (0.5) until the nuts are tight. Washers hide the jack, octave and toggle holes.
+BORE_D = {'jack': 7.0, 'octave': 10.0, 'toggle': 5.8, 'pot': 6.8, 'small': 7.0}
 # Slot for the locating key of the octave switch: 3.0 x 0.8, at the lower side of its body.
 _key = G.P['octave']
 KEY_SLOT = (I.PANEL_PARTS['SW1'][0], round(I.PANEL_PARTS['SW1'][1] + _key['axis_to_bottom'] - _key['key_t'] / 2, 3), 3.8, 1.6)

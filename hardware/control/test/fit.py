@@ -35,7 +35,7 @@ PANEL_T_TOL = 0.10          # relative
 NUT_TOL = 0.10
 WEB_MIN = 1.0               # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5          # trial panel material between a screw slot and the panel side
-SPARE_THREAD_MIN = 0.5      # trial thread left in front of the nut
+SPARE_THREAD_MIN = {'jack': 0.3, 'octave': 0.0, 'toggle': 0.3}     # trial: the whole nut is on the thread; the octave nut may end level with it
 SOLDER_GAP = 0.5            # trial room between a small part and a hand-soldered pad
 PLUG_D, PLUG_D_WIDE, PLUG_ALLOW = 8.0, 10.0, 0.6    # trial plug barrels, only the first is a limit; allowance as for tzdm-ao
 KNOBS, FINGER = (10.0, 12.0), 4.0                   # trial knob diameters; trial room for a finger beside the larger knob
@@ -202,6 +202,11 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     for kind in thread:
         row(f'{NAMES.get(kind, kind)} {"shaft" if kind in NAMES else "thread"} in its panel hole, radial', min((dia[r] - thread[kind]) / 2 - off[r] for r in KIND if KIND[r] == kind),
             (BORE_TOL + THREAD_TOL[kind]) / 2 + AXIS_ERR, f'hole 0.10 and part {THREAD_TOL[kind]:.2f} on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(G.P['jack']['step_w'], G.P['jack']['step_l']) / 2 - max(dia[r] for r in JACKS) / 2,
+        (min(dia[r] for r in JACKS) - thread['jack'] + BORE_TOL) / 2 + BODY_TOL['jack'] + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
+    for kind in ('jack', 'octave', 'toggle'):
+        half = max(dia[r] for r in KIND if KIND[r] == kind) / 2
+        row(f'{kind} washer beyond the edge of its panel hole', G.P[kind]['washer_d'] / 2 - half, half - thread[kind] / 2 + BORE_TOL / 2 + 0.1, 'part at the side of its hole, hole 0.10, trial 0.1')
     slot = holes['K_SW1']
     sl, sw = slot['holes'][0]
     key = next(f for f in G.features(spec.SWITCH_FP) if f['name'] == 'key')
@@ -219,14 +224,14 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel material between holes', min(G.clearance(a, b) for a, b in pairs(every)), WEB_MIN, 'trial 1.0')
 
     # Heights
-    front = G.P['jack']['body_depth']
+    front = G.FRONT_Z
     for kind, reach in (('octave', G.P['octave']['body_depth']), ('toggle', G.P['toggle']['body_depth']), ('pot', G.P['pot']['housing_depth'] + G.P['pot']['front_feature']),
                         ('small', G.P['small']['collar_h'])):
         row(f'{NAMES.get(kind, kind)} body behind the panel', front - reach, BODY_TOL[kind], f'body {BODY_TOL[kind]}')
     for t in (INTERFACE['panel']['thickness'],):
         for kind in ('jack', 'octave', 'toggle'):
-            row(f'{kind} thread left in front of the nut, {t} panel', thread_left(kind, t), 0.15 + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN,
-                'part 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            row(f'{kind} thread left in front of the nut, {t} panel', thread_left(kind, t), 0.15 + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN[kind],
+                f'part 0.15, panel 10 %, nut 0.10, trial {SPARE_THREAD_MIN[kind]} left')
 
     # Hands, knobs, tools and plugs
     knobs = [r for r in KIND if KIND[r] in NAMES]
@@ -262,7 +267,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
 def thread_left(kind: str, panel_t: float) -> float:
     p = G.P[kind]
-    behind = G.P['jack']['body_depth'] - p['body_depth']
+    behind = G.FRONT_Z - p['body_depth']
     return p['bushing_h'] - behind - panel_t - p['washer_h'] - p['nut_h']
 
 
@@ -283,7 +288,7 @@ def reported(d: dict) -> list[str]:
     top = {'OCT shaft': G.P['octave']['body_depth'] + G.P['octave']['shaft_l'], 'pot shafts': G.P['pot']['shaft_l'],
            'toggle levers': G.P['toggle']['body_depth'] + G.P['toggle']['bushing_h'] + G.P['toggle']['lever_h'], 'jack threads': G.P['jack']['body_depth'] + G.P['jack']['bushing_h']}
     total = {n: sum(math.dist(a, b) for net, _, _, a, b in d['tracks'] if net == n) for n in (*QUIET_LENGTH, 'TUNE_W', 'FINE_W')}
-    return [*(f'in front of a {t} panel: ' + ', '.join(f'{k} {v - G.P["jack"]["body_depth"] - t:.1f}' for k, v in top.items()) for t in (INTERFACE['panel']['thickness'],)),
+    return [*(f'in front of a {t} panel: ' + ', '.join(f'{k} {v - G.FRONT_Z - t:.1f}' for k, v in top.items()) for t in (INTERFACE['panel']['thickness'],)),
             f'10 mm plugs: {pitch - PLUG_D_WIDE:.2f} between plugs in a row',
             'track lengths: ' + ', '.join(f'{k} {v:.1f}' for k, v in total.items())]
 
@@ -334,6 +339,8 @@ MUTATIONS = {
     'a resistor in a solder joint': ('stack: control board', lambda d: _part(d, 'R1', x=5.0, y=102.0)),
     'a shifted panel hole': ('panel hole centre', lambda d: _hole(d, 'B_J6', x=15.15)),
     'a small jack hole': ('jack thread in its', lambda d: _hole(d, 'B_J6', 6.3)),
+    'a wide jack hole': ('jack step beyond', lambda d: _hole(d, 'B_J6', 9.0)),
+    'a toggle hole wider than its washer': ('toggle washer beyond', lambda d: _hole(d, 'B_SW2', 6.8)),
     'a small octave hole': ('octave thread in its', lambda d: _hole(d, 'B_SW1', 9.2)),
     'a toggle hole with the drawing size': ('toggle thread in its', lambda d: _hole(d, 'B_SW2', 4.95)),
     'a small potentiometer hole': ('pot shaft in its', lambda d: _hole(d, 'B_RV1', 6.2)),
