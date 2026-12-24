@@ -54,7 +54,7 @@ The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/a
 
 It is the larger size of the knob on the other pots: [Jtung QL15125ZW, 15 × 12.5 mm](https://www.alibaba.com/product-detail/OD-15mm-Solid-Aluminum-Guitar-Knob_1601574732842.html), black aluminium with a white line, option `4.5x6mm D shaft with pointer`. TUNE takes the 10 mm one, [LS10125ZW](https://www.alibaba.com/product-detail/10-12-5mm-Black-aluminum-straight_1601447861635.html). The line must point away from the flat of the shaft, and the listing does not say so: [text for the order](https://tzdm.zudolab.dev/docs/project/hand-parts/#these-parts-come-from-another-shop-ask-jtung-before-the-knobs-are-ordered).
 
-In the maker's drawing the flat of the switch shaft is at the bottom in the first position. The line of the knob then points up at −2 and moves 30° clockwise per octave, to +3 at 150°. The numbers on the panel stand at these angles. The knob covers the nut, but the 14 mm washer shows a little below it: the bushing keeps the knob at least 3.0 mm above the panel. It stands that low when its hole takes 8 mm of the shaft or more.
+In the maker's drawing the flat of the switch shaft is at the bottom in the first position. The line of the knob then points up at −2 and moves 30° clockwise per octave, to +3 at 150°. The numbers on the panel stand at these angles. The knob covers the nut and the hole, and the outer end of the key slot shows a little below it. The bushing keeps the knob at least 3.0 mm above the panel. It stands that low when its hole takes 8 mm of the shaft or more.
 
 ## The controls stand at different heights
 
@@ -64,7 +64,7 @@ In the maker's drawing the flat of the switch shaft is at the bottom in the firs
 | Pot shafts | 13.5 mm |
 | Toggle levers | 12.1 mm |
 | Jack threads | 3.0 mm |
-| Thread left after the nut: jack, OCT, toggle | 0.7, 0.5, 1.1 mm |
+| Thread left after the nut: jack, OCT, toggle | 0.7, 1.0, 1.1 mm |
 
 The jacks get the [washer of 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The holes are about 1 mm wider than the threads, because JLCPCB solders the parts before a panel is there; the washers hide them. The nut of the jacks is a trial size. The toggles have a 10-48 thread, and the maker's drawing gives their nut (7.00 mm across flats, 1.19 mm thick) and lock washer (0.46 mm).
 
@@ -108,7 +108,7 @@ JLCPCB is to solder everything on this board: the resistors, the plugs and the p
 1. Look at the joints on the front. The panel covers those of the plugs later. Repair a bad one now.
 2. Screw on the four spacers. The panel covers their screws too.
 3. Lay a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) of 2.5 mm around the bushing of SW1 and rings of 1.4 mm around those of SW2 and SW3.
-4. Fit the panel without force. Put the washers on, with its own 14 mm washer at SW1, and turn all nuts on by hand.
+4. Fit the panel without force. Put the washers on the jacks and toggles, and turn all nuts on by hand. **Leave out the 14 mm washer of SW1**, so that its nut gets more thread.
 5. Move the panel until every part stands free in its hole. Then tighten the nuts. Hold the body of SW1 while you do that.
 
 If a part has to be soldered by hand after all, fit the panel first and solder it last. Turn FINE, FM and PWM to their click for that. Solder the small pots only once, for 3 seconds at 350 °C or less.
@@ -126,7 +126,7 @@ The [build page](/docs/project/build/) has the order for the whole module.
 | Collisions | None on the board, against the spacers or against the core board |
 | Jack to jack | 1.10 mm between bodies, 0.60 mm left after tolerances |
 | Toggle bushing in its hole | 0.485 mm on each side, 0.210 mm left after tolerances |
-| OCT thread left in front of its nut | 0.5 mm, 0.10 mm after tolerances |
+| OCT thread left in front of its nut | 0.5 mm, 0.10 mm after tolerances. The check and the 3D model still count the 14 mm washer. Without it there is 0.5 mm more |
 | Ladder resistors to a hand-soldered pin | 0.97 mm or more |
 | Pitch, octave, TUNE and FINE tracks | 8.6 mm or more from the saw, pulse and sync tracks |
 | Knobs: 12 mm trial size for TUNE, 15 mm at OCT, 6 mm small shafts | 6.7 mm or more between them, 8.1 mm to a tilted toggle lever |
