@@ -1,5 +1,5 @@
 {
-  "revision": "i2",
+  "revision": "i3",
   "generated_by": "hardware/shared/gen/interface.py",
   "units": "mm",
   "frame": "front view, X right, Y down, origin at the top left corner of the panel; Z is the distance behind the rear face of the panel",
@@ -12,16 +12,16 @@
     "material": "black anodised aluminium, white print",
     "fixing_slots": {
       "H1": [
-        36.795,
+        34.255,
         3.0
       ],
       "H2": [
-        3.505,
+        6.045,
         125.5
       ]
     },
     "fixing_slot_size": [
-      5.7,
+      10.28,
       3.2
     ]
   },
@@ -70,10 +70,10 @@
       "x": 7.75,
       "y": 47.0,
       "rotation": 0,
-      "MPN": "PTV09A-4025F-B103",
-      "Manufacturer": "Bourns",
-      "LCSC": "C7262626",
-      "footprint": "PTV09A-4020F"
+      "MPN": "RV09AF-40-25K-B10K",
+      "Manufacturer": "Alpha",
+      "LCSC": "",
+      "footprint": "Potentiometer_Alpha_RV09AF-40"
     },
     "SW2": {
       "function": "RANGE",
@@ -90,20 +90,20 @@
       "x": 32.55,
       "y": 47.0,
       "rotation": 0,
-      "MPN": "PTV09A-4025F-B103",
-      "Manufacturer": "Bourns",
-      "LCSC": "C7262626",
-      "footprint": "PTV09A-4020F"
+      "MPN": "RV09AF-40-25K-B10K",
+      "Manufacturer": "Alpha",
+      "LCSC": "",
+      "footprint": "Potentiometer_Alpha_RV09AF-40"
     },
     "RV4": {
       "function": "PW",
       "x": 7.75,
       "y": 67.0,
       "rotation": 0,
-      "MPN": "PTV09A-4025F-B103",
-      "Manufacturer": "Bourns",
-      "LCSC": "C7262626",
-      "footprint": "PTV09A-4020F"
+      "MPN": "RV09AF-40-25K-B10K",
+      "Manufacturer": "Alpha",
+      "LCSC": "",
+      "footprint": "Potentiometer_Alpha_RV09AF-40"
     },
     "SW3": {
       "function": "SYNC",
@@ -120,10 +120,10 @@
       "x": 32.55,
       "y": 67.0,
       "rotation": 0,
-      "MPN": "PTV09A-4025F-B103",
-      "Manufacturer": "Bourns",
-      "LCSC": "C7262626",
-      "footprint": "PTV09A-4020F"
+      "MPN": "RV09AF-40-25K-B10K",
+      "Manufacturer": "Alpha",
+      "LCSC": "",
+      "footprint": "Potentiometer_Alpha_RV09AF-40"
     },
     "J1": {
       "function": "1V/OCT",

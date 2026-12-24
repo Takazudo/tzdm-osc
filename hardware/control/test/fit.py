@@ -29,8 +29,8 @@ from core import child, children, parse  # noqa: E402
 ORIGIN = 100.0              # board_tools.ORIGIN, which needs pcbnew to import
 AXIS_ERR = 0.10             # placement error of a part, as used for tzdm-ao
 BORE_TOL = 0.10             # diameter of a panel hole
-THREAD_TOL = {'jack': 0.15, 'octave': 0.10, 'toggle': 0.25, 'pot': 0.0}     # title blocks; the octave drawing prints none, trial
-BODY_TOL = {'jack': 0.15, 'octave': 0.2, 'toggle': 0.25, 'pot': 0.2}        # 0.2 is a trial value where no tolerance is printed
+THREAD_TOL = {'jack': 0.15, 'octave': 0.10, 'toggle': 0.25, 'pot': 0.0, 'small': 0.0}     # title blocks; the octave drawing prints none, trial
+BODY_TOL = {'jack': 0.15, 'octave': 0.2, 'toggle': 0.25, 'pot': 0.2, 'small': 0.2}        # 0.2 is a trial value where no tolerance is printed
 PANEL_T_TOL = 0.10          # relative
 NUT_TOL = 0.10
 WEB_MIN = 1.0               # trial panel material beside a hole
@@ -41,6 +41,7 @@ PLUG_D, PLUG_D_WIDE, PLUG_ALLOW = 8.0, 10.0, 0.6    # trial plug barrels, only t
 KNOBS, FINGER = (10.0, 12.0), 4.0                   # trial knob diameters; trial room for a finger beside the larger knob
 LEVER_SWING = math.tan(math.radians(15)) * G.P['toggle']['lever_h']     # trial angle, the drawing prints none
 NUT_TOOL_WALL = 1.0         # trial wall of a nut driver
+NAMES = {'pot': 'pot', 'small': 'small pot'}
 QUIET = {'PITCH_IN', 'OCT_SEL', 'TUNE_W', 'FINE_W'}
 NOISY = {'SAW', 'PUL', 'SYNC_IN', 'SYNC_GATE', 'SOFT_DRV', 'HARD_DRV'}
 QUIET_GAP = 2.0             # trial distance of quiet from noisy tracks, on any layer
@@ -196,9 +197,10 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     dia = {r: h['holes'][0][0] for r, h in bores.items()}
     off = {r: math.dist((h['x'], h['y']), (parts[r]['x'], parts[r]['y'])) for r, h in bores.items()}
     row('panel hole centre to part axis (0.01 limit)', 0.01 - max(off.values()), 0.0, 'none')
-    thread = {'jack': G.P['jack']['thread_d'], 'octave': G.P['octave']['bushing_d'], 'toggle': G.P['toggle']['bushing_d'], 'pot': G.P['pot']['shaft_d']}
+    thread = {'jack': G.P['jack']['thread_d'], 'octave': G.P['octave']['bushing_d'], 'toggle': G.P['toggle']['bushing_d'], 'pot': G.P['pot']['shaft_d'],
+              'small': G.P['small']['shaft_d']}
     for kind in thread:
-        row(f'{kind} {"shaft" if kind == "pot" else "thread"} in its panel hole, radial', min((dia[r] - thread[kind]) / 2 - off[r] for r in KIND if KIND[r] == kind),
+        row(f'{NAMES.get(kind, kind)} {"shaft" if kind in NAMES else "thread"} in its panel hole, radial', min((dia[r] - thread[kind]) / 2 - off[r] for r in KIND if KIND[r] == kind),
             (BORE_TOL + THREAD_TOL[kind]) / 2 + AXIS_ERR, f'hole 0.10 and part {THREAD_TOL[kind]:.2f} on diameter, position 0.10')
     slot = holes['K_SW1']
     sl, sw = slot['holes'][0]
@@ -218,30 +220,31 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     # Heights
     front = G.P['jack']['body_depth']
-    for kind, reach in (('octave', G.P['octave']['body_depth']), ('toggle', G.P['toggle']['body_depth']), ('pot', G.P['pot']['housing_depth'] + G.P['pot']['front_feature'])):
-        row(f'{kind} body behind the panel', front - reach, BODY_TOL[kind], f'body {BODY_TOL[kind]}')
+    for kind, reach in (('octave', G.P['octave']['body_depth']), ('toggle', G.P['toggle']['body_depth']), ('pot', G.P['pot']['housing_depth'] + G.P['pot']['front_feature']),
+                        ('small', G.P['small']['collar_h'])):
+        row(f'{NAMES.get(kind, kind)} body behind the panel', front - reach, BODY_TOL[kind], f'body {BODY_TOL[kind]}')
     for t in (INTERFACE['panel']['thickness'],):
         for kind in ('jack', 'octave', 'toggle'):
             row(f'{kind} thread left in front of the nut, {t} panel', thread_left(kind, t), 0.15 + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN,
                 'part 0.15, panel 10 %, nut 0.10, trial 0.5 left')
 
     # Hands, knobs, tools and plugs
-    knobs = [r for r in KIND if KIND[r] == 'pot']
-    big = max(KNOBS)
-    knob = {r: circle(r, big) for r in knobs} | {'SW1': circle('SW1', G.P['octave']['knob_d'])}
-    row('knob to knob, 12 mm and 16 mm at OCT', min(G.clearance(knob[a], knob[b]) for a, b in pairs(list(knob))), FINGER, 'trial 4.0 for a finger')
+    knobs = [r for r in KIND if KIND[r] in NAMES]
+    big = {'pot': max(KNOBS), 'small': G.P['small']['knob_d']}
+    knob = {r: circle(r, big[KIND[r]]) for r in knobs} | {'SW1': circle('SW1', G.P['octave']['knob_d'])}
+    row('knob to knob, 12 mm, 6 mm for small pots and 15 mm at OCT', min(G.clearance(knob[a], knob[b]) for a, b in pairs(list(knob))), FINGER, 'trial 4.0 for a finger')
     lever = {}
     for r in KIND:
         if KIND[r] == 'toggle':
             half, s = G.P['toggle']['lever_d'] / 2, LEVER_SWING
             lever[r] = G.place(('rect', -half - s, -half, half + s, half), parts[r]['x'], parts[r]['y'], parts[r]['rot'])
-    row('toggle lever to a 12 mm knob', min(G.clearance(a, b) for a in lever.values() for b in knob.values()), FINGER, 'trial 4.0 for a finger')
+    row('toggle lever to a knob', min(G.clearance(a, b) for a in lever.values() for b in knob.values()), FINGER, 'trial 4.0 for a finger')
     row('knob to a 10 mm plug', min(G.clearance(a, circle(j, PLUG_D_WIDE)) for a in knob.values() for j in JACKS), FINGER, 'trial 4.0 for a finger')
     row('8 mm plug to the next plug', min(G.clearance(circle(a, PLUG_D), circle(b, PLUG_D)) for a, b in pairs(JACKS)), PLUG_ALLOW, 'trial 0.6')
     row('8 mm plug to the panel side', min(inside(circle(j, PLUG_D), d['face']) for j in JACKS), 0.0, 'none')
     heads = [('circle', h['x'], h['y'], 6.0) for r, h in holes.items() if r[0] == 'H']
     row('fixing screw head to a knob or plug', min(G.clearance(a, b) for a in heads for b in [*knob.values(), *(circle(j, PLUG_D_WIDE) for j in JACKS)]), PLUG_ALLOW, 'trial 0.6')
-    tool = {r: circle(r, G.P[KIND[r]]['nut_d'] + 2 * NUT_TOOL_WALL) for r in KIND if KIND[r] != 'pot'}
+    tool = {r: circle(r, G.P[KIND[r]]['nut_d'] + 2 * NUT_TOOL_WALL) for r in KIND if KIND[r] not in NAMES}
     stands = {r: circle(r, G.P[KIND[r]].get('nut_d', G.P['pot']['shaft_d'])) for r in KIND}
     row('nut driver to the next nut or shaft', min(G.clearance(t, s) for r, t in tool.items() for q, s in stands.items() if q != r), 0.2, 'trial 0.2; driver wall 1.0')
 

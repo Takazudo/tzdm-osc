@@ -19,7 +19,7 @@ def _part(ref: str) -> A.Part:
         return A.Part(ref, x=x, y=y, bore=bore, **SWITCHES[ref])
     if ref in L.I.spec.JACKS:
         return A.Part(ref, 'out' if ref in OUTPUTS else 'in', x, y, NAMES[ref], bore, size=2.1)
-    return A.Part(ref, 'knob', x, y, NAMES[ref], bore, bipolar=True)
+    return A.Part(ref, 'trimmer' if ref in L.I.spec.SMALL_POTS else 'knob', x, y, NAMES[ref], bore, bipolar=True)
 
 
 PANEL = A.Panel(

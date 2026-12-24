@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --ao PATH --osc PATH           # rebuild from checkouts of the two source repositories
-    python3 library.py --check [--ao PATH --osc PATH]  # committed files match the receipt, and a rebuild when paths are given
+    python3 library.py --sources DIR           # rebuild from checkouts of the source repositories below DIR
+    python3 library.py --check [--sources DIR]  # committed files match the receipt, and a rebuild when checkouts are given
 
-Symbols and footprints are copies from tzdm-ao and zudo-osc-hole-field with the library name changed: pads and drills are
+Symbols and footprints are copies from tzdm-ao, zudo-osc-hole-field, tzdm-central and tzdm-scopes with the library name changed: pads and drills are
 untouched. Connector footprints, their symbols, the fuse and the -5 V regulator symbol are drawn here from the drawings that the
 owner bundles cite. The models of the panel parts and connectors come from model_geometry.py and four package meshes from package_meshes.py.
 """
@@ -28,10 +28,16 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'ao': ('https://github.com/Takazudo/tzdm-ao', 'ba6106f16a77505a587bb8daa672a2745f8407d5'),
-           'osc': ('https://github.com/Takazudo/zudo-osc-hole-field', 'f0d2a768dd39ee04a81b7d758b6b84bf25c6390f')}
-NICKNAME = {'ao': 'tzdm-ao', 'osc': 'zudo-osc-hole-field'}
-SYMBOL_FILE = {'ao': 'hardware/shared/lib/tzdm-ao.kicad_sym', 'osc': 'symbols/zudo-osc-hole-field.kicad_sym'}
-FOLDER = {'ao': 'hardware/shared/lib/tzdm-ao', 'osc': 'footprints/kicad/zudo-osc-hole-field'}
+           'osc': ('https://github.com/Takazudo/zudo-osc-hole-field', 'f0d2a768dd39ee04a81b7d758b6b84bf25c6390f'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
+           'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e')}
+NICKNAME = {'ao': 'tzdm-ao', 'osc': 'zudo-osc-hole-field', 'central': 'tzdm-central', 'scopes': 'tzdm-scopes'}
+SYMBOL_FILE = {'ao': 'hardware/shared/lib/tzdm-ao.kicad_sym', 'osc': 'symbols/zudo-osc-hole-field.kicad_sym',
+               'scopes': 'hardware/shared/lib/tzdm-scopes.kicad_sym'}
+FOLDER = {'ao': 'hardware/shared/lib/tzdm-ao', 'osc': 'footprints/kicad/zudo-osc-hole-field',
+          'scopes': 'hardware/shared/lib/tzdm-scopes'}
+FROM_ELSEWHERE = {spec.POT_FP: ('central', f'catalog/footprints/{spec.POT_FP}.kicad_mod'),
+                  spec.SMALL_FP: ('scopes', f'hardware/shared/lib/tzdm-scopes.pretty/{spec.SMALL_FP}.kicad_mod')}
 MESH_FOLDER = 'hardware/shared/models/kicad-packages'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license/'
@@ -39,7 +45,7 @@ MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license
 # symbol here: (repository, name there)
 COPIED = {**{n: ('ao', n) for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'REF5050AIDGKR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even',
                                     'R', 'C', 'PWR_FLAG')},
-          'PTV09A': ('ao', 'PTV09A-4025F-B103'), 'SRBV160803': ('osc', 'SRBV160803'), 'Toggle_SPDT': ('osc', '2MS3T1B1M2QES'),
+          'PTV09A': ('ao', 'PTV09A-4025F-B103'), 'RV09AF': ('scopes', 'RV09AF'), 'SRBV160803': ('osc', 'SRBV160803'), 'Toggle_SPDT': ('osc', '2MS3T1B1M2QES'),
           'TC33X': ('osc', 'TC33X-2-102E'), 'AS3340AD': ('osc', 'AS3340D'), 'TMUX6112PWR': ('osc', 'TMUX6112PWR'),
           'BCM847BS': ('osc', 'BCM847BS_115'), 'BAT54S': ('osc', 'BAT54S_215')}
 OWN_FP = (*spec.PLUG_FP.values(), *spec.SOCKET_FP.values(), spec.POWER_FP, spec.HOLE_FP)
@@ -179,16 +185,16 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
         return set(subprocess.run(['git', '-C', str(paths[repo]), 'ls-tree', '-r', '--name-only', SOURCES[repo][1], f'{FOLDER[repo]}.3dshapes'],
                                   check=True, capture_output=True, text=True).stdout.split())
     out, origin = {}, {}
-    models = {r: listing(r) for r in SOURCES}
-    texts = {r: show(r, SYMBOL_FILE[r]).decode() for r in SOURCES}
+    models = {r: listing(r) for r in FOLDER}
+    texts = {r: show(r, SYMBOL_FILE[r]).decode() for r in SYMBOL_FILE}
     symbols = []
     for name, (repo, there) in COPIED.items():
         text = block(texts[repo], f'(symbol "{there}"').replace(NICKNAME[repo], spec.LIB)
         symbols.append(re.sub(r'\(symbol "' + re.escape(there), lambda m: f'(symbol "{name}', text))
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_osc_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols + own_symbols()) + '\n)\n').encode()
-    origin[SYM] = {'from': 'symbols of both source repositories and symbols drawn by hardware/shared/gen/library.py',
-                   'source_sha256': {SYMBOL_FILE[r]: sha(texts[r].encode()) for r in SOURCES}}
+    origin[SYM] = {'from': 'symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py',
+                   'source_sha256': {SYMBOL_FILE[r]: sha(texts[r].encode()) for r in SYMBOL_FILE}}
     own, own_models = own_footprints(), set(model_geometry.KIND)
     for fp in FOOTPRINTS:
         key = f'{spec.LIB}.pretty/{fp}.kicad_mod'
@@ -196,13 +202,13 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
             out[key], origin[key] = own[fp], {'generated_by': 'hardware/shared/gen/library.py'}
             continue
         repo = 'osc' if fp in OSC_FP else 'ao'
-        path = f'{FOLDER[repo]}.pretty/{fp}.kicad_mod'
+        repo, path = FROM_ELSEWHERE.get(fp) or (repo, f'{FOLDER[repo]}.pretty/{fp}.kicad_mod')
         raw = show(repo, path)
         text, change = raw.replace(NICKNAME[repo].encode(), spec.LIB.encode()), 'library name only'
         if found := MODEL.search(raw):
-            model = f'{FOLDER[repo]}.3dshapes/{Path(found[1].decode()).name}'
+            model = f'{FOLDER.get(repo)}.3dshapes/{Path(found[1].decode()).name}'
             text = MODEL.sub(b'', text)
-            if fp in own_models or model in models[repo]:
+            if fp in own_models or model in models.get(repo, ()):
                 here = shape_file(fp) if fp in own_models else f'{spec.LIB}.3dshapes/{Path(model).name}'
                 text = text.rstrip()[:-1].rstrip() + model_line(here)
                 change = 'library name and model'
@@ -247,23 +253,22 @@ def check() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ao', type=Path)
-    ap.add_argument('--osc', type=Path)
+    ap.add_argument('--sources', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    paths = {'ao': a.ao, 'osc': a.osc}
-    if not a.check and not all(paths.values()):
-        ap.error('--ao PATH and --osc PATH are required to rebuild')
+    paths = {r: a.sources / url.rsplit('/', 1)[1] for r, (url, _) in SOURCES.items()} if a.sources else {}
+    if not a.check and not paths:
+        ap.error('--sources DIR is required to rebuild')
     if not a.check:                 # the connector shapes read their footprints
         for k, v in own_footprints().items():
             (LIBDIR / f'{spec.LIB}.pretty/{k}.kicad_mod').write_bytes(v)
-    files = build(paths) if all(paths.values()) else {}
+    files = build(paths) if paths else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from both sources' if files else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)

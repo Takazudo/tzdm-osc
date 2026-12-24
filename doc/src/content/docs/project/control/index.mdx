@@ -14,7 +14,7 @@ The board behind the panel. It carries every control and jack, the octave ladder
 | Board | 40.0 × 109.8 mm, 2 layers, 1.6 mm, front face 9.0 mm behind the panel |
 | Parts | 23, all passive: 16 panel parts on the front, 5 resistors and 2 plugs on the rear |
 | Copper | Ground poured on both sides, no supply rail |
-| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
+| Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the control board with the octave switch at the top, five pots, two toggles, eight jacks and the two plugs](/img/tzdm-osc-control/layout.svg)
 
@@ -29,12 +29,14 @@ Front view, millimetres from the top left corner of the panel.
 | SW1 OCT | 11.50 | 22.00 | Ø9.6 |
 | Slot for the key of SW1 | 11.50 | 29.60 | 3.8 × 1.6 |
 | RV1 TUNE | 31.75 | 22.00 | Ø6.8 |
-| RV2 FINE, RV3 FM | 7.75, 32.55 | 47.00 | Ø6.8 |
+| RV2 FINE, RV3 FM | 7.75, 32.55 | 47.00 | Ø7.0 |
 | SW2 RANGE | 20.15 | 48.40 | Ø5.4 |
-| RV4 PW, RV5 PWM | 7.75, 32.55 | 67.00 | Ø6.8 |
+| RV4 PW, RV5 PWM | 7.75, 32.55 | 67.00 | Ø7.0 |
 | SW3 SYNC | 20.15 | 68.40 | Ø5.4 |
 | J1 to J4: 1V/OCT, FM, PWM, SYNC | 5.00, 15.10, 25.20, 35.30 | 97.40 | Ø6.6 |
 | J5 to J8: SIN, TRI, SAW, PUL | 5.00, 15.10, 25.20, 35.30 | 112.20 | Ø6.6 |
+
+FINE, FM, PW and PWM are small pots without knobs, because they are set now and then. Their 6 mm shafts have a white line on top. TUNE keeps a knob.
 
 The toggle holes are round. The maker draws a 4.95 mm hole with a flat, but that leaves too little room for position errors across a board with 16 panel parts. The three soldered pins stop the toggle from turning.
 
@@ -45,6 +47,12 @@ The rear of the board names every part, as the panel does on the front.
 <img src="/img/tzdm-osc-control/panel.svg" alt="Front panel of tzdm-osc-control: white lines run round the parts and along the signal path on black metal" width="202" height="642" style={{ "max-width": "100%", height: "auto" }} />
 
 The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-osc/tree/main/hardware/control). **No panel has been made.**
+
+## OCT has a 15 mm knob that points straight up at −2
+
+It is the larger size of the knob on the other pots: [Thonk, black Bastl style with a line, D shaft, 15 × 12.5 mm](https://www.thonk.co.uk/shop/bastl-lrg-black-with-line-d-shaft/). TUNE takes the [10 mm one](https://www.thonk.co.uk/shop/black-lined-d-shaft-bastl-knob/). Buy the regular D shaft, not the reversed one.
+
+In the maker's drawing the flat of the switch shaft is at the bottom in the first position. The line of the knob then points up at −2 and moves 30° clockwise per octave, to +3 at 150°. The numbers on the panel stand at these angles. The knob covers the nut, but the 14 mm washer shows a little below it: the bushing keeps the knob about 3.5 mm above the panel.
 
 ## The controls stand at different heights
 
@@ -96,8 +104,8 @@ The ground of the reference, `REF_RTN`, stays apart from `GND` here. The core bo
 1. Fit R1 to R5 on the rear.
 2. Fit P1 and P2 on the rear and solder them from the **front**. The panel covers these joints later. Screw on the four spacers for the same reason.
 3. Put the panel parts into the board without solder. Put a 1.5 mm shim around the bushing of SW1. It must leave the key free.
-4. Fit the panel and tighten the nuts. The pots have no nut, so hold them flat on the board.
-5. Solder the panel parts from the rear.
+4. Fit the panel and tighten the nuts. The pots have no nut, so press them flat on the board until their lugs snap in.
+5. Solder the panel parts from the rear, the small pots only once and for 3 seconds at 350 °C or less.
 
 The [build page](/docs/project/build/) has the order for the whole module.
 
@@ -108,14 +116,14 @@ The [build page](/docs/project/build/) has the order for the whole module.
 | Design rules with schematic parity | 0 violations, 0 unconnected |
 | Copper traced without net names | Each of the 27 nets is one separate piece, and every open pin is alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
-| Frozen interface | Outlines, all part positions, connector pins, spacers and fixing holes match revision i2 |
+| Frozen interface | Outlines, all part positions, connector pins, spacers and fixing holes match revision i3 |
 | Collisions | None on the board, against the spacers or against the core board |
 | Jack to jack | 1.10 mm between bodies, 0.60 mm left after tolerances |
 | Toggle bushing in its hole | 0.285 mm on each side, 0.010 mm left after tolerances |
 | OCT thread left in front of its nut | 0.05 mm above the trial minimum after tolerances |
 | Ladder resistors to a hand-soldered pin | 0.97 mm or more |
 | Pitch, octave, TUNE and FINE tracks | 8.6 mm or more from the saw, pulse and sync tracks |
-| Knobs, trial sizes 12 mm and 16 mm at OCT | 6.2 mm or more between knobs, 5.1 mm to a tilted toggle lever |
+| Knobs: 12 mm trial size for TUNE, 15 mm at OCT, 6 mm small shafts | 6.7 mm or more between them, 8.1 mm to a tilted toggle lever |
 | Ø8 mm plugs | 2.1 mm apart |
 | Ø10 mm plugs, reported only | 0.1 mm apart |
 
@@ -129,5 +137,7 @@ The checks also reject 36 deliberate faults, such as two exchanged octave positi
 | Shim and key slot of the octave switch | Try one switch in a panel |
 | Which lever position closes which toggle contact. The rear marks `LFO`, `HARD` and `SOFT` name the contacts, not the lever positions | Check one toggle of each type with a meter |
 | Thick plugs: 10 mm barrels almost touch | Measure the cables in use |
+| Lugs of the small pots in their slots, and the direction of the white line | Try one real pot |
+| Direction of the OCT knob, read from two drawings | Try the knob on one switch |
 | Jack nut and washer, knob, plug and screw head sizes | Measure the real parts |
-| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
+| Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |

@@ -147,7 +147,7 @@ def _control(t: Trace) -> None:
         t.need(t.at.get((sw, p)) == g, f'octave switch: mounting leg {p} is on {t.at.get((sw, p))}')
     pots = {}
     for r, k in t.kinds.items():
-        if k == 'pot':
+        if k in ('pot', 'small'):
             pots[t.at.get((r, WIPER))] = (t.at.get((r, CCW)), t.at.get((r, CW)))
             t.need(t.at.get((r, '4')) == t.at.get((r, '5')) == g, f'{r}: mounting tabs are not on GND')
     want = {'TUNE_W': (rtn, ref5), 'FINE_W': (rtn, ref5), 'PW_W': (rtn, ref5), 'FM_W': (g, 'FM_BUF'), 'PWM_W': (g, 'PWM_BUF')}

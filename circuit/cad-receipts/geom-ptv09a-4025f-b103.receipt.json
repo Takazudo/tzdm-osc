@@ -38,7 +38,7 @@
     "derived": true,
     "input_sha256": {
       "src-ptv09a-4025f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
-      "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod": "50674de18085dba78db9d35450f99fb521e3fe0c113d9f4338761a069675b8f1"
+      "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod": "5399a3bb111bc2e0f76b525d67d7a6f914e5d8051e1f911d6c1838644d591dd3"
     },
     "tool": "hardware/shared/gen/model_geometry.py",
     "tool_version": "committed with this receipt",
@@ -95,7 +95,7 @@
       }
     },
     "output_sha256": {
-      "PTV09A-4020F features (canonical JSON)": "2f90b514721c87934966048ca27d64d2224c8ec0ab39e19a1d2cf6f7eaf9c572",
+      "PTV09A-4020F features (canonical JSON)": "7b69fbe45a3b3628e3f07ef035ccfa535a3633901d8a5760159d789a1466cf6a",
       "hardware/shared/lib/tzdm-osc.3dshapes/PTV09A-4020F.wrl": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd"
     }
   },

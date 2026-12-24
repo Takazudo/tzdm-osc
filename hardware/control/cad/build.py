@@ -80,8 +80,7 @@ def draw_panel():
     for ref, (x, y, d) in L.bores().items():
         T.npth(panel, f'B_{ref}', x, y, d, ref)
     A.slot_on(panel, 'K_SW1', *L.KEY_SLOT, 'SW1 key')
-    for ref, (x, y) in I.FIX.items():
-        A.slot_on(panel, ref, x, y, I.FIX_L, I.FIX_D)
+    A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
 
