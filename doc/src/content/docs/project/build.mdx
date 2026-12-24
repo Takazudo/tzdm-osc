@@ -19,9 +19,9 @@ A wrong −5 V supply can destroy U1, and the module cannot protect it. So check
 
 ## 1. Core board: test the supplies with U1 missing
 
-The assembly house can place the surface-mount parts on the rear, except U1.
+JLCPCB is to solder everything on this board except U1.
 
-1. Check the key slot of P3 against the marks `PIN 1 -12 V` and `RED STRIPE`. Then fit P3 on the rear and solder it from the front.
+1. Check the key slot of P3 against the marks `PIN 1 -12 V` and `RED STRIPE`.
 2. Measure from `VCC`, `VEE`, `-5V` and `+5V` to `GND` with a meter. None may be a short circuit.
 3. Connect a bench supply to P3, with ±12 V and a limit of 60 mA per rail. Leave the control board off.
 4. Measure the probe pads:
