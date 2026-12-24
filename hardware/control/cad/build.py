@@ -103,6 +103,7 @@ def export() -> None:
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(PCB, fab / f'{L.NAME}-bom.csv')
     X.placement(PCB, fab / f'{L.NAME}-placement.csv')
+    X.check_placement(PCB, fab / f'{L.NAME}-bom.csv', fab / f'{L.NAME}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.NAME}-assembly.svg', f'{L.NAME} {L.REVISION}, draft for review, physical hold',
                        ['Order: R1 to R5; then P1 and P2, soldered from the front; then the panel parts,',
                         'bolted to the panel first and soldered from the rear. Fill the 1.5 mm at SW1 with a shim.'])

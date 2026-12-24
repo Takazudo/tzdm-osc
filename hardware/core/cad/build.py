@@ -101,6 +101,7 @@ def export() -> None:
     X.gerbers(PCB, fab / 'gerber')
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
+    X.check_placement(PCB, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', f'{L.VARIANT} {L.REVISION}', L.DRAWING_NOTES)
     for name, layer in (('front-copper', L.F), ('inner-1-vcc', L.IN1), ('inner-2-ground', L.IN2), ('rear-copper', L.B)):
         X.layer_svg(PCB, drawings / f'{L.VARIANT}-{name}.svg', f'{layer},Edge.Cuts', mirror=layer == L.B)
