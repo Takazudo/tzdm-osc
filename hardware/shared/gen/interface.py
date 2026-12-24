@@ -20,7 +20,7 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 
 OUT = HERE.parent / 'interface.json'
-REVISION = 'i3'
+REVISION = 'i4'
 
 # Panel: Doepfer A-100 construction details, https://doepfer.de/a100_man/a100m_e.htm
 HP, HP_PITCH = 8, 5.08

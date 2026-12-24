@@ -38,7 +38,7 @@ D, S, T = 'dimensioned', 'scaled', 'trial'      # printed on a drawing; measured
 SOURCES = {
     'src-wqp518ma-drawing': ('Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
                              '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
-    'src-ptv09a-4025f-b103-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
+    'src-ptv09a-4225f-b103-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
                                  '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
     'src-rv09af-40-25k-b10k-ds': ('Alpha specification SP26030017 of 2026-03-03, drawing SLH-214-101: side view, terminal view, P.C.B. mounting hole detail',
                                    '1b92abff3966e1eca59b74ca88a38f006287801496b7870d0437843666a529b3'),
@@ -134,9 +134,9 @@ KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.SMALL_FP: 'small', spec.S
 MODELS = {
     'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
-    'pot': ('geom-ptv09a-4025f-b103', 'rec-ptv09a-4025f-b103', 'Bourns', 'PTV09A-4025F-B103', ['src-ptv09a-4025f-b103-ds'],
+    'pot': ('geom-ptv09a-4225f-b103', 'rec-ptv09a-4225f-b103', 'Bourns', 'PTV09A-4225F-B103', ['src-ptv09a-4225f-b103-ds'],
             ['front plate extent', 'knob fit on the 25 mm shaft']),
-    'small': ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-b10k', 'Alpha', 'RV09AF-40-25K-B10K', ['src-rv09af-40-25k-b10k-ds'],
+    'small': ('geom-rv09af-40-25k', 'rec-rv09af-40-25k-b10k', 'Alpha', 'RV09AF-40-25K-B10K-0085', ['src-rv09af-40-25k-b10k-ds'],
               ['fit of one real part in the drilled holes', 'shaft wobble in the panel hole']),
     'octave': ('geom-srbv160803', 'rec-srbv160803', 'Alps Alpine', 'SRBV160803', ['src-srbv160803-catalogue'],
                ['shim between the body front and the panel', 'locating key in its panel slot', 'nut on the panel']),

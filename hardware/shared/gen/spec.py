@@ -41,8 +41,10 @@ def _trim(value, code, lcsc):
 # kind: (symbol, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
-    'pot': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4025F-B103', 'Bourns', 'C7262626'),
-    'small': ('RV09AF', '10k linear', SMALL_FP, 'RV09AF-40-25K-B10K', 'Alpha', ''),
+    # Click: zero in the middle, so with a centre click: https://tzdm.zudolab.dev/docs/architecture/rules/
+    'pot click': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4225F-B103', 'Bourns', 'C5440403'),
+    'small click': ('RV09AF', '10k linear', SMALL_FP, 'RV09AF-40-25K-B10K-0C99', 'Alpha', ''),
+    'small': ('RV09AF', '10k linear', SMALL_FP, 'RV09AF-40-25K-B10K-0085', 'Alpha', ''),
     'octave': ('SRBV160803', 'SRBV160803', SWITCH_FP, 'SRBV160803', 'Alps Alpine', 'C470374'),
     'toggle2': ('Toggle_SPDT', 'ON-ON', TOGGLE_FP, '2MS1T1B1M2QES-5', 'Dailywell', 'C908280'),
     'toggle3': ('Toggle_SPDT', 'ON-OFF-ON', TOGGLE_FP, '2MS3T1B1M2QES', 'Dailywell', ''),
@@ -171,6 +173,7 @@ INPUTS = ('J1', 'J2', 'J3', 'J4')
 POTS = {'RV1': ('TUNE', REF_RTN, 'TUNE_W', REF5), 'RV2': ('FINE', REF_RTN, 'FINE_W', REF5), 'RV3': ('FM', GND, 'FM_W', 'FM_BUF'),
         'RV4': ('PW', REF_RTN, 'PW_W', REF5), 'RV5': ('PWM', GND, 'PWM_W', 'PWM_BUF')}
 SMALL_POTS = ('RV2', 'RV3', 'RV4', 'RV5')
+CENTRED = ('RV1', 'RV2', 'RV3', 'RV5')                      # zero in the middle: centre click, and - and + on the panel
 TAPS = (REF_RTN, 'TAP1', 'TAP2', 'TAP3', 'TAP4', REF5)      # 0 to 5 V, one volt per octave, 2 V is octave 0
 
 
@@ -184,7 +187,7 @@ def _panel() -> Sheet:
     b.add('toggle2', {'1': None, '2': 'RANGE_CTL', '3': REF5}, 'RANGE, LFO when 2-3 is closed', 'SW2')
     b.add('toggle3', {'1': 'HARD_DRV', '2': 'SYNC_GATE', '3': 'SOFT_DRV'}, 'SYNC, soft / off / hard', 'SW3')
     for ref, (name, low, wiper, high) in POTS.items():
-        b.add('small' if ref in SMALL_POTS else 'pot', {'1': low, '2': wiper, '3': high, '4': GND, '5': GND}, name, ref)
+        b.add(('small' if ref in SMALL_POTS else 'pot') + ' click' * (ref in CENTRED), {'1': low, '2': wiper, '3': high, '4': GND, '5': GND}, name, ref)
     for ref, (name, net) in JACKS.items():
         b.add('jack', {'T': net, 'S': GND, 'TN': GND if ref in INPUTS else None}, name, ref)
     return b.sheet('panel', 'Panel controls and jacks')

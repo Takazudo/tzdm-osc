@@ -147,12 +147,12 @@ def _control(t: Trace) -> None:
         t.need(t.at.get((sw, p)) == g, f'octave switch: mounting leg {p} is on {t.at.get((sw, p))}')
     pots = {}
     for r, k in t.kinds.items():
-        if k in ('pot', 'small'):
-            pots[t.at.get((r, WIPER))] = (t.at.get((r, CCW)), t.at.get((r, CW)))
+        if k in ('pot click', 'small click', 'small'):
+            pots[t.at.get((r, WIPER))] = (t.at.get((r, CCW)), t.at.get((r, CW)), k.endswith('click'))
             t.need(t.at.get((r, '4')) == t.at.get((r, '5')) == g, f'{r}: mounting tabs are not on GND')
-    want = {'TUNE_W': (rtn, ref5), 'FINE_W': (rtn, ref5), 'PW_W': (rtn, ref5), 'FM_W': (g, 'FM_BUF'), 'PWM_W': (g, 'PWM_BUF')}
+    want = {'TUNE_W': (rtn, ref5, True), 'FINE_W': (rtn, ref5, True), 'PW_W': (rtn, ref5, False), 'FM_W': (g, 'FM_BUF', True), 'PWM_W': (g, 'PWM_BUF', True)}
     for name, ends in want.items():
-        t.need(pots.get(name) == ends, f'pot {name}: ends counter-clockwise and clockwise are {pots.get(name)}, expected {ends}')
+        t.need(pots.get(name) == ends, f'pot {name}: ends counter-clockwise and clockwise, and centre click are {pots.get(name)}, expected {ends}')
     two, three = t.one('toggle2'), t.one('toggle3')
     t.need([t.at.get((two, p)) for p in '23'] == ['RANGE_CTL', ref5] and t.loose((two, '1')), 'range toggle: wrong terminals')
     t.need([t.at.get((three, p)) for p in '123'] == ['HARD_DRV', 'SYNC_GATE', 'SOFT_DRV'], 'sync toggle: wrong terminals')

@@ -1,10 +1,10 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-ptv09a-4025f-b103",
-    "record_id": "rec-ptv09a-4025f-b103",
+    "asset_id": "geom-ptv09a-4225f-b103",
+    "record_id": "rec-ptv09a-4225f-b103",
     "manufacturer": "Bourns",
-    "mpn": "PTV09A-4025F-B103",
+    "mpn": "PTV09A-4225F-B103",
     "package": "PTV09A-4020F",
     "variant_notes": "Parametric geometry for fit checks and views; not vendor CAD"
   },
@@ -37,7 +37,7 @@
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-ptv09a-4025f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+      "src-ptv09a-4225f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
       "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod": "5399a3bb111bc2e0f76b525d67d7a6f914e5d8051e1f911d6c1838644d591dd3"
     },
     "tool": "hardware/shared/gen/model_geometry.py",
