@@ -3,6 +3,7 @@
   "recordIds": [
     "rec-wqp518ma",
     "rec-ptv09a-4025f-b103",
+    "rec-rv09af-40-25k-b10k",
     "rec-srbv160803",
     "rec-toggle-2ms1t1b1m2qes-5",
     "rec-toggle-2ms3t1b1m2qes",
@@ -137,6 +138,8 @@
     "src-ptv09a-4025f-b103-ds",
     "src-ptv09a-4025f-b103-jlcpcb",
     "src-ptv09a-4025f-b103-project",
+    "src-rv09af-40-25k-b10k-ds",
+    "src-rv09af-40-25k-b10k-project",
     "src-pz254v-12-16p-jlcpcb",
     "src-pz254v-12-16p-project",
     "src-pz254v-12-16p-xfcn-drawing",
@@ -333,6 +336,8 @@
     "src-ptv09a-4025f-b103-ds",
     "src-ptv09a-4025f-b103-jlcpcb",
     "src-ptv09a-4025f-b103-project",
+    "src-rv09af-40-25k-b10k-ds",
+    "src-rv09af-40-25k-b10k-project",
     "src-pz254v-12-16p-jlcpcb",
     "src-pz254v-12-16p-project",
     "src-pz254v-12-16p-xfcn-drawing",
@@ -468,6 +473,11 @@
     {
       "recordId": "rec-ptv09a-4025f-b103",
       "sourceId": "src-ptv09a-4025f-b103-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rv09af-40-25k-b10k",
+      "sourceId": "src-rv09af-40-25k-b10k-ds",
       "documentKind": "datasheet"
     },
     {
@@ -773,8 +783,8 @@
   ],
   "documentExceptions": [],
   "expect": {
-    "records": 62,
-    "sources": 198,
+    "records": 63,
+    "sources": 200,
     "integrationRules": 0,
     "packages": 0
   }
