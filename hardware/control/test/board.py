@@ -64,7 +64,7 @@ def main() -> int:
             return change
 
         def bridge(pcb):    # drawn on net SAW, so only its copper tells
-            (x, y), (x2, y2) = ((I.PANEL_PARTS[r][0], I.PANEL_PARTS[r][1] + 4.92) for r in ('J7', 'J8'))
+            (x, y), (x2, y2) = ((I.PANEL_PARTS[r][0], I.PANEL_PARTS[r][1] + 4.5) for r in ('J7', 'J8'))
             T.track(pcb, 'SAW', [(x, y), (x2, y2)], front)
 
         def dummy(pcb):     # open terminals 8 and 9 of the octave switch

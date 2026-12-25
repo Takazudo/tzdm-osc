@@ -187,7 +187,7 @@ def mutations(placed) -> int:
         'a potentiometer over the plug joints': dict(placed=moved(spec.CONTROL, 'RV2', y=I.PANEL_PARTS['RV2'][1] - 6, x=13.0), want='joint'),
         'a plug that is one pin off': dict(placed=moved(spec.CONTROL, 'P1', x=I.CONNECTORS['P1'][0] + 2.54), want='does not meet'),
         'boards 2 mm closer': dict(placed=placed, front_z={spec.CONTROL: I.CONTROL_FRONT, spec.CORE: I.CORE_FRONT - 2}, want='gap of 9.00'),
-        'a resistor in a jack joint': dict(placed=moved(spec.CONTROL, 'R1', x=I.JACK_X[0], y=I.JACK_Y[0] + 4.92), want='joint-T'),
+        'a resistor in a jack joint': dict(placed=moved(spec.CONTROL, 'R1', x=I.JACK_X[0], y=I.JACK_Y[0] + 4.5), want='joint-T'),
         'a jack over the board edge': dict(placed=moved(spec.CONTROL, 'J4', x=36.0), want='from the edge'),
         'a missing part': dict(placed={b: {r: p for r, p in v.items() if r != 'U1'} for b, v in placed.items()}, want='differ from the specification'),
         'the core board shallow against the switch tails': dict(placed=placed, front_z={spec.CONTROL: I.CONTROL_FRONT, spec.CORE: I.CONTROL_FRONT + 3}, want='come within'),

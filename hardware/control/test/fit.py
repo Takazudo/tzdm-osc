@@ -330,7 +330,7 @@ MUTATIONS = {
     'an octave switch on the rear': ('octave: terminals', lambda d: _part(d, 'SW1', rear=True)),
     'a common terminal on a tap': ('octave: a common', lambda d: _swap(d, 'SW1', '1', '3')),
     'jacks that are too close': ('next jack body', lambda d: _shift(d, 'J2', dx=-0.7)),
-    'a jack against a sleeve pad': ('next jack pad', lambda d: _shift(d, 'J1', dy=1.3)),
+    'a jack against a sleeve pad': ('next jack pad', lambda d: _shift(d, 'J1', dy=2.3)),
     'a jack over the panel side': ('jack body inside the panel sides', lambda d: _shift(d, 'J4', dx=0.3)),
     'a toggle against a potentiometer': ('other bodies', lambda d: _shift(d, 'SW2', dx=-4.6)),
     'a potentiometer over the plug joints': ('front bodies to a plug joint', lambda d: _shift(d, 'RV4', dy=6.0)),

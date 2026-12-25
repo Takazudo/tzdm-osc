@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recordIds": [
-    "rec-wqp518ma",
+    "rec-hycw-pj301cm-146b",
     "rec-ptv09a-4225f-b103",
     "rec-rv09af-40-25k-b10k",
     "rec-rv09af-40-25k-b10k-0c99",
@@ -266,9 +266,10 @@
     "src-tmux6112pwr-datasheet",
     "src-tmux6112pwr-jlcpcb",
     "src-tmux6112pwr-project",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project"
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-primary-unavailable",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project"
   ],
   "linkableSourceIds": [
     "src-littelfuse-1206l016wr-ds",
@@ -466,13 +467,14 @@
     "src-tmux6112pwr-datasheet",
     "src-tmux6112pwr-jlcpcb",
     "src-tmux6112pwr-project",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-project"
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project"
   ],
   "documentSelections": [
     {
-      "recordId": "rec-wqp518ma",
-      "sourceId": "src-wqp518ma-drawing",
+      "recordId": "rec-hycw-pj301cm-146b",
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
       "documentKind": "datasheet"
     },
     {
@@ -794,7 +796,7 @@
   "documentExceptions": [],
   "expect": {
     "records": 64,
-    "sources": 202,
+    "sources": 203,
     "integrationRules": 0,
     "packages": 0
   }

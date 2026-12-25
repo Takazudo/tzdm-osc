@@ -130,80 +130,80 @@
       "x": 5.0,
       "y": 97.4,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J2": {
       "function": "FM",
       "x": 15.1,
       "y": 97.4,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J3": {
       "function": "PWM",
       "x": 25.2,
       "y": 97.4,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J4": {
       "function": "SYNC",
       "x": 35.3,
       "y": 97.4,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J5": {
       "function": "SIN",
       "x": 5.0,
       "y": 112.2,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J6": {
       "function": "TRI",
       "x": 15.1,
       "y": 112.2,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J7": {
       "function": "SAW",
       "x": 25.2,
       "y": 112.2,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     },
     "J8": {
       "function": "PUL",
       "x": 35.3,
       "y": 112.2,
       "rotation": 0,
-      "MPN": "WQP518MA",
-      "Manufacturer": "Qingpu",
-      "LCSC": "",
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA"
+      "MPN": "HYCW-PJ301CM-146B",
+      "Manufacturer": "HOAUC",
+      "LCSC": "C56407603",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM"
     }
   },
   "connectors": {

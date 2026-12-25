@@ -19,6 +19,7 @@
       "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
       "grm1885c1h103ja01d",
+      "hycw-pj301cm-146b",
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "lm393bipwr",
@@ -70,14 +71,13 @@
       "tc33x-2-503e",
       "tmux6112pwr",
       "toggle-2ms1t1b1m2qes-5",
-      "toggle-2ms3t1b1m2qes",
-      "wqp518ma"
+      "toggle-2ms3t1b1m2qes"
     ]
   },
   "sources": {
-    "available": 202,
-    "selected": 202,
-    "linkable": 197,
+    "available": 203,
+    "selected": 203,
+    "linkable": 198,
     "ids": [
       "src-as3340ad-datasheet",
       "src-as3340ad-jlcpcb",
@@ -115,6 +115,10 @@
       "src-grm1885c1h103ja01d-datasheet",
       "src-grm1885c1h103ja01d-jlcpcb",
       "src-grm1885c1h103ja01d-project",
+      "src-hycw-pj301cm-146b-drawing",
+      "src-hycw-pj301cm-146b-jlcpcb",
+      "src-hycw-pj301cm-146b-primary-unavailable",
+      "src-hycw-pj301cm-146b-project",
       "src-idc2-54-01-05pzs-doepfer-bus",
       "src-idc2-54-01-05pzs-drawing",
       "src-idc2-54-01-05pzs-jlcpcb",
@@ -277,10 +281,7 @@
       "src-toggle-2ms3t1b1m2qes-catalog-specifications",
       "src-toggle-2ms3t1b1m2qes-dw2",
       "src-toggle-2ms3t1b1m2qes-official",
-      "src-toggle-2ms3t1b1m2qes-project",
-      "src-wqp518ma-drawing",
-      "src-wqp518ma-primary-unavailable",
-      "src-wqp518ma-project"
+      "src-toggle-2ms3t1b1m2qes-project"
     ]
   },
   "fields": [
@@ -413,187 +414,187 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 202,
+      "emitted": 203,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 202
+      "withheld": 203
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 197,
+      "emitted": 198,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 202
+      "withheld": 203
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 202
+      "withheld": 203
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 202
+      "withheld": 203
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 777,
+      "emitted": 778,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 405,
+      "emitted": 404,
       "withheld": 0
     },
     {
@@ -1093,6 +1094,30 @@
     {
       "sourceId": "src-grm1885c1h103ja01d-project",
       "url": "https://github.com/Takazudo/tzdm-osc/blob/6a869a1a5778dece17ed508b6166cbc7e994153b/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/87212fd51f06827f30b6071624af04f9.pdf?productCode=C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-project",
+      "url": "https://github.com/Takazudo/tzdm-osc/blob/bfa0537ba60da150c736dd4e5bbd7a49a674b022/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -2073,34 +2098,16 @@
       "url": "https://github.com/Takazudo/tzdm-osc/blob/6a869a1a5778dece17ed508b6166cbc7e994153b/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-drawing",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-primary-unavailable",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-wqp518ma-project",
-      "url": "https://github.com/Takazudo/tzdm-osc/blob/6a869a1a5778dece17ed508b6166cbc7e994153b/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
     }
   ],
   "counts": {
     "generatedPages": 68,
-    "publishedCoverageDomains": 405,
-    "publishedFacts": 777,
+    "publishedCoverageDomains": 404,
+    "publishedFacts": 778,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 15,
     "publishedPinMaps": 64,
     "publishedRecords": 64,
-    "publishedSources": 202
+    "publishedSources": 203
   }
 }
