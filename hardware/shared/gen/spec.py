@@ -15,7 +15,7 @@ GND, VCC, VEE, VEE5 = 'GND', 'VCC', 'VEE', 'VEE5'
 REF5, REF_RTN = 'REF5', 'REF_RTN'      # the 5 V reference and its own return, joined to GND once, beside the reference
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
-JACK_FP, POT_FP, SWITCH_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'SRBV160803'
+JACK_FP, POT_FP, SWITCH_FP = 'Jack_3.5mm_HOAUC_PJ301CM', 'PTV09A-4020F', 'SRBV160803'
 SMALL_FP = 'Potentiometer_Alpha_RV09AF-40'                  # the small potentiometer: its knurled shaft is the knob
 POT_FPS = (POT_FP, SMALL_FP)
 TOGGLE_FP, TRIM_FP = 'Toggle_Dailywell_2MS_T1B1M2', 'Potentiometer_Bourns_TC33X_Vertical'
@@ -40,7 +40,7 @@ def _trim(value, code, lcsc):
 
 # kind: (symbol, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
-    'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     # Click: zero in the middle, so with a centre click: https://tzdm.zudolab.dev/docs/architecture/rules/
     'pot click': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4225F-B103', 'Bourns', 'C5440403'),
     'small click': ('RV09AF', '10k linear', SMALL_FP, 'RV09AF-40-25K-B10K-0C99', 'Alpha', ''),

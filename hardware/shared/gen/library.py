@@ -29,21 +29,23 @@ from core import block  # noqa: E402
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'ao': ('https://github.com/Takazudo/tzdm-ao', 'ba6106f16a77505a587bb8daa672a2745f8407d5'),
            'osc': ('https://github.com/Takazudo/zudo-osc-hole-field', 'f0d2a768dd39ee04a81b7d758b6b84bf25c6390f'),
-           'central': ('https://github.com/Takazudo/tzdm-central', '889b09c55b233bce86bba1597c8affa99267cc2b'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843'),
            'scopes': ('https://github.com/Takazudo/tzdm-scopes', '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e')}
 NICKNAME = {'ao': 'tzdm-ao', 'osc': 'zudo-osc-hole-field', 'central': 'tzdm-central', 'scopes': 'tzdm-scopes'}
-SYMBOL_FILE = {'ao': 'hardware/shared/lib/tzdm-ao.kicad_sym', 'osc': 'symbols/zudo-osc-hole-field.kicad_sym',
+SYMBOL_FILE = {'central': 'catalog/symbols/PJ301CM.kicad_sym', 'ao': 'hardware/shared/lib/tzdm-ao.kicad_sym', 'osc': 'symbols/zudo-osc-hole-field.kicad_sym',
                'scopes': 'hardware/shared/lib/tzdm-scopes.kicad_sym'}
 FOLDER = {'ao': 'hardware/shared/lib/tzdm-ao', 'osc': 'footprints/kicad/zudo-osc-hole-field',
           'scopes': 'hardware/shared/lib/tzdm-scopes'}
-FROM_ELSEWHERE = {spec.POT_FP: ('central', f'catalog/footprints/{spec.POT_FP}.kicad_mod'),
+FROM_ELSEWHERE = {spec.JACK_FP: ('central', f'catalog/footprints/{spec.JACK_FP}.kicad_mod'),
+                  spec.POT_FP: ('central', f'catalog/footprints/{spec.POT_FP}.kicad_mod'),
                   spec.SMALL_FP: ('scopes', f'hardware/shared/lib/tzdm-scopes.pretty/{spec.SMALL_FP}.kicad_mod')}
 MESH_FOLDER = 'hardware/shared/models/kicad-packages'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 MESH_LICENCE = 'KiCad libraries licence: https://www.kicad.org/libraries/license/'
 
 # symbol here: (repository, name there)
-COPIED = {**{n: ('ao', n) for n in ('WQP518MA', 'OPA4197IPWR', 'LM393BIPWR', 'REF5050AIDGKR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even',
+COPIED = {'PJ301CM': ('central', 'PJ301CM'),
+          **{n: ('ao', n) for n in ('OPA4197IPWR', 'LM393BIPWR', 'REF5050AIDGKR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even',
                                     'R', 'C', 'PWR_FLAG')},
           'PTV09A': ('ao', 'PTV09A-4025F-B103'), 'RV09AF': ('scopes', 'RV09AF'), 'SRBV160803': ('osc', 'SRBV160803'), 'Toggle_SPDT': ('osc', '2MS3T1B1M2QES'),
           'TC33X': ('osc', 'TC33X-2-102E'), 'AS3340AD': ('osc', 'AS3340D'), 'TMUX6112PWR': ('osc', 'TMUX6112PWR'),
